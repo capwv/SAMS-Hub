@@ -1,8 +1,3 @@
-/* SAMS Compass - tools.js (v6)
-   1) شريط بحث سريع: بيدوّر في أسماء الوظايف والمهارات (SQL، مراجعة، Power BI...) ويفتح الوظيفة مباشرة.
-   2) أداة مقارنة: تخصصين أو تلاتة جنب بعض (المواد، أصعب المهارات، المرتب، الريموت).
-   كل الأرقام بتتحسب من نفس بيانات الموقع (data/majors.js + assets/app.js)، والإضافات اليدوية في data/compare.js.
-   لو حصل أي خطأ هنا الموقع الأساسي بيشتغل عادي. */
 (function () {
   'use strict';
   try {
@@ -16,9 +11,6 @@
     var short = function (i) { return M[i].n.replace(/^إدارة الأعمال\s*[–-]\s*/, ''); };
     var toOut = function () { out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
 
-    /* =====================================================================
-       الجزء 1: حسابات مشتركة (مرتبات + ريموت) من نفس منطق الموقع
-       ===================================================================== */
     var med = function (a) {
       if (!a.length) return null;
       a = a.slice().sort(function (x, y) { return x - y; });
@@ -26,7 +18,7 @@
       return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
     };
     var fmt = function (n) { return n == null || !isFinite(n) ? '—' : String(Math.round(n * 10) / 10); };
-    // نفس قاعدة الموقع: لو الوظيفة مالهاش صف في RMT يبقى الشغل حضوري غالبًا
+
     var rmt = function (j) {
       return (typeof RMT !== 'undefined' && RMT.find(function (x) { return x[0].test(j.t); })) || [0, 0, 0, 1];
     };
@@ -53,10 +45,7 @@
       };
     }
 
-    /* =====================================================================
-       الجزء 2: أداة المقارنة
-       ===================================================================== */
-    var sel = [];          // الفهارس المختارة (حد أقصى 3)
+    var sel = [];
     var MAXSEL = 3;
     var PAIRS = [[0, 5], [4, 1], [5, 4], [7, 8]];
 
@@ -70,7 +59,7 @@
       if (mode === 'none') return;
       try {
         if (location.hash !== hashFor()) history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', hashFor());
-      } catch (e) { /* مش مشكلة */ }
+      } catch (e) {  }
     }
     function parseHash(h) {
       var m = /^compare(?:=([\d,]*))?$/.exec(h || ''), r = [];
@@ -205,9 +194,6 @@
       if (t.hasAttribute('data-reset')) { sel = []; paint(false); syncHash('replace'); }
     });
 
-    /* =====================================================================
-       الجزء 3: البحث السريع
-       ===================================================================== */
     var norm = function (s) {
       return String(s == null ? '' : s).toLowerCase()
         .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
@@ -224,7 +210,6 @@
     };
     var words = function (s) { return norm(s).split(' ').map(stem).filter(Boolean); };
 
-    // كلمات بمعنى واحد بالعربي والإنجليزي والعامية
     var ALIASES = [
       ['بيانات', 'data', 'داتا'], ['مراجعة', 'مراجع', 'audit', 'تدقيق', 'مدقق'], ['ضرائب', 'ضريبة', 'ضرايب', 'tax'],
       ['تسويق', 'marketing', 'ماركتنج'], ['محاسبة', 'محاسب', 'accounting', 'accountant', 'حسابات'],
@@ -275,7 +260,7 @@
           return true;
         });
         if (!ok) return;
-        // سبب الظهور: لو الكلمة في العنوان مفيش داعي نقول، غير كده نقول أقوى مكان ظهرت فيه
+
         var why = '';
         if (fields.indexOf('t') < 0) {
           fields.sort(function (a, b) { return WT[b] - WT[a]; });
@@ -359,7 +344,7 @@
         else if (e.key === 'ArrowUp') { setAct(act < 0 ? -1 : act - 1); e.preventDefault(); }
         else if (e.key === 'Enter') { if (cur.length) { choose(act > -1 ? act : 0); e.preventDefault(); } }
       });
-      list.addEventListener('mousedown', function (e) { e.preventDefault(); }); // يمنع قفل القايمة قبل الضغطة
+      list.addEventListener('mousedown', function (e) { e.preventDefault(); });
       list.addEventListener('click', function (e) {
         var li = e.target.closest ? e.target.closest('.qs-i') : null;
         if (li) choose(+li.getAttribute('data-k'));
@@ -378,7 +363,6 @@
 
     injectUI();
 
-    // ربط الأداة بالـ router بتاع app.js (الرجوع والتقدّم في المتصفح + فتح اللينك مباشرة)
     window.SAMSTools = {
       compare: function (h) { var r = parseHash(h); if (r) openCompare(r, 'none', false); return !!r; }
     };

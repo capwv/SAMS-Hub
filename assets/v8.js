@@ -1,5 +1,3 @@
-/* SAMS Compass - v8.js: متابعة التقدم في الخطة. بيتحفظ في متصفح الطالب بس (localStorage) من غير حسابات.
-   المفتاح في المتصفح: sams_compass_progress_v1 */
 (function () {
   'use strict';
   if (typeof M === 'undefined' || typeof out === 'undefined' || typeof tabs === 'undefined' || typeof job !== 'function') return;
@@ -119,7 +117,7 @@
   }
   window.addEventListener('popstate', function () { if (location.hash === '#progress') showProgress(); });
   load(); mountBtn();
-  /* لينك مباشر: app.js بيرسم الصفحة قبل ما v7/v8 يتحمّلوا، فنعيد رسم الوظيفة مرة واحدة عشان تظهر الأزرار وشارة المصدر */
+
   var hm = location.hash.match(/^#m(\d+)-j(\d+)$/);
   if (hm && M[+hm[1]] && M[+hm[1]].j[+hm[2]]) { try { show(+hm[1]); job(+hm[1], +hm[2]); } catch (e) {} }
   else if (location.hash === '#progress') showProgress();

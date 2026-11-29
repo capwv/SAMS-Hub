@@ -1,4 +1,3 @@
-/* SAMS Compass — core-data.js — البيانات الأساسية للموقع: نصوص التخصصات والوظايف والأيقونات وقوالب عرض التخصص (show) وصفحة الوظيفة (job). */
 const tabs=document.getElementById('tabs'),out=document.getElementById('out');
 
 const E={

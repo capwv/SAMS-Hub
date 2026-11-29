@@ -1,7 +1,3 @@
-/* SAMS Compass - extras.js
-   تحسينات الواجهة فوق app.js: ملخص سريع لكل وظيفة، فهرس للصفحة الطويلة، روابط مقارنة المرتبات،
-   مرتب على كروت المجالات، "ابدأ من أول سنة"، إشعار نسخ بدل alert، وزر الرجوع لفوق.
-   لو حصل أي خطأ هنا الموقع الأساسي بيشتغل عادي. */
 (function () {
   'use strict';
   var out = document.getElementById('out');
@@ -11,7 +7,6 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
-  /* ---------- حركة أقل لمن يفضّل ذلك ---------- */
   if (reduce) {
     var _sv = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function (o) {
@@ -20,7 +15,6 @@
     };
   }
 
-  /* ---------- إشعار قصير (بدل alert) ---------- */
   var toastEl = document.createElement('div');
   toastEl.id = 'toast'; toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
   document.body.appendChild(toastEl);
@@ -42,7 +36,6 @@
     try { navigator.clipboard.writeText(s).then(done, fallback); } catch (e) { fallback(); }
   }
 
-  /* نتيجة الاختبار: نسخ + رابط الاختبار */
   if (typeof qzCopy === 'function') {
     qzCopy = function () {
       var r = qzCalc(), t = r.ms[0], m = M[t.i];
@@ -52,7 +45,6 @@
     };
   }
 
-  /* ---------- زر الرجوع لفوق ---------- */
   var up = document.createElement('button');
   up.type = 'button'; up.className = 'to-top'; up.setAttribute('aria-label', 'الرجوع لأول الصفحة');
   up.innerHTML = '<i aria-hidden="true" class="fa-solid fa-arrow-up"></i>';
@@ -64,7 +56,6 @@
     requestAnimationFrame(function () { up.classList.toggle('on', scrollY > 900); upTick = false; });
   }, { passive: true });
 
-  /* ---------- مساعدات ---------- */
   function cur() {
     var h = location.hash.slice(1), m;
     if ((m = h.match(/^m(\d+)-j(\d+)$/))) return { i: +m[1], x: +m[2] };
@@ -73,13 +64,11 @@
   }
   function A(u, t) { return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>'; }
 
-  /* تنبيه "آخر تحديث" كان بيتكرر 5 مرات في صفحة الوظيفة: نسيب آخر واحد بس */
   function dedupeNotes() {
     var n = [].filter.call(out.querySelectorAll('.gnote'), function (e) { return /آخر تحديث للموقع/.test(e.textContent); });
     n.slice(0, -1).forEach(function (e) { e.remove(); });
   }
 
-  /* ---------- صفحة الوظيفة: ملخص سريع + فهرس ---------- */
   function jobPage(c) {
     if (out.querySelector('.facts') || !M[c.i] || !M[c.i].j[c.x]) return;
     var j = M[c.i].j[c.x], first = out.querySelector('.gh3'); if (!first) return;
@@ -99,7 +88,6 @@
       A('https://www.google.com/search?q=' + enc(en + ' salary Egypt'), 'بحث جوجل عن المرتبات') +
       '</div></section>';
 
-    /* فهرس الأقسام */
     var heads = [].slice.call(out.querySelectorAll('h3.gh3')), chips = '';
     heads.forEach(function (h, k) {
       var id = 'sec-' + k; h.id = id; h.style.scrollMarginTop = '1rem';
@@ -115,7 +103,6 @@
     });
   }
 
-  /* ---------- قايمة المجالات: المرتب على كل كارت ---------- */
   function jobsList(c) {
     var cards = out.querySelectorAll('.subj-card'), js = M[c.i] && M[c.i].j;
     if (!js || cards.length !== js.length) return;
@@ -126,7 +113,6 @@
     });
   }
 
-  /* ---------- صفحة التخصص: ابدأ من أول سنة ---------- */
   function landing(c) {
     if (out.querySelector('.starter') || typeof BASE === 'undefined' || !BASE[c.i]) return;
     var rows = BASE[c.i][0].map(function (d) { return SKI[d]; }).filter(Boolean).map(function (x) {
@@ -140,7 +126,6 @@
       '<div class="job">' + rows + '</div></section>');
   }
 
-  /* ---------- تشغيل بعد أي تغيير في #out ---------- */
   var busy = false, obs;
   function post() {
     if (busy) return; busy = true; obs.disconnect();
@@ -159,7 +144,6 @@
   post();
 })();
 
-/* روابط الإيميل: بتتركّب هنا بدل ما تتكتب في الـ HTML (تقليل السبام من برامج جمع الإيميلات) */
 (function () {
   try {
     var addr = ['ahmedwaelothman612', 'gmail.com'].join('@');
@@ -171,13 +155,11 @@
   } catch (e) {}
 })();
 
-/* ===== حركة وتفاعل (v5): خلايا متحركة في الخلفية + تأثيرات الضغط ===== */
 (function () {
   'use strict';
   try {
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---------- 1) ريبل عند الضغط + نبضة ---------- */
     var SEL = '.gtab,.team-btn,.qz-opt,.qz-cta,.wa,.subj-card,.social,.toc-b,.share-cta,.sp .open,.to-top,#home button';
     document.addEventListener('pointerdown', function (e) {
       var el = e.target.closest && e.target.closest(SEL);
@@ -197,7 +179,6 @@
       setTimeout(function () { el.classList.remove('pop'); }, 450);
     });
 
-    /* ---------- 2) إضاءة بتتبع الماوس على الكروت ---------- */
     document.addEventListener('pointermove', function (e) {
       var el = e.target.closest && e.target.closest('.subj-card,.job,.qz-cta,.wa');
       if (!el) return;
@@ -206,7 +187,6 @@
       el.style.setProperty('--my', (e.clientY - r.top) + 'px');
     }, { passive: true });
 
-    /* ---------- 3) حركة دخول المحتوى لما التخصص أو السؤال يتغير ---------- */
     var out = document.getElementById('out');
     if (out && !reduce && window.MutationObserver) {
       var lastKey = '';
@@ -219,7 +199,6 @@
       }).observe(out, { childList: true });
     }
 
-    /* ---------- 4) خلايا متحركة في الخلفية ---------- */
     var home = document.getElementById('home');
     if (!home) return;
     var cv = document.createElement('canvas');
@@ -260,14 +239,14 @@
       for (i = 0; i < cells.length; i++) {
         a = cells[i];
         if (!reduce) {
-          // حركة ذاتية + تموّج بسيط
+
           a.vx += Math.cos(t * .5 * a.sp + a.ph) * .004 * dt;
           a.vy += Math.sin(t * .45 * a.sp + a.ph * 1.7) * .004 * dt;
           if (mouse.on) {
             dx = a.x - mouse.x; dy = a.y - mouse.y; d = Math.hypot(dx, dy);
             if (d < MR && d > .5) {
               var f = (1 - d / MR);
-              a.vx += dx / d * f * .22 * dt; a.vy += dy / d * f * .22 * dt; // بتبعد بنعومة
+              a.vx += dx / d * f * .22 * dt; a.vy += dy / d * f * .22 * dt;
               a.glow = Math.min(1, a.glow + .12 * dt);
             }
           }
@@ -279,7 +258,7 @@
           if (a.y < -20) a.y = H + 20; else if (a.y > H + 20) a.y = -20;
         }
       }
-      // خطوط الربط بين الخلايا القريبة
+
       ctx.lineWidth = 1;
       for (i = 0; i < cells.length; i++) {
         a = cells[i];
@@ -292,7 +271,7 @@
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
-        // خط من الماوس للخلية القريبة
+
         if (mouse.on) {
           dx = a.x - mouse.x; dy = a.y - mouse.y; d = Math.hypot(dx, dy);
           if (d < MR * 1.25) {
@@ -301,7 +280,7 @@
           }
         }
       }
-      // رسم الخلايا: غشاء + هالة + نواة
+
       for (i = 0; i < cells.length; i++) {
         a = cells[i];
         var pulse = 1 + Math.sin(t * 1.6 * a.sp + a.ph) * .12 + a.glow * .5, r = a.r * pulse;
@@ -322,7 +301,7 @@
     addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, { passive: true });
     addEventListener('pointerdown', function (e) {
       mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
-      // انفجار صغير: الخلايا القريبة تتدفع بعيد وتنوّر
+
       for (var i = 0; i < cells.length; i++) {
         var a = cells[i], dx = a.x - e.clientX, dy = a.y - e.clientY, d = Math.hypot(dx, dy);
         if (d < 260 && d > .5) { var f = 1 - d / 260; a.vx += dx / d * f * 3.2; a.vy += dy / d * f * 3.2; a.glow = 1; }
@@ -334,5 +313,5 @@
     addEventListener('resize', resize);
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
     resize(); start();
-  } catch (err) { /* الموقع الأساسي يكمّل عادي */ }
+  } catch (err) {  }
 })();

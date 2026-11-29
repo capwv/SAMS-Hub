@@ -1,28 +1,10 @@
-#!/usr/bin/env node
-/* SAMS Compass - tools/ingest.js (v10)
-   بيحوّل إعلانات الشغل الحقيقية (tools/postings.csv) لمصدر موثّق في data/sources.js
-   وبيطلّع تقرير بيقارن الأرقام الفعلية برنج الموقع الحالي.
-
-   التشغيل:   node tools/ingest.js            (تقرير بس، من غير ما يكتب حاجة)
-              node tools/ingest.js --write    (يكتب data/sources.js كمان)
-              --min=5  أقل عدد إعلانات للوظيفة علشان تتوثّق (الافتراضي 5)
-   بعدها:     node tools/build.js
-
-   صيغة postings.csv (السطر الأول عناوين الأعمدة):
-     job,level,min,max,city,date,url
-   job   = مفتاح الوظيفة من tools/sources-report.txt (مثال: dataanalyst)
-   level = junior أو senior
-   min,max = المرتب الشهري بالجنيه كرقم كامل (لو رقم واحد اكتبه في الاتنين)
-   city  = المدينة (اختياري)   date = YYYY-MM-DD تاريخ الإعلان   url = رابط الإعلان
-   سطور بتبدأ بـ # بتتتجاهل. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const WRITE = process.argv.includes('--write');
-const MIN = +((process.argv.find(a => a.startsWith('--min=')) || '--min=5').split('=')[1]) || 5; /* أقل عدد إعلانات للوظيفة علشان تتوثّق */
+const MIN = +((process.argv.find(a => a.startsWith('--min=')) || '--min=5').split('=')[1]) || 5;
 const jk = t => { const m = String(t).match(/[A-Za-z].*$/); return m ? m[0].toLowerCase().replace(/[^a-z0-9]/g, '') : String(t).replace(/[^\u0600-\u06FF0-9]/g, ''); };
 
-/* بيانات الموقع النهائية: من tools/sources-report.txt (بيتولّد مع كل build، فيه المفتاح والعنوان والمرتب بعد الـ override) */
 const repP = path.join(__dirname, 'sources-report.txt');
 if (!fs.existsSync(repP)) { console.error('شغّل node tools/build.js الأول علشان يتولّد tools/sources-report.txt'); process.exit(1); }
 const site = new Map();

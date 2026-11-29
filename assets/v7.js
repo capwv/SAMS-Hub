@@ -1,4 +1,3 @@
-/* SAMS Compass - v7.js: حالة مصدر المرتب في صفحة كل وظيفة. البيانات في data/sources.js */
 (function () {
   'use strict';
   if (typeof SALX !== 'function' || typeof SRC === 'undefined') return;

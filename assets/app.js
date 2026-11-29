@@ -1,4 +1,3 @@
-/* SAMS Compass — app.js — نقطة التشغيل: الراوتر (_route)، يوم الشغل العادي (DD) والمصطلحات (GL)، الإضافات الأخيرة، وربط الأحداث. */
 function _route(){const h=location.hash.slice(1);let m;_nav=true;
  try{if(h==='ba')showBA();else if(h==='quiz')showQuiz();
    else if(/^compare(=|$)/.test(h)&&window.SAMSTools&&SAMSTools.compare(h)){}
@@ -15,9 +14,9 @@ _route();_ready=true;
   const ctx=cv.getContext('2d');
   const reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:768px)').matches;
   let W=0,H=0,dpr=1,raf=0,t0=performance.now();
-  const GAP=34, R=230;                       // dot spacing / cursor influence radius
+  const GAP=34, R=230;
   const mouse={x:-9999,y:-9999,sx:-9999,sy:-9999,on:false,v:0};
-  const ripples=[];                          // click / tap waves
+  const ripples=[];
   const TEAL=[59,130,246], AMBER=[56,189,248];
   const orbs=[ {x:.18,y:.22,r:.42,c:'59,130,246',a:.13,s:.00006,p:0},
                {x:.82,y:.30,r:.36,c:'56,189,248',a:.07,s:.00008,p:2},
@@ -34,10 +33,8 @@ _route();_ready=true;
     const t=now-t0;
     ctx.clearRect(0,0,W,H);
 
-    // ease the cursor so the light feels fluid
     if(mouse.on){ mouse.sx+=(mouse.x-mouse.sx)*.14; mouse.sy+=(mouse.y-mouse.sy)*.14; }
 
-    // 1) drifting colour orbs
     for(const o of orbs){
       const ox=(o.x+Math.sin(t*o.s*6+o.p)*.07)*W, oy=(o.y+Math.cos(t*o.s*5+o.p)*.06)*H, rr=o.r*Math.max(W,H)*.6;
       const g=ctx.createRadialGradient(ox,oy,0,ox,oy,rr);
@@ -45,20 +42,18 @@ _route();_ready=true;
       ctx.fillStyle=g; ctx.fillRect(ox-rr,oy-rr,rr*2,rr*2);
     }
 
-    // 2) spotlight following the cursor
     if(mouse.on){
       const g=ctx.createRadialGradient(mouse.sx,mouse.sy,0,mouse.sx,mouse.sy,R*1.5);
       g.addColorStop(0,'rgba(59,130,246,.16)'); g.addColorStop(.5,'rgba(59,130,246,.05)'); g.addColorStop(1,'rgba(59,130,246,0)');
       ctx.fillStyle=g; ctx.fillRect(mouse.sx-R*1.5,mouse.sy-R*1.5,R*3,R*3);
     }
 
-    // 3) dot grid that bulges, repels and warms up near the cursor / ripples
     for(let i=ripples.length-1;i>=0;i--){ ripples[i].r+=7; if(ripples[i].r>Math.max(W,H)*.7) ripples.splice(i,1); }
     const cols=Math.ceil(W/GAP)+2, rows=Math.ceil(H/GAP)+2, offx=(W%GAP)/2, offy=(H%GAP)/2;
     for(let iy=-1;iy<rows;iy++){
       for(let ix=-1;ix<cols;ix++){
         let x=offx+ix*GAP, y=offy+iy*GAP, k=0, dx=0, dy=0;
-        // slow ambient wave so the grid is alive even without the mouse
+
         const amb=(Math.sin(x*.012+t*.0007)+Math.cos(y*.014-t*.0006))*.5;
         if(mouse.on){
           const mx=x-mouse.sx, my=y-mouse.sy, d=Math.hypot(mx,my);
@@ -89,10 +84,9 @@ _route();_ready=true;
   document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
   resize(); if(reduce) draw(performance.now()); else start();
 
-
 })();
 ;
-/* ===== يوم الشغل العادي: [رقم التخصص، regex المجال، [مهام اليوم]، مش هتعمل، مناسب لو] ===== */
+
 const DD=[
 [0,/Data Analyst/,["بتستلم سؤال من الإدارة، مثلًا: ليه المبيعات نزلت الشهر ده؟","بتسحب الداتا من قاعدة البيانات بـ SQL وتنضفها (أرقام مكررة، خانات فاضية، أخطاء)","بتحللها في Excel أو Python وتدور على السبب","بتعمل Dashboard أو تقرير وتشرح النتيجة للمدير بكلام بسيط"],"مش بتبني برامج ولا مواقع، شغلك تجاوب أسئلة بالأرقام. وأغلب وقتك تنضيف بيانات مش رسم شارتات.","بتحب تدور على السبب ورا الأرقام وتتحمل شغل تفصيلي ومتكرر."],
 [0,/Power BI Developer/,["بتبني نموذج بيانات بيربط جداول الشركة ببعض في Power BI","بتكتب معادلات DAX بتحسب المؤشرات (الربح، النمو، التارجت)","بتصمم Dashboards بتتحدث لوحدها كل يوم","بتتأكد إن الأرقام صح والتقرير سريع، وبتصلح لما يقع"],"الفرق بينه وبين محلل البيانات: المحلل بيجاوب سؤال ويمشي، وأنت بتبني نظام تقارير الناس بتستخدمه كل يوم.","بتحب تبني حاجة شغالة وتهتم بالتفاصيل التقنية."],
@@ -142,7 +136,7 @@ job=function(i,x){_j2(i,x);const j=M[i].j[x],d=DD.find(r=>r[0]==i&&r[1].test(j.t
  lad.insertAdjacentHTML('beforebegin',h)};
 _route();
 ;
-/* ===== إضافات: يوم الشغل العادي لوظايف ناقصة ===== */
+
 DD.push(
 [1,/Cost Accountant/,["بتحسب تكلفة كل منتج: خامات وعمالة ومصاريف مصنع","بتقارن التكلفة الفعلية بالمعيارية وتدور على سبب الفرق","بتساعد الإدارة تحدد سعر البيع وتقلل الهدر"],"مش بتسجل قيود عامة، شغلك مرتبط بالمصانع والإنتاج. لازم تفهم العملية الإنتاجية.","بتحب الأرقام التفصيلية ومش مضايقك زيارات المصنع."],
 [1,/Internal Auditor/,["بتراجع إجراءات الأقسام داخل شركتك طول السنة","بتختبر الرقابة الداخلية وتدور على ثغرات أو تلاعب","بتكتب تقرير للإدارة العليا وتتابع التصليح"],"زملاءك ممكن ما يرحبوش بيك لأنك بتراجع شغلهم. محتاج هدوء ودبلوماسية.","بتحب الدقة والتحقق وتقدر تقول للناس ملاحظات صعبة بلباقة."],
@@ -226,7 +220,7 @@ M[5].j.push({t:"محلل أسهم Equity Research Analyst",s:"12–22 ألف م�
 M[6].j.push({t:"أخصائي إعلانات مدفوعة Paid Ads Specialist",s:"10–15 ألف مبتدئ · 19–24 ألف سينيور",l:["Junior Media Buyer", "Paid Ads Specialist", "Senior", "Performance Manager", "Head of Performance"],u:"إدارة إعلانات ميتا وجوجل وتيك توك وقياس العائد وتحسين الحملات.",r:"Meta Ads و Google Ads، تحليل أرقام، وإبداع في صياغة الإعلان.",w:"شهادات Meta Blueprint و Google Ads (مجانية)، وتجربة حملة صغيرة بميزانية بسيطة."},{t:"أخصائي SEO وتحليلات تسويق SEO & Marketing Analytics",s:"11–16 ألف مبتدئ · 20–25 ألف سينيور",l:["Junior SEO", "SEO Specialist", "Senior", "SEO Manager", "Head of Growth"],u:"تحسين ظهور المواقع في جوجل، تحليل الزوار والتحويلات، وكتابة تقارير نمو.",r:"Google Analytics و Search Console، كتابة محتوى، وتفكير تحليلي.",w:"شهادة Google Analytics، أدوات SEO، وتحسين موقع حقيقي كمشروع."});
 M[7].j.push({t:"محلل اقتصاد كلي Macro Analyst",s:"8–16 ألف مبتدئ · 23–30 ألف سينيور",l:["Research Assistant", "Macro Analyst", "Senior Analyst", "Chief Economist"],u:"متابعة التضخم والفايدة وسعر الصرف والناتج المحلي وكتابة تقارير للإدارة أو العملاء.",r:"اقتصاد كلي، إحصاء، Excel، وكتابة تقارير بإنجليزي.",w:"مواد الاقتصاد الكلي والقياسي، FRED وبيانات البنك الدولي، ونشر تحليل دوري على لينكدإن."},{t:"محلل تسعير ومنافسة Pricing & Competition Analyst",s:"10–17 ألف مبتدئ · 24–31 ألف سينيور",l:["Junior Analyst", "Pricing Analyst", "Senior", "Pricing Manager"],u:"دراسة أسعار المنافسين والطلب ومرونة السعر واقتراح أسعار تعظم الربح.",r:"اقتصاد جزئي، Excel، SQL، وتفكير تحليلي.",w:"مادة الاقتصاد الجزئي، Excel و SQL، ومشروع تحليل أسعار منتج في السوق."});
 M[8].j.push({t:"أكتواري تسعير Pricing Actuary",s:"13–23 ألف مبتدئ · 34–44 ألف سينيور",l:["Actuarial Trainee", "Pricing Analyst", "Pricing Actuary", "Senior", "Chief Actuary"],u:"حساب أسعار وثائق التأمين من الاحتمالات والخسائر المتوقعة وتحديثها.",r:"احتمالات وإحصاء، Excel، Python أو R، والامتحانات المهنية.",w:"امتحانات IFoA أو SOA الأولى (P و FM)، ومواد الاحتمالات والإحصاء الرياضي."},{t:"محلل احتياطيات تأمين Reserving Analyst",s:"13–23 ألف مبتدئ · 34–44 ألف سينيور",l:["Trainee", "Reserving Analyst", "Senior", "Head of Reserving"],u:"تقدير المبالغ اللي لازم الشركة تحجزها لتغطية المطالبات المستقبلية.",r:"إحصاء، Excel، فهم التأمين، ودقة.",w:"امتحانات أكتوارية أولية، Excel متقدم، وأساسيات R أو Python."});
-/* (تم حذف وظيفتين مكررتين في الطاقة: المشتريات والعقود + السلامة والبيئة موجودتين فوق) */
+
 DD.push(
 [4,/FinTech/,["بتتابع أداء تطبيق الموبايل البنكي والمحافظ وتدور على أماكن الشكاوى", "بتحلل بيانات الاستخدام وتقترح تحسينات للمنتج", "بتنسق مع فريق التقنية والتسويق لإطلاق خدمة جديدة"],"مش بتبرمج التطبيق بنفسك، شغلك فهم العميل والمنتج.","بتحب التكنولوجيا والبنوك مع بعض."],
 [4,/Treasury Dealer/,["بتتابع أسعار الصرف والفايدة طول اليوم", "بتنفذ صفقات العملة والأذون حسب حدود البنك", "بتجهز تقرير السيولة اليومي للإدارة"],"ضغط عالي وقرارات سريعة، ومش وظيفة بداية سهلة.","بتتحمل ضغط وبتحب متابعة الأسواق."],
@@ -244,7 +238,7 @@ DD.push(
 RMT.unshift([/Paid Ads|SEO/,2,2,2,"طلب عالي ومنافسة عالية، وأسهل بداية بحسابات صغيرة وبورتفوليو حملات."],[/FinTech/,1,0,1,"غالبًا جوه بنك أو شركة تك مالي، والريموت بعد خبرة."],[/Demand & Inventory/,1,1,0,"التحليل ريموت ممكن بعد خبرة، والبداية من شركة."]);
 EMPR.unshift([/Digital Banking|Treasury Dealer|Equity Research|Financial Risk/,"banks,fintech"],[/Paid Ads|SEO/,"ecom,telecom,fmcg"],[/Macro Analyst|Pricing & Competition/,"banks,intl,fmcg"],[/Pricing Actuary|Reserving/,"banks,intl"],[/Energy Procurement|HSE/,"industry,intl"]);
 })();
-;/* standalone waw: Cairo draws a lone و like a Latin g next to Latin words, so render it with Noto Sans Arabic */
+;
 (function(){if(window.__waw)return;window.__waw=1;try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600&display=swap';document.head.appendChild(l);var st=document.createElement('style');st.textContent=".w{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif!important;font-weight:600}";document.head.appendChild(st)}catch(e){}
 var RE=/(^|\s)\u0648(?=\s|$)/,SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,TEXTAREA:1,OPTION:1,TITLE:1,NOSCRIPT:1,INPUT:1};
 function fix(n){if(n.nodeType===3){if(!RE.test(n.nodeValue))return;var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.isContentEditable)return;var f=document.createDocumentFragment(),s=n.nodeValue,re=/(^|\s)\u0648(?=\s|$)/g,last=0,m;while((m=re.exec(s))){var at=m.index+m[1].length;f.appendChild(document.createTextNode(s.slice(last,at)));var sp=document.createElement('span');sp.className='w';sp.textContent='\u0648';f.appendChild(sp);last=at+1}f.appendChild(document.createTextNode(s.slice(last)));p.replaceChild(f,n)}else if(n.nodeType===1&&n.className!=='w'&&!SKIP[n.nodeName]){var c=n.firstChild;while(c){var nx=c.nextSibling;fix(c);c=nx}}}

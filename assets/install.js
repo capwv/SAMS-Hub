@@ -1,4 +1,3 @@
-/* Platforms & Tools - PWA install button + service worker registration */
 (function () {
   'use strict';
 
@@ -13,7 +12,7 @@
   }
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/i.test(ua);
-  /* in-app browsers (Telegram, Facebook, Instagram, WhatsApp...) cannot install apps */
+
   var inApp = /Telegram|FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok|MicroMessenger/i.test(ua) ||
     (isAndroid && /; wv\)/.test(ua)) || (isIOS && !/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua));
 
@@ -82,7 +81,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () { /* offline support optional */ });
+      navigator.serviceWorker.register('sw.js').catch(function () {  });
     });
   }
 })();

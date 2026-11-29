@@ -1,9 +1,6 @@
-/* SAMS Compass - v9.js: زرار المشاركة + إحصائيات اختيارية (GoatCounter) */
 (function () {
   'use strict';
 
-  /* إحصائيات من غير كوكيز ومن غير بيانات شخصية. سيبها فاضية لحد ما تعمل حساب مجاني على goatcounter.com،
-     وبعدين اكتب هنا الكود بتاعك، مثال: 'sams-compass' (يعني sams-compass.goatcounter.com). */
   var GOATCOUNTER = 'capwv';
 
   try {
@@ -16,10 +13,6 @@
     }
   } catch (e) {}
 
-
-  /* تتبع زيارات الـ SPA: التنقل جوه الموقع بيحصل بـ history.pushState من غير تحميل صفحة،
-     فبنبعت كل تنقل لـ GoatCounter كزيارة (path + hash) عشان تظهر كل صفحة في لوحة الإحصائيات.
-     مفيش أي بيانات شخصية: GoatCounter من غير كوكيز أساسًا. */
   function gc(path, title, isEvent) {
     try {
       if (window.goatcounter && window.goatcounter.count) {
@@ -34,7 +27,6 @@
     window.addEventListener('popstate', function () { gc(currentPath()); });
   } catch (e) {}
 
-  /* أحداث بتفيدك تعرف الطلبة بيستخدموا إيه: إتمام الاختبار، نتيجته، وضغطات قناة الواتساب */
   try {
     var _qf = window.qzFinish;
     if (typeof _qf === 'function') {
@@ -55,7 +47,6 @@
     }, true);
   } catch (e) {}
 
-  /* رابط "روح للمحتوى": بيحرّك الفوكس من غير ما يغيّر الـ hash، عشان الراوتر ميرجّعش لأول تخصص */
   try {
     var sk = document.querySelector('a.skip'), mn = document.getElementById('main');
     if (sk && mn) sk.addEventListener('click', function (e) { e.preventDefault(); mn.focus(); if (mn.scrollIntoView) mn.scrollIntoView(); });
@@ -84,7 +75,7 @@
   }
 
   btn.addEventListener('click', function () {
-    var url = location.href; /* بيشمل التخصص أو الصفحة المفتوحة (#m3 / #quiz / #compare) */
+    var url = location.href;
     if (navigator.share) {
       navigator.share({ title: document.title, text: 'دليل تخصصات أكاديمية السادات فرع أسيوط', url: url }).catch(function () {});
     } else if (navigator.clipboard && navigator.clipboard.writeText) {

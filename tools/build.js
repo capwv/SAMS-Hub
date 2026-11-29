@@ -1,11 +1,3 @@
-#!/usr/bin/env node
-/* SAMS Compass - build.js
-   بيقرأ نفس بيانات الموقع (data/majors.js + assets/app.js) وبيولّد:
-     1) صفحة ثابتة لكل تخصص:  majors/<slug>/index.html   (بتظهر في جوجل ومن غير JavaScript)
-     2) محتوى <noscript> وروابط الفوتر داخل index.html (بين علامات BUILD)
-     3) sitemap.xml
-   التشغيل (من جذر المشروع):   node tools/build.js
-   مفيش مكتبات خارجية مطلوبة. شغّله بعد أي تعديل في بيانات التخصصات أو المرتبات. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -13,12 +5,11 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://capwv.github.io/SAMS-Compass/';
-const UPDATED = '2026-11-22'; // مصدر الحقيقة الوحيد لتاريخ آخر تحديث (YYYY-MM-DD)
+const UPDATED = '2026-11-22';
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const AR_DATE = (() => { const [y, m, d] = UPDATED.split('-').map(Number); return d + ' ' + AR_MONTHS[m - 1] + ' ' + y; })();
 const SLUGS = ['mis', 'accounting', 'hr', 'public-admin', 'banking', 'finance', 'marketing', 'economics', 'actuarial', 'energy'];
 
-/* ---------- 1) تشغيل كود الموقع في بيئة وهمية عشان نجيب M النهائية ---------- */
 function stub() {
   const f = function () {};
   return new Proxy(f, {
@@ -53,7 +44,6 @@ for (const f of ['data/majors.js', ...APP_FILES]) {
 const M = JSON.parse(vm.runInContext('JSON.stringify(M.map(m=>({n:m.n,d:m.d,x:m.x,j:m.j.map(j=>({t:j.t,s:j.s,l:j.l,u:j.u,r:j.r,sn:j.sn||""}))})))', sandbox));
 if (M.length !== SLUGS.length) throw new Error('عدد التخصصات (' + M.length + ') مختلف عن SLUGS، حدّث SLUGS في build.js');
 
-/* ---------- 1.5) فحوصات الجودة (v7): لو فيه خطأ الـ build بيقف من غير ما يكتب أي ملف ---------- */
 const jk = t => { const m = String(t).match(/[A-Za-z].*$/); return m ? m[0].toLowerCase().replace(/[^a-z0-9]/g, '') : String(t).replace(/[^\u0600-\u06FF0-9]/g, ''); };
 const readData = (f, expr) => vm.runInNewContext(fs.readFileSync(path.join(ROOT, f), 'utf8') + ';' + expr, {}, { filename: f });
 const errs = [], keyOf = new Map(), DOCS = new Set();
@@ -97,7 +87,6 @@ const split = t => { const m = t.match(/[A-Za-z].*$/); return m ? { en: m[0].tri
 const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s);
 const url = i => SITE + 'majors/' + SLUGS[i] + '/';
 
-/* ---------- 2) صفحات التخصصات ---------- */
 function page(i) {
   const m = M[i], desc = clip(m.d, 100) + ' مجالات الشغل والمرتبات التقريبية لخريجي السادات أسيوط.';
   const title = m.n + ' في أكاديمية السادات فرع أسيوط: مجالات الشغل والمرتبات | SAMS Compass';
@@ -147,7 +136,6 @@ SLUGS.forEach((s, i) => {
   fs.writeFileSync(path.join(dir, 'index.html'), page(i));
 });
 
-/* ---------- 3) index.html: noscript + روابط الفوتر + JSON-LD ---------- */
 function noscript() {
   return '<noscript><section class="ns"><h2>SAMS Compass: التخصصات</h2><p>الموقع محتاج JavaScript عشان تشوف التفاصيل والاختبار. دي نسخة مبسطة، وفيه صفحة ثابتة لكل تخصص.</p>' +
     M.map((m, i) => '<h3><a href="majors/' + SLUGS[i] + '/">' + esc(m.n) + '</a></h3><p>' + esc(m.d) + '</p><ul>' +
@@ -175,7 +163,6 @@ idx = inject(idx, 'footernav', footerNav());
 idx = inject(idx, 'jsonld', siteLd());
 fs.writeFileSync(idxPath, idx);
 
-/* ---------- 3.5) توحيد تاريخ "آخر تحديث للموقع" في app.js و index.html ---------- */
 const DATE_RE = /(آخر تحديث للموقع: )\d{1,2} \S+ \d{4}/g;
 for (const f of [...APP_FILES, 'index.html']) {
   const fp = path.join(ROOT, f);
@@ -184,7 +171,6 @@ for (const f of [...APP_FILES, 'index.html']) {
   if (out !== src) fs.writeFileSync(fp, out);
 }
 
-/* ---------- 4) sitemap ---------- */
 const urls = [SITE].concat(SLUGS.map((s, i) => url(i)));
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

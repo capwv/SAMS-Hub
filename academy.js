@@ -1,4 +1,3 @@
-/* Infinity University Activity - accounts, progress sync and activity tracking (shared by all *-from-zero academies) */
 (function(){
   var S=document.currentScript; if(window.__iuaAcct) return; window.__iuaAcct=1;
   var slug=(S&&S.getAttribute('data-slug'))||(location.pathname.split('/')[1]||'site');
@@ -16,7 +15,7 @@
   function saveAcct(a){acct=a;if(a)put(KA,JSON.stringify(a));else del(KA)}
   var KO='iua-owner';function owner(){return get(KO)}function wipeLocal(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if((/progress(-v\d+)?$/i.test(k)||/-lab-v\d+$/i.test(k))&&!/^iua-/.test(k)||k==='iua-last')ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}}
   function rpc(n,a,ka){return fetch(API+n,{method:'POST',keepalive:!!ka,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){return r.json()}).catch(function(){return{error:'net'}})}
-  /* ---------- tracking ---------- */
+
   var q=[],nClicks=0;
   function track(type,meta){if(!acct||HUBMODE)return;q.push({type:type,slug:slug,meta:meta||null});if(q.length>=20)flush()}
   function flush(ka){if(!q.length)return;var b=q.splice(0,30);rpc('app_track',{p_token:acct?acct.token:null,p_anon:anon,p_events:b},ka)}
@@ -31,7 +30,7 @@
     var tx=(b.getAttribute('aria-label')||b.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
     if(!tx)return;nClicks++;track('click',{target:tx});
   },true);
-  /* ---------- progress snapshot / merge ---------- */
+
   function isP(k){return /progress(-v\d+)?$/i.test(k)&&!/^iua-/.test(k)}
   function isL(k){return /-lab-v\d+$/i.test(k)&&!/^iua-/.test(k)}
   function snap(){var p={},l={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(isP(k))p[k]=localStorage.getItem(k);else if(isL(k))l[k]=localStorage.getItem(k)}}catch(e){}return{p:p,l:l}}
@@ -66,7 +65,7 @@
         var g='iua-rl-'+slug,last=+(sessionStorage.getItem(g)||0);
         if(Date.now()-last>15000){sessionStorage.setItem(g,Date.now());push(true);return location.reload()}}
       push(true);cb&&cb(true)})}
-  /* ---------- UI ---------- */
+
   var css=el('style',{},
   '#iua-ab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:9997;display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid #334968;border-radius:14px;background:#0f1420;color:#e8ecf5;font:700 14px Cairo,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45);max-width:62vw}'+
   '#iua-ab.in{border-color:#34d399}#iua-ab b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
@@ -124,14 +123,13 @@
     var xb=am.querySelector('#iua-x');xb.onclick=function(){after=null;shut()};if(gated||after){xb.textContent='كمّل كضيف 👀';xb.onclick=guest}}
   function toast(h,ms){tst.innerHTML=h;tst.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){tst.style.display='none'},ms||6000)}
 
-  /* ---------- streak + badges ---------- */
   var BD={first_lesson:['🌱','أول درس'],lessons_10:['📘','١٠ دروس'],lessons_50:['📚','٥٠ درس'],lessons_100:['🏅','١٠٠ درس'],explorer:['🧭','مستكشف: ٣ كورسات'],first_cert:['🎓','أول شهادة'],certs_3:['🏆','٣ شهادات'],streak_3:['🔥','٣ أيام ورا بعض'],streak_7:['⚡','أسبوع كامل'],streak_30:['👑','٣٠ يوم ورا بعض']};
   var BDK=['first_lesson','lessons_10','lessons_50','lessons_100','explorer','first_cert','certs_3','streak_3','streak_7','streak_30'];
   var status=null,stT=0;
   function loadStatus(){if(!acct||HUBMODE)return;var first=!status;rpc('app_my_status',{p_token:acct.token}).then(function(r){if(!r||r.error||!r.streak)return;status=r;ui();checkBadges(r.badges.earned||[]);if(first&&am.style.display==='flex'&&am.querySelector('#iua-sv'))draw('me');streakReminder()})}
   function schedStatus(){clearTimeout(stT);stT=setTimeout(loadStatus,2500)}
   function checkBadges(e){if(!acct||!acct.user)return;var k='iua-bdg-'+acct.user.username,seen=J(get(k)),n;if(!seen)seen=[];n=e.filter(function(x){return seen.indexOf(x)<0});if(!n.length)return;put(k,JSON.stringify(e));toast('🏅 شارة جديدة!<br>'+n.slice(0,3).map(function(x){return BD[x]?BD[x][0]+' '+BD[x][1]:x}).join(' · '),7000)}
-  /* ---------- daily streak reminder ---------- */
+
   function streakReminder(){if(!acct||!status||!status.streak||HUBMODE||gated)return;
     var sk=status.streak;if(sk.days&&sk.days.indexOf(sk.today)>-1)return;
     var risk=sk.current>0,tot=(status.badges&&status.badges.lessons)||0;
@@ -155,7 +153,7 @@
     h+='</div>';
     h+=u.hidden?'<p class="s">ملفك العام مقفول لأنك مخفي من لوحة المتصدرين.</p>':'<div class="row"><a class="b" target="_blank" rel="noopener" href="'+HUB+'profile.html?u='+encodeURIComponent(u.username)+'">🪪 ملفي العام</a></div>';
     return h}
-  /* ---------- resume where you stopped ---------- */
+
   var resumed=0;
   function titleOf(id){var n=document.querySelector('.nav-item[data-id="'+id+'"]');if(!n)return '';var sp=n.querySelectorAll('span');return sp.length?sp[sp.length-1].textContent.trim():''}
   function lastId(){var sn=snap(),id=null;for(var k in sn.p){var o=J(sn.p[k]);if(o&&o.lastLesson)id=o.lastLesson}return id}
@@ -182,7 +180,7 @@
   window.__iuaAccount={open:open,track:track};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
-;/* standalone waw: Cairo draws a lone و like a Latin g next to Latin words, so render it with Noto Sans Arabic */
+;
 (function(){if(window.__waw)return;window.__waw=1;try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600&display=swap';document.head.appendChild(l);var st=document.createElement('style');st.textContent=".w{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif!important;font-weight:600}";document.head.appendChild(st)}catch(e){}
 var RE=/(^|\s)\u0648(?=\s|$)/,SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,TEXTAREA:1,OPTION:1,TITLE:1,NOSCRIPT:1,INPUT:1};
 function fix(n){if(n.nodeType===3){if(!RE.test(n.nodeValue))return;var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.isContentEditable)return;var f=document.createDocumentFragment(),s=n.nodeValue,re=/(^|\s)\u0648(?=\s|$)/g,last=0,m;while((m=re.exec(s))){var at=m.index+m[1].length;f.appendChild(document.createTextNode(s.slice(last,at)));var sp=document.createElement('span');sp.className='w';sp.textContent='\u0648';f.appendChild(sp);last=at+1}f.appendChild(document.createTextNode(s.slice(last)));p.replaceChild(f,n)}else if(n.nodeType===1&&n.className!=='w'&&!SKIP[n.nodeName]){var c=n.firstChild;while(c){var nx=c.nextSibling;fix(c);c=nx}}}

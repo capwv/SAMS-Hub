@@ -1,5 +1,3 @@
-/* SAMS Compass — ba-majors.js — تخصصات إدارة الأعمال والاقتصاد والاكتواري والطاقة (BA): التابات، بطاقات التخصصات، وبياناتها الإضافية. */
-/* ===== التخصصات الجديدة: إدارة الأعمال (بنوك + تمويل + تسويق)، الاقتصاد، العلوم الاكتوارية ===== */
 const BA=[4,5,6,9];
 const TABS=[[0,'fa-laptop-code'],[1,'fa-calculator'],['ba','fa-briefcase'],[2,'fa-users'],[7,'fa-chart-line'],[8,'fa-percent'],[3,'fa-landmark']];
 const BAT=[[4,'fa-building-columns','Banking','إدارة البنوك'],[5,'fa-coins','Finance & Investment','التمويل والاستثمار'],[6,'fa-bullhorn','Marketing & E-commerce','التسويق والتجارة الإلكترونية'],[9,'fa-oil-well','Petroleum & Energy','المنشآت البترولية والطاقة']];
@@ -7,12 +5,10 @@ function setTab(i){[...tabs.children].forEach((b,x)=>b.setAttribute('aria-presse
 function showBA(){setTab('ba');
  out.innerHTML=`<h2 class="text-2xl md:text-3xl font-black text-white mb-2">إدارة الأعمال</h2><span class="hrs">48 ساعة معتمدة</span><p class="gp">تخصص رئيسي واحد بتختار جواه مسار: إدارة البنوك، أو التمويل والاستثمار، أو التسويق والتجارة الإلكترونية، أو إدارة المنشآت البترولية والطاقة. كل مسار له مجالات شغل وتدريب وكورسات ولينكات خاصة بيه.</p><h3 class="gh3">اختار المسار</h3><div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-2">${BAT.map(t=>`<button class="subj-card panel rounded-2xl p-4" style="--c:#2dd4bf" onclick="show(${t[0]})"><div class="subj-icon w-11 h-11 rounded-xl flex items-center justify-center mb-2"><i aria-hidden="true" class="fa-solid ${t[1]}"></i></div><div class="font-extrabold text-white text-sm" dir="ltr">${t[2]}</div><div class="ar">${t[3]}</div></button>`).join('')}</div><p class="gnote"><b>آخر تحديث للموقع: 22 نوفمبر 2026.</b> الأرقام تقديرات تقريبية شهرية بالجنيه المصري، واللي عليه علامة «موثّق» مبني على استبيان Paylab مصر (إجمالي قبل الضرايب والتأمينات)، والباقي تقدير تحريري معايَر على وظايف قريبة، ومفيش مصدر رسمي واحد. أغلبها للقاهرة والمدن الكبيرة، والشغل الحضوري في أسيوط والصعيد غالبًا أقل، والريموت هو اللي بيقرّب الفرق. أسماء الشركات أمثلة مش ضمان إنها بتوظف دلوقتي، وللتأكد قارن الرقم بصفحات المرتبات في Wuzzuf و LinkedIn و Glassdoor واعتبره مؤشر مش وعد.</p>`}
 
-/* مضاعفات المرتب حسب القطاع (حكومي / خاص / متعدد الجنسيات) */
 FAC.push([[.8,.75],[1,1],[1.3,1.45]],[[.6,.55],[1,1],[1.35,1.5]],[[.6,.55],[1,1],[1.35,1.5]],[[.6,.55],[1,1],[1.35,1.5]],[[.6,.55],[1,1],[1.35,1.5]],[[.8,.75],[1,1],[1.3,1.45]]);
 AV.unshift([/Remote Bookkeeper/,'pm']);
 AV.unshift([/VC Analyst|Investor Relations|Wealth Manager|Business Development|Digital Marketer|Content Manager|E-commerce|Brand & Market/,'pm']);
 
-/* ريموت وفري لانس */
 RMT.unshift(
 [/Cyber/,1,1,0,"الأمن السيبراني ممكن ريموت مع شركات أمن خارجية بعد خبرة وشهادة زي Security+، لكن المبتدئ غالبًا بيبدأ من مركز عمليات أمن SOC أو شركة بحضور، والمنافسة على أول وظيفة عالية."],
 [/Relationship Officer/,0,0,2,"شغل فرع بحضور، وفرص الريموت فيه شبه معدومة."],
@@ -48,7 +44,6 @@ RMT.unshift(
 );
 TIERS.unshift([/Financial Analyst|Actuarial Analyst|ERM Analyst/,3],[/Digital Marketer|Content Manager|E-commerce/,3],[/Business Development|Brand & Market/,4]);
 
-/* جهات التوظيف */
 POOL.insurance=["شركات تأمين","مصر للتأمين · مصر لتأمينات الحياة · Allianz Egypt · GIG Egypt · MetLife Egypt"];
 POOL.brokers=["سمسرة وبنوك استثمار وإدارة أصول","EFG Holding · CI Capital · Beltone · Naeem · Thndr"];
 POOL.agency=["وكالات إعلان وتسويق","وكالات إعلان وتسويق رقمي وسوشيال ميديا في القاهرة والإسكندرية · أقسام التسويق في الشركات الكبيرة"];
@@ -92,7 +87,6 @@ EMPR.unshift(
 );
 IC.push(["Digital Marketer","fa-bullhorn"],["Relationship","fa-handshake"],["Insurance","fa-umbrella"],["Pension","fa-umbrella"],["ERM","fa-triangle-exclamation"],["Feasibility","fa-calculator"],["Development Consultant","fa-hand-holding-heart"],["Financial Analyst","fa-chart-pie"],["اقتصادي","fa-chart-line"],["Energy","fa-bolt"]);
 
-/* تدريب وفرص شغل (نفس شكل باقي التخصصات) */
 OPP.push(
 {tr:["دورات المعهد المصرفي المصري EBI، وتابع برامجه للطلبة والخريجين (زي التدريب من أجل التوظيف TFE)","برامج الخريجين والتدريب الصيفي في CIB والأهلي وبنك مصر و QNB وبنك القاهرة","برامج Management Trainee في البنوك الخاصة والأجنبية","دورات الائتمان والتحليل المالي والمخاطر","شهادة CAMS لمكافحة غسل الأموال بعد خبرة","كورسات Excel والتحليل المالي والنمذجة"],
  sec:[["حكومي","البنك المركزي المصري · البنك الأهلي المصري · بنك مصر · بنك القاهرة · الهيئة العامة للرقابة المالية"],["خاص محلي","CIB · QNB Egypt · Faisal Islamic Bank · HDB · Credit Agricole Egypt · شركات تمويل مثل MNT-Halan و valU"],["متعدد الجنسيات","HSBC Egypt · Emirates NBD Egypt · Mashreq Egypt · ADIB Egypt · بنك الإسكندرية (Intesa Sanpaolo)"]],
@@ -114,7 +108,6 @@ OPP.push(
  roles:["Admin / Finance Intern","Energy Analyst Intern","Procurement Assistant","Contracts Assistant","Renewable Projects Intern","HSE Trainee"]}
 );
 
-/* كورسات ولينكات */
 ML.push(
 [["المعهد المصرفي المصري EBI","الذراع التدريبي للبنك المركزي: دورات وشهادات مصرفية","https://ebi.gov.eg/","fa-solid fa-building-columns"],["البنك المركزي المصري","القوانين والتقارير والإحصاءات المصرفية","https://www.cbe.org.eg/","fa-solid fa-landmark"],["ACAMS","شهادة CAMS لمكافحة غسل الأموال","https://www.acams.org/","fa-solid fa-certificate"],["GARP – FRM","شهادة FRM لإدارة المخاطر","https://www.garp.org/","fa-solid fa-certificate"],["CFI – Corporate Finance Institute","كورسات تحليل مالي ونمذجة وبنوك","https://corporatefinanceinstitute.com/","fa-solid fa-chart-line"],["الهيئة العامة للرقابة المالية","تنظيم الأسواق والخدمات المالية غير المصرفية","https://www.fra.gov.eg/","fa-solid fa-scale-balanced"]],
 [["CFA Institute","شهادة CFA وموارد التحليل الاستثماري","https://www.cfainstitute.org/","fa-solid fa-certificate"],["البورصة المصرية EGX","معلومات الأسهم المقيدة والتثقيف الاستثماري","https://www.egx.com.eg/","fa-solid fa-chart-line"],["CFI – Corporate Finance Institute","Financial Modeling و Valuation","https://corporatefinanceinstitute.com/","fa-solid fa-calculator"],["Investopedia","شرح مبسط لمفاهيم الاستثمار والتمويل","https://www.investopedia.com/","fa-solid fa-book-open-reader"],["الهيئة العامة للرقابة المالية","تنظيم أسواق المال والتأمين والتمويل","https://www.fra.gov.eg/","fa-solid fa-scale-balanced"],["Khan Academy – Economics & Finance","أساسيات التمويل والاقتصاد مجانًا","https://www.khanacademy.org/economics-finance-domain","fa-solid fa-graduation-cap"]],
@@ -124,7 +117,6 @@ ML.push(
 [["الهيئة المصرية العامة للبترول EGPC","أخبار قطاع البترول المصري وشركاته","https://www.egpc.com.eg/","fa-solid fa-oil-well"],["IEA – International Energy Agency","تقارير وبيانات الطاقة عالميًا","https://www.iea.org/","fa-solid fa-bolt"],["U.S. EIA","بيانات وتحليلات أسواق الطاقة والبترول","https://www.eia.gov/","fa-solid fa-chart-line"],["OPEC","تقارير سوق البترول والإحصاءات","https://www.opec.org/","fa-solid fa-oil-well"],["IRENA","بيانات وتقارير الطاقة المتجددة","https://www.irena.org/","fa-solid fa-solar-panel"],["NEBOSH","شهادات السلامة والصحة المهنية","https://www.nebosh.org.uk/","fa-solid fa-helmet-safety"],["IOSH","كورسات وشهادات السلامة المهنية","https://iosh.com/","fa-solid fa-helmet-safety"],["CIPS","شهادات المشتريات والعقود","https://www.cips.org/","fa-solid fa-file-contract"]]
 );
 
-/* خطة الكورسات سنة بسنة للتخصصات الجديدة */
 BASE.push(
 [["english","excel","accounting","bankops"],["creditrisk","excelAdv","softskills"],["aml","finmodel"],[]],
 [["english","excel","accounting","econ"],["finmodel","stat","invest"],["powerbi","python"],["cfa"]],

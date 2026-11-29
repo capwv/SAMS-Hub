@@ -1,4 +1,3 @@
-/* SAMS learning roadmaps: ordered paths across the academies, progress from the account, self-confirmed capstone, path certificate. */
 (function(){
 var API='https://ttbhkelmmnhoohucewda.supabase.co/rest/v1/rpc/',KEY='sb_publishable_dtIO-b76YDbgp6RNCr_mjA_LZLdc1Z8';
 var A={

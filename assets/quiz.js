@@ -1,5 +1,3 @@
-/* SAMS Compass — quiz.js — اختبار تحديد التخصص (٣٨ سؤال): الأسئلة والأوزان والحساب والنتيجة، ودوال التنقل وعنوان التاب. */
-/* ===== روابط لكل صفحة + عنوان التاب + نقل الـ focus + ملاحظات ===== */
 const _s=show,_j=job,_b=showBA;let _nav=false,_ready=false,_ui=false;['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{_ui=true},{capture:true,once:true}));
 const _go=h=>{if(_nav||!_ready)return;try{if(location.hash!==h)history.pushState(null,'',h)}catch(e){}};
 const _ttl=t=>{const s=document.getElementById('sr');if(s)s.textContent=t||'';document.title=t?t+' | SAMS Compass':'SAMS Compass | دليل التخصصات'};
@@ -8,12 +6,12 @@ const NEEDX=/UI\/UX|Cybersecurity|QA|DBA|Web|Low-Code/;
 show=function(i,k){_s(i,k);_go(k?'#m'+i+'-'+k:'#m'+i);_ttl(M[i].n);_foc()};
 showBA=function(){_b();_go('#ba');_ttl('إدارة الأعمال');_foc()};
 job=function(i,x){_j(i,x);let h=out.innerHTML;if(i==0&&NEEDX.test(M[i].j[x].t))h=h.replace('</h2>','</h2><span class="hrs" style="margin:.4rem 0">محتاج تعلم ذاتي إضافي برا مواد المنهج</span>');out.innerHTML=h;_go('#m'+i+'-j'+x);_ttl(sp(M[i].j[x].t)[0]);_foc()};
-/* ===== اختبار تحديد التخصص (٣٨ سؤال اختيار من متعدد) ===== */
+
 const QK=['NUM','MATH','TECH','DATA','PEOPLE','SALES','CREATE','WRITE','RULES','MARKETS','PM','EXAMS','STABLE','REMOTE','ENERGY','ECON'];
 const QL={NUM:'الأرقام والدقة',MATH:'الرياضيات والإحصاء',TECH:'التكنولوجيا والنظم',DATA:'تحليل البيانات',PEOPLE:'التعامل مع الناس',SALES:'الإقناع والمبيعات',CREATE:'الإبداع وصناعة المحتوى',WRITE:'الكتابة والبحث',RULES:'التنظيم واللوائح والقوانين',MARKETS:'الأسواق والفلوس والاستثمار',PM:'التخطيط وقيادة المشروعات',EXAMS:'الصبر على الامتحانات المهنية',STABLE:'الاستقرار الوظيفي',REMOTE:'الشغل عن بعد والفري لانس',ENERGY:'قطاع الطاقة والبترول',ECON:'فهم الاقتصاد والسياسات العامة'};
 const QW=s=>{const o={};(s||'').replace(/([A-Z]+)(\d)/g,(_,k,n)=>{o[k]=+n;return ''});return o};
 const QS=['بتحب تعمل إيه؟','شخصيتك وطريقتك في الشغل','مهاراتك وراحتك','أهدافك وظروفك'];
-/* [قسم, نص السؤال, [[الاختيار, أوزان]], id اختياري] */
+
 const QB=[
 [0,'في مشروع جماعي في الكلية، غالبًا بتلاقي نفسك بتعمل إيه؟',[['بحسب الميزانية وأظبط الأرقام','NUM2 RULES1'],['أرتب الشغل والمواعيد وأتابع الكل','PM3 RULES1'],['أصمم الفكرة والشكل والعرض','CREATE3'],['أكلم الناس وأقنعهم وأمثّل الفريق','PEOPLE2 SALES2']]],
 [0,'أي نشاط من دول بيشدك أكتر؟',[['أحلل جدول بيانات كبير وأطلع منه معلومة مفيدة','DATA3 NUM1'],['أبني موقع أو أداة أو أتمتة لشغل بيتعمل يدوي','TECH3'],['أكتب تقرير أو مقال بيشرح قضية','WRITE3'],['أتابع أسعار الأسهم والدولار والذهب','MARKETS3']]],
@@ -57,7 +55,6 @@ const QB=[
 [3,'لو هتشتغل على بحث كبير، تحب تدرس:',[['أثر قرار حكومي على الأسعار والبطالة','ECON3 WRITE1 DATA1'],['أداء شركة وهل سعر سهمها عادل','MARKETS3 NUM1'],['احتمال وقوع حوادث ومخاطر على الناس وتسعيرها','MATH3 DATA1'],['رضا الموظفين وأسباب استقالتهم','PEOPLE2 DATA1']]],
 ].map(q=>({s:q[0],t:q[1],o:q[2].map(o=>({t:o[0],w:QW(o[1])})),id:q[3]}));
 
-/* ملف كل تخصص: درجة أهمية كل ميل (٠–٥). الترتيب = ترتيب M بعد إعادة الترتيب */
 const MV=[
 'TECH5 DATA4 PM3 NUM2 RULES2 PEOPLE2 CREATE1 MATH2 REMOTE3',
 'NUM5 RULES5 EXAMS2 DATA2 STABLE2 REMOTE2',
@@ -70,7 +67,7 @@ const MV=[
 'MATH5 EXAMS5 NUM3 DATA3 RULES3',
 'ENERGY5 PM3 RULES3 NUM3 STABLE3 MARKETS1'
 ].map(QW);
-/* ملف كل مجال (الأولى تطابق الأدق). الريموت والحكومي بيتحسبوا كمان من بيانات الموقع نفسه */
+
 const FR=[
 ['Economic Data Analyst','DATA5 MATH3 TECH2 NUM2 ECON3'],['Government Data Analyst','DATA4 STABLE4 RULES2 TECH2'],['Insurance Data Analyst','DATA5 MATH3 TECH3'],
 ['BI / Power BI','DATA5 TECH4 NUM2'],['HR Analytics','DATA5 PEOPLE2 NUM3 TECH2'],['Data Analyst','DATA5 TECH3 NUM2 MATH2 WRITE1'],
@@ -103,7 +100,6 @@ function fvec(i,j){const r=FR.find(x=>j.t.includes(x[0]));const v=Object.assign(
  const rm=RMT.find(x=>x[0].test(j.t));if(rm){const s=rm[1]+rm[2];if(s>0)v.REMOTE=Math.max(v.REMOTE||0,Math.round(s*1.25))}
  const av=avail(j.t);if(av.length<3&&av.includes('g'))v.STABLE=Math.max(v.STABLE||0,4);return v}
 
-/* الحساب: كل ميل بيتحول لدرجة معيارية (z) مقارنة بالإجابة العشوائية، فمفيش ميل بياخد وزن زيادة عن غيره */
 const QZ_KEY='sams_compass_qz_v1';
 let qz={a:[],done:false,busy:false};
 function qzLoad(){try{const s=localStorage.getItem(QZ_KEY);if(s){const d=JSON.parse(s);if(Array.isArray(d.a))qz.a=d.a.slice(0,QB.length);qz.done=!!d.done}}catch(e){}}
@@ -127,7 +123,6 @@ function qzUpdateBanner(){const btn=document.querySelector('.qz-cta');if(!btn)re
  else if(n>0){tx.innerHTML=`<b>كمّل اختبار تحديد التخصص (متسجل ليك ${n} من ${QB.length} سؤال)</b><small>إجاباتك محفوظة تلقائيًا على جهازك · دوس تكمل من آخر سؤال وقفت عنده</small>`}
  else{tx.innerHTML=`<b>مش عارف تختار تخصصك؟ اعمل اختبار تحديد التخصص</b><small>40 سؤال اختيار من متعدد · حوالي 8 دقايق · ترشيح إرشادي للتخصص ومجال الشغل، مش حكم نهائي (وبتتحفظ النتيجة تلقائيًا)</small>`}}
 
-/* الواجهة */
 function qzMount(h){[...tabs.children].forEach(b=>b.setAttribute('aria-pressed','false'));clearTimeout(qzT);out.innerHTML=h;
  _go('#quiz');_ttl('اختبار تحديد التخصص');_foc();qz.busy=false;
  const r=out.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)out.scrollIntoView({behavior:'smooth',block:'start'})}
