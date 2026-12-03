@@ -89,7 +89,7 @@
   var tst=el('div',{id:'iua-tst'});
   var ERR={bad_username:'اسم المستخدم لازم يكون حروف إنجليزي وأرقام و _ . من ٣ لـ ٢٤ حرف',bad_password:'كلمة السر لازم تكون ٦ حروف على الأقل',taken:'الاسم ده متاخد، جرّب اسم تاني',bad_credentials:'اسم المستخدم أو كلمة السر غلط',locked:'محاولات غلط كتير، جرّب بعد ١٠ دقايق',busy:'الضغط عالي دلوقتي، جرّب كمان شوية',net:'مفيش اتصال بالإنترنت، جرّب تاني',auth:'الجلسة خلصت، سجّل دخول تاني'};
   function ui(){if(acct&&acct.user){btn.className='';btn.setAttribute('class','in');btn.innerHTML='<span>👤</span><b>'+esc(acct.user.name||acct.user.username)+'</b>'+(status&&status.streak&&status.streak.current>0?'<i>🔥'+status.streak.current+'</i>':'')}else{btn.removeAttribute('class');btn.innerHTML='<span>💾</span><b>احفظ تقدمك · سجّل</b>'}}
-  function open(tab){track('auth_open',{tab:tab||'x'});if(acct&&!status&&!HUBMODE)loadStatus();am.style.display='flex';draw(tab||(acct?'me':'in'))}
+  function open(tab){track('auth_open',{tab:tab||'x'});if(acct&&!status)loadStatus();am.style.display='flex';draw(tab||(acct?'me':'in'))}
   function lock(){if(isG())return;gated=true;document.documentElement.classList.add('iua-lock');am.className='gate';am.style.display='flex';draw('up')}
   function unlock(){gated=false;document.documentElement.classList.remove('iua-lock');am.className='';setTimeout(resumeInit,2500)}
   function isG(){try{return sessionStorage.getItem('iua-guest')==='1'}catch(e){return false}}
@@ -126,7 +126,7 @@
   var BD={first_lesson:['🌱','أول درس'],lessons_10:['📘','١٠ دروس'],lessons_50:['📚','٥٠ درس'],lessons_100:['🏅','١٠٠ درس'],explorer:['🧭','مستكشف: ٣ كورسات'],first_cert:['🎓','أول شهادة'],certs_3:['🏆','٣ شهادات'],streak_3:['🔥','٣ أيام ورا بعض'],streak_7:['⚡','أسبوع كامل'],streak_30:['👑','٣٠ يوم ورا بعض']};
   var BDK=['first_lesson','lessons_10','lessons_50','lessons_100','explorer','first_cert','certs_3','streak_3','streak_7','streak_30'];
   var status=null,stT=0;
-  function loadStatus(){if(!acct||HUBMODE)return;var first=!status;rpc('app_my_status',{p_token:acct.token}).then(function(r){if(!r||r.error||!r.streak)return;status=r;ui();checkBadges(r.badges.earned||[]);if(first&&am.style.display==='flex'&&am.querySelector('#iua-sv'))draw('me');streakReminder()})}
+  function loadStatus(){if(!acct)return;var first=!status;rpc('app_my_status',{p_token:acct.token}).then(function(r){if(!r||r.error||!r.streak)return;status=r;ui();if(!HUBMODE)checkBadges(r.badges.earned||[]);if(first&&am.style.display==='flex'&&am.querySelector('#iua-sv'))draw('me');streakReminder()})}
   function schedStatus(){clearTimeout(stT);stT=setTimeout(loadStatus,2500)}
   function checkBadges(e){if(!acct||!acct.user)return;var k='iua-bdg-'+acct.user.username,seen=J(get(k)),n;if(!seen)seen=[];n=e.filter(function(x){return seen.indexOf(x)<0});if(!n.length)return;put(k,JSON.stringify(e));toast('🏅 شارة جديدة!<br>'+n.slice(0,3).map(function(x){return BD[x]?BD[x][0]+' '+BD[x][1]:x}).join(' · '),7000)}
 
@@ -173,7 +173,7 @@
     btn.onclick=function(){open()};am.addEventListener('click',function(e){if(e.target===am)shut()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&am.style.display==='flex')shut()});
     track('view',{ref:(document.referrer||'').slice(0,60)});
     if(acct&&acct.user){var ow=owner(),cu=acct.user.username;if(!ow)put(KO,cu);else if(ow!==cu){wipeLocal();put(KO,cu);if(!HUBMODE){location.reload();return}}}
-    if(acct){rpc('app_me',{p_token:acct.token}).then(function(r){if(r&&r.error==='auth'){saveAcct(null);ui();if(!HUBMODE)lock()}else if(r&&r.user){acct.user=r.user;saveAcct(acct);ui();if(!HUBMODE){pull();loadStatus()}}else if(r&&r.error==='auth'&&false){}})}
+    if(acct){rpc('app_me',{p_token:acct.token}).then(function(r){if(r&&r.error==='auth'){saveAcct(null);ui();if(!HUBMODE)lock()}else if(r&&r.user){acct.user=r.user;saveAcct(acct);ui();if(!HUBMODE)pull();loadStatus()}else if(r&&r.error==='auth'&&false){}})}
     setInterval(nudge,5000);fixCopy();setTimeout(resumeInit,1800);
     if(HUBMODE){document.addEventListener('click',function(e){if(acct||isG())return;var a=e.target&&e.target.closest&&e.target.closest('a[href*="-from-zero"]');if(!a)return;e.preventDefault();e.stopPropagation();after=a.href;am.className='hub';am.style.display='flex';draw('up')},true)}else if(!acct)lock()}
   function fixCopy(){var o='تقدمك بيتحفظ لوحده في المتصفح، فممكن تقفل وترجع تكمل من مكانك.',n='سجّل حساب ببلاش وتقدمك يتحفظ على حسابك، فتكمل من مكانك على أي جهاز حتى لو مسحت المتصفح.';var w=document.createTreeWalker(document.body,4),t;while(t=w.nextNode())if(t.nodeValue.indexOf(o)>-1)t.nodeValue=t.nodeValue.replace(o,n)}
