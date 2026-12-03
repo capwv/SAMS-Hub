@@ -1,6 +1,6 @@
 const _s=show,_j=job,_b=showBA;let _nav=false,_ready=false,_ui=false;['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{_ui=true},{capture:true,once:true}));
 const _go=h=>{if(_nav||!_ready)return;try{if(location.hash!==h)history.pushState(null,'',h)}catch(e){}};
-const _ttl=t=>{const s=document.getElementById('sr');if(s)s.textContent=t||'';document.title=t?t+' | SAMS Compass':'SAMS Compass | دليل التخصصات'};
+const _ttl=t=>{const s=document.getElementById('sr');if(s)s.textContent=t||'';document.title=t?t+' | SAMS Hub':'SAMS Hub | دليل التخصصات'};
 const _foc=()=>{if(!_ready||!_ui)return;const h=out.querySelector&&out.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.style.outline='none';h.focus({preventScroll:true})}};
 const NEEDX=/UI\/UX|Cybersecurity|QA|DBA|Web|Low-Code/;
 show=function(i,k){_s(i,k);_go(k?'#m'+i+'-'+k:'#m'+i);_ttl(M[i].n);_foc()};
@@ -168,6 +168,5 @@ function qzResult(){const{z,ms}=qzCalc(),n=qzN(),t=ms[0],m=M[t.i],tr=qzTraits(t.
  <p class="gnote"><b>آخر تحديث للموقع: 22 نوفمبر 2026.</b> الأرقام تقديرات تقريبية شهرية بالجنيه المصري، واللي عليه علامة «موثّق» مبني على استبيان Paylab مصر (إجمالي قبل الضرايب والتأمينات)، والباقي تقدير تحريري معايَر على وظايف قريبة، ومفيش مصدر رسمي واحد. أغلبها للقاهرة والمدن الكبيرة، والشغل الحضوري في أسيوط والصعيد غالبًا أقل، والريموت هو اللي بيقرّب الفرق. أسماء الشركات أمثلة مش ضمان إنها بتوظف دلوقتي، وللتأكد قارن الرقم بصفحات المرتبات في Wuzzuf و LinkedIn و Glassdoor واعتبره مؤشر مش وعد.</p>
  <div class="mt-4 flex flex-wrap gap-2"><button class="team-btn" onclick="qzAsk(0)"><i aria-hidden="true" class="fa-solid fa-rotate"></i> راجع إجاباتك</button><button class="gtab" onclick="qzReset()">اعمل الاختبار من الأول</button><button class="gtab" onclick="qzCopy()"><i aria-hidden="true" class="fa-solid fa-copy"></i> انسخ النتيجة</button></div>`)}
 function qzCopy(){const{ms}=qzCalc(),t=ms[0],m=M[t.i],f=t.f.slice(0,3).map(x=>sp(M[t.i].j[x.x].t)[0]).join('، ');
- const s=`نتيجة اختبار SAMS Compass: أنسب تخصص ليا "${m.n}". أنسب المجالات: ${f}.`;
+ const s=`نتيجة اختبار SAMS Hub: أنسب تخصص ليا "${m.n}". أنسب المجالات: ${f}.`;
  try{navigator.clipboard.writeText(s).then(()=>alert('تم النسخ'),()=>prompt('انسخ النتيجة:',s))}catch(e){prompt('انسخ النتيجة:',s)}}
-
