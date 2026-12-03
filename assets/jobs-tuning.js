@@ -1,4 +1,4 @@
-(()=>{const K=[0,1,5,9,2,3,4,7,8,6,10].map(i=>M[i]);M.length=0;M.push(...K)})();
+(()=>{const K=[0,1,5,9,2,3,4,7,8,6].map(i=>M[i]);M.length=0;M.push(...K)})();
 M.forEach(m=>{if(typeof m.x=='string')m.x=[m.x];if(!m.x)m.x=[m.d]});
 const AJ=(i,a)=>{const have=M[i].j.map(j=>sp(j.t)[0].toLowerCase());P(a).forEach(j=>{if(!have.includes(sp(j.t)[0].toLowerCase()))M[i].j.push(j)})};
 AJ(0,["مطور Odoo / ERP Functional Consultant|13–25 ألف مبتدئ · 45–100 ألف سينيور|Junior Consultant>Functional Consultant>Senior>ERP Manager|تحليل احتياج الشركة وضبط موديولات المحاسبة والمخازن والمبيعات في نظام ERP.|فهم عمليات الأعمال، Odoo/SAP، SQL، تواصل مع العملاء.",
@@ -57,6 +57,11 @@ M[0].j=[
 
 ED(1,'Remote Bookkeeper',{sn:'الرقم بالجنيه كأنه شغل محلي. الدخل الفعلي ريموت بالدولار حسب العميل (حوالي 250–500$ شهريًا في البداية)، وده بيتحدد في قسم الريموت تحت.'});
 ED(0,'Cybersecurity',{sn:'الفرق كبير بين الرقمين لأن الأمن السيبراني بيتسعّر حسب التخصص (SOC أو اختبار اختراق أو GRC) والشهادات (Security+ وغيرها) والخبرة وإنجليزي الشركة.'});
+
+AJ(0,["مدقق نظم وحوكمة بيانات IT Auditor & Data Governance|13–21 ألف مبتدئ · 29–36 ألف سينيور|IT Auditor>Senior Auditor>GRC Analyst>GRC Manager>Head of Audit|مراجعة ضوابط الأنظمة والصلاحيات، تقييم المخاطر، توثيق الأدلة، وتجهيز الشركة لشهادات ISO 27001.|فهم ضوابط ITGC، Excel و SQL، كتابة تقارير، إنجليزي، ويفضّل CISA.",
+"مسؤول شبكات وأمن الشبكة IT Network Administrator|11–19 ألف مبتدئ · 26–33 ألف سينيور|Network Admin>Senior Admin>Network Security Engineer>Infrastructure Lead|تركيب وصيانة الشبكة، إدارة الصلاحيات والـ VPN والجدار الناري، متابعة اللوجات، وسد ثغرات الإعدادات.|TCP/IP، CCNA، جدار ناري و VPN، Windows Server و Linux، وإنجليزي."]);
+ED(0,'IT Auditor & Data Governance',{w:'مواد المراجعة والحوكمة، CISA أو ISO 27001 Lead Implementer، وأي شهادة GRC بعدها.'});
+ED(0,'Network Administrator',{w:'CCNA، مواد الشبكات في الكلية، Packet Tracer، ومسار Networking Basics المجاني من Cisco على Skills for All.'});
 ED(5,'محلل استثمار',{sn:'الأرقام دي غير العمولات. والشغل كسمسار بيحتاج تسجيل أو ترخيص من الهيئة العامة للرقابة المالية (FRA)، فراجع الشروط الحالية على موقعها.'});
 ED(8,'Actuarial Analyst',{sn:'السوق المحلي للأكتواري صغير (شركات التأمين وإعادة التأمين والمعاشات). الرقم الأعلى بيخص اللي خلّص عدد كبير من امتحانات IFoA/SOA، أو بيشتغل مع شركة أجنبية أو ريموت. وفي أول سنين الامتحانات هي الأولوية.'});
 ED(8,'Pricing Actuary',{sn:'فرص التسعير قليلة محليًا، والرقم الأعلى مرتبط بالامتحانات المهنية والشغل مع شركات إقليمية أو أجنبية.'});
