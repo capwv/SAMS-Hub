@@ -1,9 +1,15 @@
-var CACHE = 'sams-compass-v16-hub';
+var CACHE = 'sams-hub-v17';
 
 var CORE = [
   './',
   'index.html',
   'platforms.html',
+  'compass.html',
+  'roadmaps.html',
+  'remote-jobs.html',
+  'opportunities.html',
+  'leaderboard.html',
+  'profile.html',
   'site.webmanifest',
   'platforms.webmanifest',
   'assets/style.css',
@@ -11,13 +17,28 @@ var CORE = [
   'assets/logo.webp',
   'assets/favicon.png',
   'assets/icon-192.png',
-  'assets/icon-512.png'
+  'assets/icon-512.png',
+  'assets/sams-bg.js',
+  'majors/accounting/',
+  'majors/actuarial/',
+  'majors/banking/',
+  'majors/economics/',
+  'majors/energy/',
+  'majors/finance/',
+  'majors/hr/',
+  'majors/marketing/',
+  'majors/mis/',
+  'majors/public-admin/'
 ];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).catch(function () {})
+    caches.open(CACHE).then(function (c) {
+      return Promise.all(CORE.map(function (u) {
+        return c.add(u).catch(function () {});
+      }));
+    })
   );
 });
 
