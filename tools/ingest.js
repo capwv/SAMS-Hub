@@ -38,7 +38,7 @@ if (errs.length) { console.error('✖ في مشاكل في الملف:\n- ' + er
 
 const med = a => { const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 const k = n => Math.round(n / 1000 * 10) / 10;
-const out = ['SAMS Compass - تقرير الإعلانات (' + rows.length + ' إعلان، ' + by.size + ' وظيفة)', '', 'مهم: الوظيفة بتتوثّق بس لو فيها ' + MIN + ' إعلان أو أكتر. العينة الأصغر بتظهر في التقرير بس.', ''];
+const out = ['SAMS Hub - تقرير الإعلانات (' + rows.length + ' إعلان، ' + by.size + ' وظيفة)', '', 'مهم: الوظيفة بتتوثّق بس لو فيها ' + MIN + ' إعلان أو أكتر. العينة الأصغر بتظهر في التقرير بس.', ''];
 const entries = [];
 for (const [key, ps] of by) {
   const j = site.get(key), jr = ps.filter(p => p.level === 'junior'), sr = ps.filter(p => p.level === 'senior');
