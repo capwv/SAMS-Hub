@@ -50,7 +50,9 @@
   function kkKey(){return 'iua-kk-'+slug}
   function regKeys(){var a=J(get(kkKey()));return a instanceof Array?a:[]}
   function rememberKey(k){var a=regKeys();if(a.indexOf(k)<0){a.push(k);if(a.length>24)a=a.slice(-24);put(kkKey(),JSON.stringify(a))}}
-  function courseBase(){return ownKey?baseOf(ownKey):(get(kbKey())||'')}
+  function pageIds(){var ids={},has=0;try{[].forEach.call(document.querySelectorAll('.nav-item[data-id]'),function(e){ids[e.getAttribute('data-id')]=1;has=1})}catch(e){}return has?ids:null}
+  function guessKey(sn,ids){var best='',bn=0;for(var k in sn.p){var o=J(sn.p[k]);if(!o||!o.done)continue;var n=0;for(var d in o.done)if(o.done[d]&&ids[d])n++;if(n>bn){bn=n;best=k}}return best}
+  function courseBase(){if(ownKey)return baseOf(ownKey);var b=get(kbKey());if(b)return b;var ids=pageIds();if(!ids)return '';var k=guessKey(snap(),ids);if(!k)return '';b=baseOf(k);put(kbKey(),b);return b}
   function sliceOf(sn){var reg=regKeys(),b=courseBase(),p={},l={},k,n=0,useReg=reg.length>0;
     if(!useReg&&b){reg=[];for(k in sn.p)if(baseOf(k)===b)reg.push(k);for(k in sn.l)if(baseOf(k)===b)reg.push(k);if(reg.length)put(kkKey(),JSON.stringify(reg));useReg=reg.length>0}
     if(useReg){for(k in sn.p)if(reg.indexOf(k)>-1){p[k]=sn.p[k];n++}for(k in sn.l)if(reg.indexOf(k)>-1)l[k]=sn.l[k]}
