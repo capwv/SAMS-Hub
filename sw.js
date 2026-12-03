@@ -1,4 +1,4 @@
-var CACHE = 'sams-hub-v19';
+var CACHE = 'sams-hub-v20';
 
 var CORE = [
   './',
@@ -7,6 +7,7 @@ var CORE = [
   'roadmaps.html',
   'remote-jobs.html',
   'opportunities.html',
+  'cyber.html',
   'leaderboard.html',
   'profile.html',
   'site.webmanifest',
