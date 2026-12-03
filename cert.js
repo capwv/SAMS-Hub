@@ -6,7 +6,7 @@
   var LOGO='https://capwv.github.io/SAMS-Hub/assets/logo.webp';
   var KD='iua-cert-done-'+slug, KN='iua-cert-name';
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}} function del(k){try{localStorage.removeItem(k)}catch(e){}}
   function el(t,a,h){var e=document.createElement(t);for(var k in a||{})e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
   var css=el('style',{},
   '#iua-fab{position:fixed;inset-inline-start:18px;bottom:18px;z-index:9998;display:none;align-items:center;gap:8px;padding:12px 18px;border:1px solid #60a5fa;border-radius:14px;background:linear-gradient(135deg,#2563eb,#7c5cff);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer;box-shadow:0 8px 30px rgba(59,130,246,.45)}'+
@@ -29,7 +29,7 @@
   var logo=new Image();logo.crossOrigin='anonymous';logo.onload=function(){if(ov.style.display==='flex')render()};logo.src=LOGO;
   function rnd(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
   function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)}
-  function certId(name,date){var a=hash(slug+'|'+name+'|'+date).toString(36).toUpperCase().padStart(7,'0').slice(-7);var b=hash(date+name+slug).toString(36).toUpperCase().padStart(4,'0').slice(-4);var p=slug.replace('-from-zero','').replace(/[^a-z]/g,'').slice(0,4).toUpperCase();return 'IUA-'+p+'-'+a+b}
+  function certId(name,date){var a=hash(slug+'|'+name+'|'+date).toString(36).toUpperCase().padStart(7,'0').slice(-7);var b=hash(date+name+slug).toString(36).toUpperCase().padStart(4,'0').slice(-4);var p=slug.replace('-from-zero','').replace(/[^a-z0-9]/g,'').slice(0,8).toUpperCase();return 'IUA-'+p+'-'+a+b}
   function dateStr(){var d=get(KD);if(!d){var n=new Date(),z=function(x){return (x<10?'0':'')+x};d=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate());set(KD,d)}return d}
   function pretty(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p=d.split('-');return +p[2]+' '+m[+p[1]-1]+' '+p[0]}
   function glow(c,x,y,r,col){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1600,1131)}
@@ -95,8 +95,9 @@
     document.getElementById('iua-name').addEventListener('input',render);
     document.getElementById('iua-png').onclick=function(){if(!need())return;document.getElementById('iua-cv').toBlob(function(b){dl(b,fname('png'))},'image/png')};
     document.getElementById('iua-pdf').onclick=function(){if(need())pdf()}}
-  function check(){var t=document.getElementById('progress-text');if(!t)return;var done=t.textContent.trim().replace('٪','%')==='100%';
-    if(done){if(!get(KD))dateStr();set('iua-cert-ok-'+slug,'1');fab.style.display='flex'}else if(!get('iua-cert-ok-'+slug)){fab.style.display='none'}}
+  function check(){var t=document.getElementById('progress-text');if(!t)return;var m=/^(\d+)\s*[%\u066a]$/.exec(t.textContent.trim());if(!m)return;var pct=+m[1];
+    if(pct>=100){if(!get(KD))dateStr();set('iua-cert-ok-'+slug,'1');fab.style.display='flex'}
+    else{del(KD);del('iua-cert-ok-'+slug);fab.style.display='none'}}
   function watch(){var t=document.getElementById('progress-text');if(!t)return;check();new MutationObserver(check).observe(t,{childList:true,characterData:true,subtree:true})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
   window.__iuaCertPreview=function(){if(!get(KD))dateStr();open()};
