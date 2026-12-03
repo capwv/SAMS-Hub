@@ -165,7 +165,7 @@
         '</div><div id="cmpRes"></div>';
       paint(false);
       syncHash(mode);
-      document.title = 'مقارنة التخصصات | SAMS Compass';
+      document.title = 'مقارنة التخصصات | SAMS Hub';
       if (focus) {
         var h = out.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.style.outline = 'none'; h.focus({ preventScroll: true }); }
       }
