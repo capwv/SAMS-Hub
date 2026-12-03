@@ -40,7 +40,7 @@
     qzCopy = function () {
       var r = qzCalc(), t = r.ms[0], m = M[t.i];
       var f = t.f.slice(0, 3).map(function (x) { return sp(M[t.i].j[x.x].t)[0]; }).join('، ');
-      copyText('نتيجة اختبار SAMS Compass: أنسب تخصص ليا "' + m.n + '". أنسب المجالات: ' + f + '.\n' +
+      copyText('نتيجة اختبار SAMS Hub: أنسب تخصص ليا "' + m.n + '". أنسب المجالات: ' + f + '.\n' +
         location.origin + location.pathname + '#quiz', 'اتنسخت النتيجة مع رابط الاختبار');
     };
   }
