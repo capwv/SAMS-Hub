@@ -59,7 +59,7 @@ function cert(p){var nm=(acct&&acct.user&&(acct.user.display_name||acct.user.nam
 var c=document.getElementById('rm-canvas'),x=c.getContext('2d'),W=c.width,H=c.height;x.direction='ltr';x.textAlign='center';
 function fit(t,wt,sz,mx){var f=sz;x.font=wt+' '+f+'px Cairo,Tahoma,sans-serif';while(f>30&&x.measureText(t).width>mx){f-=4;x.font=wt+' '+f+'px Cairo,Tahoma,sans-serif'}return f}
 x.fillStyle='#06070a';x.fillRect(0,0,W,H);x.strokeStyle=p.c;x.lineWidth=6;x.strokeRect(50,50,W-100,H-100);x.lineWidth=2;x.strokeRect(70,70,W-140,H-140);
-x.fillStyle=p.c;x.font='900 40px Cairo,Tahoma,sans-serif';x.fillText('Infinity Team \u00b7 SAMS',W/2,190);
+x.fillStyle=p.c;x.font='900 40px Cairo,Tahoma,sans-serif';x.fillText('SAMS Hub \u00b7 SAMS',W/2,190);
 x.fillStyle='#e8eefc';fit('Certificate of Completion','900',92,W-300);x.fillText('Certificate of Completion',W/2,340);
 x.fillStyle=p.c;var pt=(EN_P[p.id]||p.id)+' Path';fit(pt,'900',78,W-300);x.fillText(pt,W/2,450);
 x.fillStyle='#9aa7c2';x.font='600 38px Cairo,Tahoma,sans-serif';x.fillText('This certifies that',W/2,580);
