@@ -79,7 +79,7 @@ const BASIS = {
 const BASIS_ALL = ' الأرقام شهرية بالجنيه المصري وإجمالي قبل الضرايب، والحد الأدنى للمبتدئ 7 آلاف (الحد الأدنى القانوني للقطاع الخاص حاليًا، وبيترفع رسميًا لـ 8,500 من يناير 2027 بقرار إلزامي من المجلس القومي للأجور). الشغل الحضوري في أسيوط غالبًا أقل من القاهرة.';
 const docLine = i => 'حالة التوثيق: ' + M[i].j.filter(j => DOCS.has(jk(j.t))).length + ' من ' + M[i].j.length + ' مرتبات في التخصص ده موثّقة بمصدر وتاريخ تحقق، والباقي تقدير تحريري.' + (BASIS[SLUGS[i]] || '') + BASIS_ALL;
 fs.writeFileSync(path.join(ROOT, 'tools/sources-report.txt'),
-  'SAMS Compass - حالة توثيق المرتبات: ' + DOCS.size + ' من ' + keyOf.size + '\nالمفتاح (للاستخدام في data/sources.js) | الحالة | الوظيفة | المرتب\n' +
+  'SAMS Hub - حالة توثيق المرتبات: ' + DOCS.size + ' من ' + keyOf.size + '\nالمفتاح (للاستخدام في data/sources.js) | الحالة | الوظيفة | المرتب\n' +
   M.map(m => '\n# ' + m.n + '\n' + m.j.map(j => jk(j.t) + ' | ' + (DOCS.has(jk(j.t)) ? 'موثّق' : 'تقدير تحريري') + ' | ' + j.t + ' | ' + j.s).join('\n')).join('\n') + '\n');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -89,12 +89,12 @@ const url = i => SITE + 'majors/' + SLUGS[i] + '/';
 
 function page(i) {
   const m = M[i], desc = clip(m.d, 100) + ' مجالات الشغل والمرتبات التقريبية لخريجي السادات أسيوط.';
-  const title = m.n + ' في أكاديمية السادات فرع أسيوط: مجالات الشغل والمرتبات | SAMS Compass';
+  const title = m.n + ' في أكاديمية السادات فرع أسيوط: مجالات الشغل والمرتبات | SAMS Hub';
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'SAMS Compass', item: SITE },
+        { '@type': 'ListItem', position: 1, name: 'SAMS Hub', item: SITE },
         { '@type': 'ListItem', position: 2, name: m.n, item: url(i) } ] },
       { '@type': 'WebPage', name: title, url: url(i), inLanguage: 'ar-EG', description: desc, dateModified: UPDATED },
       { '@type': 'ItemList', name: 'مجالات الشغل لخريجي ' + m.n,
@@ -113,7 +113,7 @@ function page(i) {
     '<title>' + esc(title) + '</title>\n<meta name="description" content="' + esc(desc) + '">\n' +
     '<meta name="theme-color" content="#070b12">\n<meta name="color-scheme" content="dark">\n' +
     '<link rel="canonical" href="' + url(i) + '">\n<meta name="robots" content="index,follow,max-image-preview:large">\n' +
-    '<meta property="og:type" content="article">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:site_name" content="SAMS Compass">\n' +
+    '<meta property="og:type" content="article">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:site_name" content="SAMS Hub">\n' +
     '<meta property="og:title" content="' + esc(title) + '">\n<meta property="og:description" content="' + esc(desc) + '">\n' +
     '<meta property="og:url" content="' + url(i) + '">\n<meta property="og:image" content="' + SITE + 'og-image.png">\n' +
     '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + esc(title) + '">\n' +
@@ -121,7 +121,7 @@ function page(i) {
     '<link rel="icon" type="image/png" href="../../assets/favicon.png">\n' +
     '<link rel="stylesheet" href="../../assets/style.css">\n<link rel="stylesheet" href="../../assets/fonts.css">\n' +
     '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n</head>\n<body>\n<main class="sp">\n' +
-    '<p class="crumb"><a href="../../">SAMS Compass</a> › ' + esc(m.n) + '</p>\n<h1>' + esc(m.n) + '</h1>\n<p>' + esc(m.d) + '</p>\n' +
+    '<p class="crumb"><a href="../../">SAMS Hub</a> › ' + esc(m.n) + '</p>\n<h1>' + esc(m.n) + '</h1>\n<p>' + esc(m.d) + '</p>\n' +
     '<a class="open" href="../../#m' + i + '">افتح الدليل التفاعلي للتخصص</a>\n' +
     '<h2>عن التخصص</h2>\n' + (m.x || [m.d]).map(p => '<p>' + esc(p) + '</p>').join('\n') + '\n' +
     '<h2>مجالات الشغل والمرتبات التقريبية</h2>\n<p>أرقام شهرية تقديرية بالجنيه المصري. أغلبها للقاهرة والمدن الكبيرة، والشغل الحضوري في أسيوط والصعيد غالبًا أقل، والريموت بيقرّب الفرق. قارنها بصفحات المرتبات في Wuzzuf وLinkedIn وGlassdoor. آخر تحديث: ' + AR_DATE + '.</p>\n' +
@@ -137,7 +137,7 @@ SLUGS.forEach((s, i) => {
 });
 
 function noscript() {
-  return '<noscript><section class="ns"><h2>SAMS Compass: التخصصات</h2><p>الموقع محتاج JavaScript عشان تشوف التفاصيل والاختبار. دي نسخة مبسطة، وفيه صفحة ثابتة لكل تخصص.</p>' +
+  return '<noscript><section class="ns"><h2>SAMS Hub: التخصصات</h2><p>الموقع محتاج JavaScript عشان تشوف التفاصيل والاختبار. دي نسخة مبسطة، وفيه صفحة ثابتة لكل تخصص.</p>' +
     M.map((m, i) => '<h3><a href="majors/' + SLUGS[i] + '/">' + esc(m.n) + '</a></h3><p>' + esc(m.d) + '</p><ul>' +
       m.j.map(j => '<li>' + esc(j.t) + ' — ' + esc(j.s) + ' (' + (DOCS.has(jk(j.t)) ? 'موثّق' : 'تقديري') + ')</li>').join('') + '</ul>').join('') +
     '<p>الأرقام تقديرات تقريبية شهرية بالجنيه المصري، والمكتوب جنبها "تقديري" لسه مش موثّق بمصدر. للتواصل أو التبليغ عن رقم غلط: ahmedwaelothman612 [at] gmail [dot] com</p></section></noscript>';
@@ -147,7 +147,7 @@ function footerNav() {
 }
 function siteLd() {
   return '<script type="application/ld+json">' + JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'WebSite', name: 'SAMS Compass', url: SITE, inLanguage: 'ar-EG',
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'SAMS Hub', url: SITE, inLanguage: 'ar-EG',
     description: 'دليل تخصصات أكاديمية السادات للعلوم الإدارية فرع أسيوط: مجالات الشغل والشهادات والتدريب والمرتبات التقريبية.',
   }) + '</script>';
 }
