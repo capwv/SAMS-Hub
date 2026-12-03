@@ -1,4 +1,4 @@
-(()=>{const K=[0,10,1,5,9,2,3,4,7,8,6].map(i=>M[i]);M.length=0;M.push(...K)})();
+(()=>{const K=[0,1,5,9,2,3,4,7,8,6,10].map(i=>M[i]);M.length=0;M.push(...K)})();
 M.forEach(m=>{if(typeof m.x=='string')m.x=[m.x];if(!m.x)m.x=[m.d]});
 const AJ=(i,a)=>{const have=M[i].j.map(j=>sp(j.t)[0].toLowerCase());P(a).forEach(j=>{if(!have.includes(sp(j.t)[0].toLowerCase()))M[i].j.push(j)})};
 AJ(0,["مطور Odoo / ERP Functional Consultant|13–25 ألف مبتدئ · 45–100 ألف سينيور|Junior Consultant>Functional Consultant>Senior>ERP Manager|تحليل احتياج الشركة وضبط موديولات المحاسبة والمخازن والمبيعات في نظام ERP.|فهم عمليات الأعمال، Odoo/SAP، SQL، تواصل مع العملاء.",
