@@ -100,7 +100,7 @@
       fr.readAsText(f);
     };
     document.getElementById('pgR').onclick = function () { if (confirm('تمسح كل تقدّمك؟ مش هتقدر ترجّعه.')) { mem = { v: 1, jobs: {}, goal: null }; save(); showProgress(); } };
-    document.title = 'تقدّمي | SAMS Compass';
+    document.title = 'تقدّمي | SAMS Hub';
     if (location.hash !== '#progress') { try { history.pushState(null, '', '#progress'); } catch (er) {} }
     var h = out.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.style.outline = 'none'; h.focus(); }
     if (out.scrollIntoView) out.scrollIntoView({ block: 'start' });
