@@ -1,9 +1,8 @@
-var CACHE = 'sams-hub-v18';
+var CACHE = 'sams-hub-v19';
 
 var CORE = [
   './',
   'index.html',
-  'platforms.html',
   'compass.html',
   'roadmaps.html',
   'remote-jobs.html',
