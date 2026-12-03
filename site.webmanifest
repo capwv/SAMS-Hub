@@ -1,6 +1,6 @@
 {
-  "name": "SAMS Compass - دليل تخصصات أكاديمية السادات فرع أسيوط",
-  "short_name": "SAMS Compass",
+  "name": "SAMS Hub — دليل تخصصات أكاديمية السادات فرع أسيوط",
+  "short_name": "SAMS Hub",
   "description": "مجالات الشغل والشهادات والتدريب والمرتبات التقريبية لكل تخصص.",
   "start_url": "./",
   "scope": "./",
