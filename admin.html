@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة الأدمن | Infinity University Activity</title>
+<title>لوحة الأدمن | SAMS Hub</title>
 <link rel="icon" href="assets/logo.webp">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070a14;--panel:#0f1420;--line:#25304a;--tx:#e8ecf5;--mu:#9aa7c2;--a:#3b82f6;--b:#8b5cf6;--g:#34d399;--r:#f87171;--gold:#fbbf24}
 *{box-sizing:border-box;margin:0}body{background:radial-gradient(1200px 500px at 50% -120px,rgba(59,130,246,.25),transparent),var(--bg);color:var(--tx);font-family:Cairo,system-ui,sans-serif;line-height:1.6;min-height:100vh}
@@ -28,7 +27,7 @@ svg text{fill:#9aa7c2;font:11px Cairo,sans-serif}
 .mod{position:fixed;inset:0;background:rgba(2,4,10,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}.mod .bx{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(420px,100%)}
 @media(max-width:900px){.kp{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
 </style>
-</head>
+<link rel="stylesheet" href="assets/fonts.css"></head>
 <body>
 <div id="app"></div>
 <div class="mod" id="mod"><div class="bx" id="mbx"></div></div>
@@ -62,7 +61,7 @@ function line(ds,keys,cols){var W=640,H=190,P=26,mx=1;ds.forEach(function(d){key
  [0,Math.floor(ds.length/2),ds.length-1].forEach(function(i){if(ds[i])s+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+ds[i].day.slice(5)+'</text>'});return s+'</svg>'}
 function draw(){var t=O.totals,pc=O.per_course,mxl=1;pc.forEach(function(c){mxl=Math.max(mxl,c.learners)});
  var kp=[['مسجّلين',t.users,'+'+t.new_today+' النهارده · +'+t.new_7d+' أسبوع'],['نشطين النهارده',t.dau,'أسبوع '+t.wau+' · شهر '+t.mau],['زوّار فريدين (٧ أيام)',t.visitors_7d,'النهارده '+t.visitors_today+' · كله '+t.visitors_total],['بدأوا يتعلموا',t.with_progress,Math.round(100*t.with_progress/Math.max(1,t.users))+'% من المسجلين'],['كورسات اتكمّلت',t.completions,t.completers+' طالب خلّص كورس'],['دروس اتخلصت',t.lessons_done,'نشاط '+n(t.events_total)+' حدث · راجعين '+t.returning_users]];
- var h='<div class="w"><div class="top"><h1>لوحة الأدمن · Infinity University Activity</h1><span class="sp"></span><span style="color:#9aa7c2;font-size:.78rem">آخر تحديث '+dt(O.generated_at)+'</span><select id="dy" class="btn">'+[7,14,30,90].map(function(d){return '<option value="'+d+'"'+(d===days?' selected':'')+'>'+d+' يوم</option>'}).join('')+'</select><button class="btn" id="rf">تحديث</button><button class="btn p" id="sm">📋 ملخص للنشر</button><a class="btn" style="text-decoration:none" href="leaderboard.html" target="_blank" rel="noopener">🏆 المتصدرين</a><button class="btn" id="lo">خروج</button></div>';
+ var h='<div class="w"><div class="top"><h1>لوحة الأدمن · SAMS Hub</h1><span class="sp"></span><span style="color:#9aa7c2;font-size:.78rem">آخر تحديث '+dt(O.generated_at)+'</span><select id="dy" class="btn">'+[7,14,30,90].map(function(d){return '<option value="'+d+'"'+(d===days?' selected':'')+'>'+d+' يوم</option>'}).join('')+'</select><button class="btn" id="rf">تحديث</button><button class="btn p" id="sm">📋 ملخص للنشر</button><a class="btn" style="text-decoration:none" href="leaderboard.html" target="_blank" rel="noopener">🏆 المتصدرين</a><button class="btn" id="lo">خروج</button></div>';
  h+='<div class="kp">'+kp.map(function(k){return '<div class="k"><b>'+n(k[1])+'</b><span>'+k[0]+'</span><em>'+k[2]+'</em></div>'}).join('')+'</div>';
  h+='<div class="g2"><div class="card"><h2>النمو والنشاط اليومي <span style="font-weight:400;color:#9aa7c2;font-size:.78rem">(<b style="color:#60a5fa">●</b> زوّار <b style="color:#34d399">●</b> مستخدمين نشطين <b style="color:#fbbf24">●</b> تسجيلات جديدة)</span></h2>'+line(O.daily,['visitors','active','signups'],['#60a5fa','#34d399','#fbbf24'])+'</div>';
  h+='<div class="card"><h2>أنواع الأحداث</h2><div class="sc"><table>'+O.event_types.map(function(e){return '<tr><td>'+esc(e.type)+'</td><td>'+n(e.count)+'</td></tr>'}).join('')+'</table></div></div></div>';
@@ -86,7 +85,7 @@ function act(a,u,d){
  if(a==='del')return modal('<h2 style="margin-bottom:8px">حذف <span class="ltr">@'+esc(u)+'</span>؟</h2><p style="color:#fca5a5;font-size:.88rem;margin-bottom:12px">هيتمسح الحساب وكل تقدمه نهائيًا.</p><button class="btn d" id="ok">احذف</button> <button class="btn" id="cx">إلغاء</button>'),document.getElementById('cx').onclick=close,document.getElementById('ok').onclick=function(){rpc('app_admin_delete_user',{p_token:T,p_username:u}).then(function(){close();refresh()})}}
 function csv(){var rows=[['username','name','created_at','last_seen','courses_started','courses_completed','lessons','events','disabled']].concat(U.map(function(u){return [u.username,u.name,u.created_at,u.last_seen,u.courses,u.completed,u.lessons,u.events,u.disabled]}));
  var s='\ufeff'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);if(/^[=+\-@]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='iua-accounts-'+new Date().toISOString().slice(0,10)+'.csv';a.click()}
-function summary(){var t=O.totals,s='📊 أرقام حقيقية من منصة Infinity University Activity ('+new Date().toLocaleDateString('ar-EG')+')\n\n👥 '+n(t.users)+' طالب مسجّل\n🟢 '+n(t.wau)+' طالب نشط آخر ٧ أيام ('+n(t.dau)+' النهارده)\n🌐 '+n(t.visitors_7d)+' زائر فريد آخر ٧ أيام\n✅ '+n(t.lessons_done)+' درس اتخلص\n🎓 '+n(t.completions)+' كورس اتكمّل بالكامل\n🖱️ '+n(t.events_total)+' تفاعل مسجّل\n\n١٤ أكاديمية مجانية بالعربي من الصفر: https://capwv.github.io/SAMS-Hub/';
+function summary(){var t=O.totals,s='📊 أرقام حقيقية من منصة SAMS Hub ('+new Date().toLocaleDateString('ar-EG')+')\n\n👥 '+n(t.users)+' طالب مسجّل\n🟢 '+n(t.wau)+' طالب نشط آخر ٧ أيام ('+n(t.dau)+' النهارده)\n🌐 '+n(t.visitors_7d)+' زائر فريد آخر ٧ أيام\n✅ '+n(t.lessons_done)+' درس اتخلص\n🎓 '+n(t.completions)+' كورس اتكمّل بالكامل\n🖱️ '+n(t.events_total)+' تفاعل مسجّل\n\n١٤ أكاديمية مجانية بالعربي من الصفر: https://capwv.github.io/SAMS-Hub/';
  modal('<h2 style="margin-bottom:8px">ملخص جاهز للنشر</h2><textarea id="tx" style="width:100%;height:240px;background:#0a0e18;color:#fff;border:1px solid #25304a;border-radius:10px;padding:10px;font:600 14px Cairo;direction:rtl"></textarea><br><br><button class="btn p" id="cp">نسخ</button> <button class="btn" id="cx">إغلاق</button>');var x=document.getElementById('tx');x.value=s;document.getElementById('cx').onclick=close;document.getElementById('cp').onclick=function(){x.select();try{navigator.clipboard.writeText(s)}catch(e){document.execCommand('copy')}this.textContent='اتنسخ ✓'}}
 if(T)start();else loginView('in');
 </script>
