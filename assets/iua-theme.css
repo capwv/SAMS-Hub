@@ -1,0 +1,136 @@
+/* ==========================================================================
+   IUA SAMS theme — مبني على لوجو أسرة Infinity University Activity
+   اللوجو: أزرق ملكي + أسود/أبيض + هالة زرقاء ناعمة + دايرة عقد متصلة.
+   الملف ده بيتحمّل آخر ملف في كل صفحة، فبيغيّر الألوان والتنقل من غير ما نلمس باقي الكود.
+   ========================================================================== */
+
+/* 1) الألوان ------------------------------------------------------------- */
+:root{
+  --bg:#060912; --bg2:#0a1020; --panel:#0e1526; --panel2:#131d36;
+  --line:rgba(130,165,255,.12); --line2:rgba(130,165,255,.24);
+  --txt:#f4f7ff; --soft:#c9d4ec; --mut:#98a6c4;
+  --a:#3f78ff; --a2:#8db3ff; --a3:#1f4fd8;
+  --warm:#9fc2ff; --warm2:#c8dbff;
+  --blue:var(--a); --blue2:var(--a2);
+  /* أسماء الصفحات اللي ليها ستايل خاص (profile / leaderboard) */
+  --tx:#f4f7ff; --mu:#98a6c4; --b:#3f78ff; --g:#5eead4; --gold:#9fc2ff;
+  --iua-top-h:56px; --iua-tabs-h:62px;
+  --iua-ring:0 0 0 3px rgba(141,179,255,.55);
+}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--txt);-webkit-tap-highlight-color:transparent}
+::selection{background:rgba(63,120,255,.4);color:#fff}
+::-webkit-scrollbar-thumb:hover{background:var(--a)}
+
+/* هالة زرقاء زي اللي ورا كلمة UNIVERSITY ACTIVITY في اللوجو */
+.glow{background:
+  radial-gradient(620px 380px at 88% -6%,rgba(63,120,255,.22),transparent 70%),
+  radial-gradient(520px 340px at 4% 108%,rgba(31,79,216,.16),transparent 70%)!important}
+#bgfx{opacity:.5!important}
+
+/* 2) التنقل الموحد -------------------------------------------------------- */
+.hub-nav,.compass-topnav,#platform-home-nav,.home-return,body.iua-shell .skip+.glow+.wrap>.hub-shell>.hub-nav{display:none!important}
+body.iua-shell:not(.iua-home) .hub-main-logo{display:none!important}
+
+.iua-top{position:sticky;top:0;z-index:80;height:calc(var(--iua-top-h) + env(safe-area-inset-top,0px));
+  padding:env(safe-area-inset-top,0px) 14px 0;display:flex;align-items:center;gap:14px;
+  background:rgba(6,9,18,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.iua-brand{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:900;font-size:17px;text-decoration:none;flex:none}
+.iua-brand img{height:30px;width:auto;display:block}
+.iua-brand span{white-space:nowrap}
+.iua-links{display:none;align-items:center;gap:4px;margin-inline:auto}
+.iua-links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;color:var(--soft);font-weight:700;font-size:14.5px;text-decoration:none;transition:background .15s,color .15s}
+.iua-links a:hover{background:rgba(63,120,255,.12);color:#fff}
+.iua-links a[aria-current=page]{background:rgba(63,120,255,.2);color:#fff;box-shadow:inset 0 -2px 0 var(--a)}
+.iua-links svg,.iua-tabs svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iua-fam{display:none;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);color:var(--a2);font-weight:800;font-size:13.5px;text-decoration:none;flex:none}
+.iua-fam:hover{border-color:var(--a);color:#fff}
+
+/* شريط التبويبات السفلي على الموبايل */
+.iua-tabs{position:fixed;inset-inline:0;bottom:0;z-index:85;display:flex;height:calc(var(--iua-tabs-h) + env(safe-area-inset-bottom,0px));
+  padding:0 6px env(safe-area-inset-bottom,0px);background:rgba(8,12,24,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line2)}
+.iua-tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11.5px;font-weight:800;text-decoration:none;position:relative}
+.iua-tabs a[aria-current=page]{color:#fff}
+.iua-tabs a[aria-current=page]::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--a)}
+.iua-tabs a[aria-current=page] svg{stroke:var(--a2)}
+body.iua-shell{padding-bottom:calc(var(--iua-tabs-h) + env(safe-area-inset-bottom,0px))}
+@media(min-width:861px){
+  .iua-links{display:flex}.iua-fam{display:inline-flex}.iua-tabs{display:none}
+  body.iua-shell{padding-bottom:0}.iua-top{padding-inline:max(24px,calc((100vw - 1120px)/2))}
+}
+
+/* زرار الحساب بقى جوه الشريط العلوي بدل ما يغطي المحتوى */
+#iua-ab{top:calc(env(safe-area-inset-top,0px) + 8px)!important;bottom:auto!important;inset-inline-end:12px!important;z-index:90!important;
+  min-height:40px;padding:6px 12px!important;font-size:13px!important;border-radius:12px!important;background:rgba(31,79,216,.22)!important;
+  border:1px solid var(--a)!important;color:#fff!important;max-width:46vw!important;box-shadow:none!important}
+#iua-ab.in{border-color:var(--g)!important;background:rgba(94,234,212,.1)!important}
+#iua-tst{top:calc(env(safe-area-inset-top,0px) + 58px)!important;bottom:auto!important}
+@media(min-width:861px){#iua-ab{inset-inline-end:max(24px,calc((100vw - 1120px)/2))!important}}
+body.iua-shell .iua-top{padding-inline-end:150px}
+@media(min-width:861px){body.iua-shell .iua-top{padding-inline-end:max(170px,calc((100vw - 1120px)/2 + 150px))}}
+
+/* 3) المكونات ------------------------------------------------------------- */
+.panel{background:linear-gradient(180deg,rgba(19,29,54,.9),rgba(12,19,36,.94))!important;border:1px solid var(--line)!important;
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.85)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.title-grad{background:linear-gradient(100deg,#fff 0%,#cfe0ff 40%,#6f9dff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important}
+.eyebrow{color:var(--a2)!important;background:rgba(63,120,255,.1)!important;border:1px solid rgba(141,179,255,.28)!important}
+.eyebrow i{background:var(--a)!important;box-shadow:0 0 10px var(--a)!important}
+.team-btn{background:linear-gradient(135deg,#3f78ff,#1f4fd8)!important;border-color:rgba(141,179,255,.6)!important;box-shadow:0 8px 24px -10px rgba(63,120,255,.7)!important}
+.team-btn:hover{background:#fff!important;color:#0a1a52!important;border-color:#fff!important}
+.gtab{min-height:44px;background:rgba(14,21,38,.9)!important}
+.gtab:hover{background:rgba(63,120,255,.12)!important;border-color:var(--a2)!important}
+.gtab[aria-pressed=true]{background:linear-gradient(135deg,#3f78ff,#1f4fd8)!important;border-color:var(--a2)!important;box-shadow:0 8px 22px -8px rgba(63,120,255,.8)!important}
+.hrs{background:rgba(63,120,255,.12)!important;border-color:rgba(141,179,255,.45)!important;color:var(--warm2)!important}
+.gh3::before{background:linear-gradient(180deg,var(--a2),var(--a3))!important}
+.subj-card::before{background:linear-gradient(180deg,var(--c),var(--a3))!important}
+
+/* كروت الصفحة الرئيسية: لون واحد بدل ألوان الفئات المتفرقة */
+.hub-card{--card-accent:#7aa5ff!important;border-radius:18px!important}
+.hub-card:hover{border-color:var(--a)!important;box-shadow:0 18px 40px -22px rgba(63,120,255,.55)!important}
+.hub-card:hover .card-action{color:#fff}
+.hub-icon{border-radius:50%!important;width:52px!important;height:52px!important;background:rgba(63,120,255,.12)!important;border:1px solid rgba(141,179,255,.35)!important}
+.hub-card h3{color:#fff}
+.card-tag{border-color:var(--line2)!important}
+
+/* رقم القسم بقى عقدة دايرية زي عقد اللوجو */
+.section-number{border-radius:50%!important;background:rgba(63,120,255,.12)!important;border-color:rgba(141,179,255,.4)!important;color:var(--a2)!important}
+.section-subtitle{color:var(--a2)!important}
+.group-sep i{background:linear-gradient(90deg,transparent,var(--a3),transparent)!important}
+
+/* الهيرو: اللوجو كبير وخلفه هالة زرقاء */
+.hub-hero{border-color:rgba(141,179,255,.22)!important;background:linear-gradient(180deg,rgba(14,22,42,.92),rgba(7,11,22,.92))!important}
+.hub-hero:before,body.iua-home .hub-hero:before{background:radial-gradient(560px 240px at 50% 0,rgba(63,120,255,.32),transparent 72%)!important}
+.hub-hero .hub-main-logo{filter:drop-shadow(0 0 18px rgba(63,120,255,.5))!important;animation:none!important}
+body.iua-home .hub-hero .hub-main-logo{width:min(250px,64vw)!important;margin:6px auto 14px!important}
+body.iua-home .wrap .hub-hero{padding:18px 0 14px!important}
+.hub-hero p{font-size:15.5px!important}
+
+/* شريط الاختصارات والبحث */
+.hub-jump a{min-height:44px;display:inline-flex;align-items:center}
+.hub-jump a b{color:var(--a2)!important}
+.hub-search input,input[type=search]{min-height:46px;font-size:16px}
+
+/* 4) استخدام أسهل على الموبايل ----------------------------------------- */
+a,button,[role=button],summary{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:var(--iua-ring)}
+@media(max-width:560px){
+  body{font-size:15px}
+  .hub-shell{padding-inline:16px!important}
+  .hub-card{padding:20px!important}
+  .hub-card p{font-size:14.5px!important}
+  .section-heading h2{font-size:21px!important}
+  button,.gtab,.chip,select{min-height:44px}
+  .iua-brand span{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* 5) تعديلات بعد التجربة ------------------------------------------------- */
+@media(min-width:861px){body.iua-shell .iua-top{padding-inline-end:max(210px,calc((100vw - 1120px)/2 + 190px))}}
+/* عنوان الهيرو أصغر عشان الكروت تظهر من أول شاشة */
+body.iua-home .hub-hero .eyebrow{font-size:clamp(32px,5vw,62px)!important;line-height:1.35!important}
+@media(min-width:861px){body.iua-home .wrap .hub-hero{padding:14px 16px 14px!important}body.iua-home .hub-hero .hub-main-logo{width:200px!important;margin:2px auto 6px!important}}
+/* ألوان الإحصائيات في الصفحات الفرعية تتبع هوية الأسرة */
+.stat b,.st b,[class*=stat] b{color:var(--a2)}
