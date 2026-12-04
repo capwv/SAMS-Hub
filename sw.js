@@ -1,4 +1,4 @@
-var CACHE = 'sams-hub-v27';
+var CACHE = 'sams-hub-v28';
 
 var CORE = [
   './',
@@ -86,4 +86,3 @@ self.addEventListener('fetch', function (e) {
     })
   );
 });
-
