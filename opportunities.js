@@ -1,4 +1,4 @@
-var VERIFIED="٣ ديسمبر ٢٠٢٦";
+var VERIFIED="٤ ديسمبر ٢٠٢٦";
 var FIELDS=[["all","الكل"],["data","بيانات"],["ai","ذكاء اصطناعي"],["dev","برمجة وموبايل"],["sec","أمن سيبراني"],["marketing","تسويق"],["business","أعمال"],["tech","تقنية عامة"]];
 var OPPS=[
 {n:"Microsoft × Sprints Career Launchpad",yrs:[],nt:1,o:"Microsoft / Sprints",kind:"منحة تدريب",f:["data","ai","dev","marketing"],st:"dated",dl:"2026-12-31",dlt:"٣١ ديسمبر ٢٠٢٦",fit:"الأهلية مش معلنة على الصفحة الرسمية",d:"منحة ممولة بالكامل وبدون رسوم. المسارات: الذكاء الاصطناعي، UI/UX، التسويق الرقمي، Full-stack، تطوير الموبايل، إدارة المنتجات، تحليل البيانات. المقاعد محدودة والقبول بمراجعة الطلب. لازم تسجّل وتخلّص خلال 2026، فاختار الأقصر لو متأخر (SprintUP حوالي 40 ساعة).",u:"https://www.sprints.ai/en-us/futurepass"},
@@ -67,5 +67,4 @@ function render(){
 document.addEventListener("click",function(e){var b=e.target.closest(".op-chip");if(!b)return;st[b.getAttribute("data-k")]=b.getAttribute("data-v");render()});
 render();
 })();
-
 
