@@ -1,4 +1,4 @@
-var CACHE = 'sams-hub-v28';
+var CACHE = 'sams-hub-v29';
 
 var CORE = [
   './',
@@ -15,6 +15,9 @@ var CORE = [
   'assets/style.css',
   'assets/fonts.css',
   'assets/logo.webp',
+  'assets/iua-theme.css',
+  'assets/iua-shell.js',
+  'assets/iua-mark.png',
   'assets/favicon.png',
   'assets/icon-192.png',
   'assets/icon-512.png',
