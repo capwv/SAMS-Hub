@@ -1,16 +1,16 @@
 /* SAMS Hub space theme: global layer. CSS only, no JS. Loaded from style.css. */
 html body{background:#050506!important}
-.glow{background:radial-gradient(760px 380px at 50% -10%,rgba(236,72,153,.20),transparent 70%),radial-gradient(520px 320px at 92% 12%,rgba(255,158,13,.10),transparent 70%),radial-gradient(520px 320px at 6% 26%,rgba(236,72,153,.08),transparent 70%)!important}
+.glow{background:radial-gradient(760px 380px at 50% -10%,rgba(255,158,13,.20),transparent 70%),radial-gradient(520px 320px at 92% 12%,rgba(255,158,13,.10),transparent 70%),radial-gradient(520px 320px at 6% 26%,rgba(255,158,13,.08),transparent 70%)!important}
 .glow:before,.glow:after{display:none!important}
-.title-grad{background:linear-gradient(100deg,#fff 0%,#fff 35%,#EC4899 70%,#FF9E0D 100%)!important;background-size:200% 100%;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:spShine 9s ease-in-out infinite alternate}
-.hub-card.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(236,72,153,.35)!important;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.hub-card.panel:hover{transform:translateY(-4px);border-color:rgba(236,72,153,.55)!important;box-shadow:inset 0 1px 0 rgba(236,72,153,.6),0 12px 40px -16px rgba(236,72,153,.55)!important}
+.title-grad{background:linear-gradient(100deg,#fff 0%,#fff 35%,#FFB020 70%,#FF9E0D 100%)!important;background-size:200% 100%;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:spShine 9s ease-in-out infinite alternate}
+.hub-card.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,158,13,.35)!important;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.hub-card.panel:hover{transform:translateY(-4px);border-color:rgba(255,158,13,.55)!important;box-shadow:inset 0 1px 0 rgba(255,158,13,.6),0 12px 40px -16px rgba(255,158,13,.55)!important}
 .hub-jump a{border:1px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.04)!important;transition:border-color .2s,background .2s}
-.hub-jump a:hover{border-color:rgba(236,72,153,.6)!important;background:rgba(236,72,153,.1)!important}
-.hub-jump a b,.section-number{color:#EC4899!important}
+.hub-jump a:hover{border-color:rgba(255,158,13,.6)!important;background:rgba(255,158,13,.1)!important}
+.hub-jump a b,.section-number{color:#FFB020!important}
 .hub-hero{position:relative;isolation:isolate}
-#platform-home-nav{background:rgba(5,5,6,.94)!important;border-bottom:1px solid rgba(236,72,153,.3)!important}
-#platform-home-nav a{color:#f9a8d4!important;border-color:rgba(236,72,153,.35)!important}
-#platform-home-nav a:hover{background:rgba(236,72,153,.12)!important}
+#platform-home-nav{background:rgba(5,5,6,.94)!important;border-bottom:1px solid rgba(255,158,13,.3)!important}
+#platform-home-nav a{color:#fcd34d!important;border-color:rgba(255,158,13,.35)!important}
+#platform-home-nav a:hover{background:rgba(255,158,13,.12)!important}
 @keyframes spShine{from{background-position:0 0}to{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){.title-grad{animation:none!important}.hub-card.panel,.hub-jump a{transition:none}.hub-card.panel:hover{transform:none}}
