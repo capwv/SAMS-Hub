@@ -66,6 +66,7 @@ function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣
 function arDate(iso){if(!iso)return "";var p=iso.split("-");return arNum(+p[2])+" "+AR_MONTHS[+p[1]-1]+" "+arNum(p[0])}
 function dayDiff(iso){if(!iso)return null;var p=iso.split("-");var then=new Date(+p[0],+p[1]-1,+p[2]);var n=new Date();var today=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((today-then)/86400000)}
 function relLabel(d){if(d===null)return "تاريخ مش معروف";if(d<=0)return "النهاردة";if(d===1)return "امبارح";if(d===2)return "من يومين";if(d<=6)return "من "+arNum(d)+" أيام";if(d<=13)return "من أسبوع";return "أقدم من كده"}
+function relChip(d){if(d===null)return "";if(d<=0)return "نزل النهاردة";if(d===1)return "نزل امبارح";if(d===2)return "نزل من يومين";if(d<=6)return "نزل من "+arNum(d)+" أيام";if(d<=13)return "نزل من أسبوع";return "نزل من أقدم من كده"}
 function olderDivider(){return '<div role="separator" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:26px 2px 16px;color:#8f9bb3;font-size:13px;font-weight:600"><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span><b style="white-space:nowrap">فرص نزلت قبل كده ولسه مفتوحة</b><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span></div>'}
 function render(){
  chips("opF",FIELDS,"f");chips("opC",COH,"c");chips("opS",STS,"s");
@@ -83,6 +84,7 @@ function render(){
   else if(o.yrs.length===4)tags+='<span class="op-tag good">مناسب لكل السنين</span>';
   else tags+='<span class="op-tag good">مناسب للسنة '+o.yrs.map(function(y){return YN[y]}).join(' و')+'</span>';
   var dd=dayDiff(o.pd);
+  var rc=relChip(dd);if(rc)tags+='<span class="op-tag">'+rc+'</span>';
   if(!cut&&dd!==null&&dd>1){h+=olderDivider();cut=true}
   h+='<article class="op-card'+(fit?' fit':'')+'"><div class="op-tags">'+tags+'</div><h3 dir="auto">'+o.n+'</h3><div class="op-org">'+o.o+'</div><p>'+o.d+'</p><div class="op-meta"><span><b>الموعد:</b> '+o.dlt+'</span><span><b>نزلت على الصفحة:</b> '+arDate(o.pd)+' · '+relLabel(dd)+'</span><span><b>مين يقدم:</b> '+o.fit+'</span><span><b>اتأكدنا منه:</b> '+VERIFIED+'</span></div><a class="op-btn" href="'+o.u+'" target="_blank" rel="noopener">الصفحة الرسمية<span aria-hidden="true">↗</span></a></article>';
  });
