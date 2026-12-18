@@ -1,4 +1,4 @@
-var CACHE = 'sams-hub-v66';
+var CACHE = 'sams-hub-v67';
 
 var CORE = [
  './',
