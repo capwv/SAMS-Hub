@@ -55,7 +55,7 @@ if(!document.getElementById("opList"))return;
 var st={f:"all",c:"all",s:"all"};
 var qf=(new URLSearchParams(location.search).get("f")||"");if(FIELDS.some(function(x){return x[0]===qf}))st.f=qf;
 function $(i){return document.getElementById(i)}
-function chips(id,arr,key){var h="";arr.forEach(function(a){h+=' '+a[1]+' '});$(id).innerHTML=h}
+function chips(id,arr,key){var h="";arr.forEach(function(a){h+='<button type="button" class="op-chip" data-k="'+key+'" data-v="'+a[0]+'" aria-pressed="'+(st[key]===a[0])+'">'+a[1]+'</button>'});$(id).innerHTML=h}
 var COH=[["all","كل السنين"],["1","سنة أولى"],["2","سنة تانية"],["3","سنة تالتة"],["4","سنة رابعة (نهائي)"]];
 var YN={1:"الأولى",2:"التانية",3:"التالتة",4:"الرابعة"};
 var STS=[["all","الكل"],["dated","ليه موعد"],["rolling","مفتوح طول السنة"],["nodl","بدون موعد معلن"]];
@@ -63,21 +63,21 @@ function fmt(o){var k=st.c==="all"?null:o["c"+st.c];return k}
 function render(){
  chips("opF",FIELDS,"f");chips("opC",COH,"c");chips("opS",STS,"s");
  var L=OPPS.filter(function(o){
- if(st.f!=="all"&&o.f.indexOf(st.f)<0)return false;
- if(st.s!=="all"&&o.st!==st.s)return false;
- if(st.c!=="all"&&o.yrs.indexOf(+st.c)<0)return false;
- return true;
+  if(st.f!=="all"&&o.f.indexOf(st.f)<0)return false;
+  if(st.s!=="all"&&o.st!==st.s)return false;
+  if(st.c!=="all"&&o.yrs.indexOf(+st.c)<0)return false;
+  return true;
  });
  L.sort(function(a,b){var ra=a.st==="dated"?0:1,rb=b.st==="dated"?0:1;if(ra!==rb)return ra-rb;return a.dl<b.dl?-1:a.dl>b.dl?1:0});
  var h="";
  L.forEach(function(o){
- var fit=st.c!=="all"&&o.yrs.indexOf(+st.c)>=0,tags=' '+o.kind+' ';
- if(o.nt)tags+=' الأهلية مش معلنة ';else if(!o.yrs.length)tags+=' بعد التخرج ';
- else if(o.yrs.length===4)tags+=' مناسب لكل السنين ';
- else tags+=' مناسب للسنة '+o.yrs.map(function(y){return YN[y]}).join(' و')+' ';
- h+=' '+tags+' '+o.n+' '+o.o+' '+o.d+' الموعد: '+o.dlt+' مين يقدم: '+o.fit+' اتأكدنا منه: '+VERIFIED+' الصفحة الرسمية ↗ ';
+  var fit=st.c!=="all"&&o.yrs.indexOf(+st.c)>=0,tags='<span class="op-tag">'+o.kind+'</span>';
+  if(o.nt)tags+='<span class="op-tag warn">الأهلية مش معلنة</span>';else if(!o.yrs.length)tags+='<span class="op-tag warn">بعد التخرج</span>';
+  else if(o.yrs.length===4)tags+='<span class="op-tag good">مناسب لكل السنين</span>';
+  else tags+='<span class="op-tag good">مناسب للسنة '+o.yrs.map(function(y){return YN[y]}).join(' و')+'</span>';
+  h+='<article class="op-card'+(fit?' fit':'')+'"><div class="op-tags">'+tags+'</div><h3 dir="auto">'+o.n+'</h3><div class="op-org">'+o.o+'</div><p>'+o.d+'</p><div class="op-meta"><span><b>الموعد:</b> '+o.dlt+'</span><span><b>مين يقدم:</b> '+o.fit+'</span><span><b>اتأكدنا منه:</b> '+VERIFIED+'</span></div><a class="op-btn" href="'+o.u+'" target="_blank" rel="noopener">الصفحة الرسمية<span aria-hidden="true">↗</span></a></article>';
  });
- $("opList").innerHTML=h||' مفيش فرصة متأكد منها بالفلاتر دي دلوقتي. جرّب "كل السنين" أو "الكل". ';
+ $("opList").innerHTML=h||'<div class="op-empty">مفيش فرصة متأكد منها بالفلاتر دي دلوقتي. جرّب "كل السنين" أو "الكل".</div>';
  $("opCount").textContent=L.length+" فرصة";
 }
 document.addEventListener("click",function(e){var b=e.target.closest(".op-chip");if(!b)return;st[b.getAttribute("data-k")]=b.getAttribute("data-v");render()});
