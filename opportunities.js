@@ -66,7 +66,7 @@ function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣
 function arDate(iso){if(!iso)return "";var p=iso.split("-");return arNum(+p[2])+" "+AR_MONTHS[+p[1]-1]+" "+arNum(p[0])}
 function dayDiff(iso){if(!iso)return null;var p=iso.split("-");var then=new Date(+p[0],+p[1]-1,+p[2]);var n=new Date();var today=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((today-then)/86400000)}
 function relLabel(d){if(d===null)return "تاريخ مش معروف";if(d<=0)return "النهاردة";if(d===1)return "امبارح";if(d===2)return "من يومين";if(d<=6)return "من "+arNum(d)+" أيام";if(d<=13)return "من أسبوع";return "أقدم من كده"}
-function relChip(d){if(d===null)return "";if(d<=0)return "نزل النهاردة";if(d===1)return "نزل امبارح";if(d===2)return "نزل من يومين";if(d<=6)return "نزل من "+arNum(d)+" أيام";if(d<=13)return "نزل من أسبوع";return "نزل من أقدم من كده"}
+function relChip(d){if(d===null)return "";if(d<=0)return "نزل النهاردة";if(d===1)return "نزل امبارح";if(d===2)return "نزل من يومين";if(d<=6)return "نزل من "+arNum(d)+" أيام";if(d<=13)return "نزل من أسبوع";return "نزل من فترة"}
 function olderDivider(){return '<div role="separator" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:26px 2px 16px;color:#8f9bb3;font-size:13px;font-weight:600"><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span><b style="white-space:nowrap">فرص نزلت قبل كده ولسه مفتوحة</b><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span></div>'}
 function render(){
  chips("opF",FIELDS,"f");chips("opC",COH,"c");chips("opS",STS,"s");
