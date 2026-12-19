@@ -51,7 +51,7 @@
     var update = function () {
       if (token !== change) return;
       root.dataset.samsScheme = scheme;
-      if (meta) meta.content = scheme === 'light' ? '#f9f3e3' : scheme === 'mid' ? '#24262b' : originalMeta;
+      if (meta) meta.content = scheme === 'light' ? '#f9f3e3' : scheme === 'mid' ? '#2c253b' : originalMeta;
     };
     if (running) running.skipTransition();
     if (!animate || reduced.matches || !document.startViewTransition || root.dataset.samsScheme === scheme) {
@@ -83,7 +83,7 @@
     host.id = 'sams-appearance-control';
     var shadow = host.attachShadow({mode: 'open'});
     var style = document.createElement('style');
-    style.textContent = ":host{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(68px,calc(env(safe-area-inset-bottom,0px) + 68px));z-index:44;view-transition-name:sams-appearance-control;display:block;pointer-events:none;isolation:isolate;direction:ltr;line-height:1}\n@media(max-width:860px){:host-context(.iua-shell){bottom:calc(var(--iua-tabs-h,62px) + env(safe-area-inset-bottom,0px) + 62px)}}\n.pill{--step:44px;--size:44px;--pad:4px;--offset:88px;--base:#131d36;--rim:#5575a9;--mute:#c9d4ec;--spot:#0a1020;--icon:#8db3ff;--focus:#8db3ff;position:relative;display:grid;grid-template-columns:repeat(3,var(--step));padding:var(--pad);border:1px solid var(--rim);border-radius:999px;isolation:isolate;background:var(--base);box-shadow:inset 0 1px 4px #0009,inset 0 -1px 0 #ffffff15,0 3px 12px #0004;pointer-events:auto;user-select:none;direction:ltr;color-scheme:dark}\n:host-context(html[data-sams-scheme=light]) .pill{--base:#cce3ff;--rim:#6584b6;--mute:#274a84;--spot:#fff9e6;--icon:#083f92;--focus:#2655a2;box-shadow:inset 0 1px 0 #ffffff8c,0 3px 12px #0002;color-scheme:light}\n:host-context(html[data-sams-scheme=mid]) .pill{--base:#27354a;--spot:#232630}\n.pill[data-mode=light]{--offset:0px}.pill[data-mode=mid]{--offset:44px}\n.indicator{position:absolute;left:var(--pad);top:var(--pad);width:var(--size);height:var(--size);border-radius:50%;background:var(--spot);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 #ffffff14,0 2px 6px #0003;transform:translateX(var(--offset));transition:transform .42s cubic-bezier(.19,.88,.32,1.12),background-color .2s;pointer-events:none}\n.segment{position:relative;display:grid;place-items:center;width:var(--step);height:var(--size);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:var(--mute)}\n.segment input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}\n.icon{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;pointer-events:none}\n.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .42s cubic-bezier(.19,.9,.27,1.26),color .18s;transform:scale(.88) rotate(-9deg)}\n.segment input:checked + .icon{color:var(--icon)}.segment input:checked + .icon svg{transform:scale(1.26) rotate(0)}\n@media (hover:hover){.segment:hover .icon{color:var(--icon)}.segment:hover input:not(:checked) + .icon svg{transform:scale(1.03) rotate(0)}}\n.segment input:focus-visible + .icon{outline:2px solid var(--focus);outline-offset:1px}\n@media (prefers-reduced-motion:reduce){.indicator,.icon svg{transition:none}}\n@media print{:host{display:none!important}}\n@media (forced-colors:active){.pill{border-color:ButtonText}.indicator{border:2px solid Highlight}.segment input:focus-visible+.icon{outline-color:Highlight}}\n";
+    style.textContent = ":host{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(68px,calc(env(safe-area-inset-bottom,0px) + 68px));z-index:44;view-transition-name:sams-appearance-control;display:block;pointer-events:none;isolation:isolate;direction:ltr;line-height:1}\n@media(max-width:860px){:host-context(.iua-shell){bottom:calc(var(--iua-tabs-h,62px) + env(safe-area-inset-bottom,0px) + 62px)}}\n.pill{--step:44px;--size:44px;--pad:4px;--offset:88px;--base:#131d36;--rim:#5575a9;--mute:#c9d4ec;--spot:#0a1020;--icon:#8db3ff;--focus:#8db3ff;position:relative;display:grid;grid-template-columns:repeat(3,var(--step));padding:var(--pad);border:1px solid var(--rim);border-radius:999px;isolation:isolate;background:var(--base);box-shadow:inset 0 1px 4px #0009,inset 0 -1px 0 #ffffff15,0 3px 12px #0004;pointer-events:auto;user-select:none;direction:ltr;color-scheme:dark}\n:host-context(html[data-sams-scheme=light]) .pill{--base:#cce3ff;--rim:#6584b6;--mute:#274a84;--spot:#fff9e6;--icon:#083f92;--focus:#2655a2;box-shadow:inset 0 1px 0 #ffffff8c,0 3px 12px #0002;color-scheme:light}\n:host-context(html[data-sams-scheme=mid]) .pill{--base:#27354a;--spot:#232630}\n.pill[data-mode=light]{--offset:0px}.pill[data-mode=mid]{--offset:44px}\n.indicator{position:absolute;left:var(--pad);top:var(--pad);width:var(--size);height:var(--size);border-radius:50%;background:var(--spot);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 #ffffff14,0 2px 6px #0003;transform:translateX(var(--offset));transition:transform .42s cubic-bezier(.19,.88,.32,1.12),background-color .2s;pointer-events:none}\n.segment{position:relative;display:grid;place-items:center;width:var(--step);height:var(--size);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:var(--mute)}\n.segment input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}\n.icon{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;pointer-events:none}\n.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .42s cubic-bezier(.19,.9,.27,1.26),color .18s;transform:scale(.88) rotate(-9deg)}\n.segment input:checked + .icon{color:var(--icon)}.segment input:checked + .icon svg{transform:scale(1.26) rotate(0)}\n@media (hover:hover){.segment:hover .icon{color:var(--icon)}.segment:hover input:not(:checked) + .icon svg{transform:scale(1.03) rotate(0)}}\n.segment input:focus-visible + .icon{outline:2px solid var(--focus);outline-offset:1px}\n@media (prefers-reduced-motion:reduce){.indicator,.icon svg{transition:none}}\n@media print{:host{display:none!important}}\n@media (forced-colors:active){.pill{border-color:ButtonText}.indicator{border:2px solid Highlight}.segment input:focus-visible+.icon{outline-color:Highlight}}\n\n.pill .icon .sunset-art{display:none}\n:host-context(html[data-sams-scheme=mid]) .pill {\n  --base:linear-gradient(90deg,#694f7c 0%,#966b89 49%,#de8f6b 100%);\n  --rim:#e8b599;--mute:#f3deeb;--icon:#ffe3cf;\n  --spot:radial-gradient(circle at 50% 56%,rgba(240,149,94,.24),transparent 55%),linear-gradient(145deg,#2c253b,#34293d);\n  box-shadow:inset 0 1px 0 #ffdcc447,0 3px 12px #12091980;\n}\n:host-context(html[data-sams-scheme=mid]) .pill .indicator{box-shadow:inset 0 0 0 1px #edba96,0 2px 7px #29192f80}\n:host-context(html[data-sams-scheme=mid]) .pill .segment:not(:nth-of-type(2)) .icon svg{filter:drop-shadow(0 1px 1px #3e284aab)}\n:host-context(html[data-sams-scheme=mid]) .pill .segment:nth-of-type(3) .icon{color:#fff0e7}\n:host-context(html[data-sams-scheme=mid]) .pill .segment:nth-of-type(2) .icon svg:not(.sunset-art){display:none}\n:host-context(html[data-sams-scheme=mid]) .pill .segment:nth-of-type(2) .icon .sunset-art{display:block;filter:drop-shadow(0 0 3px #f0955eb0)}\n";
     shadow.append(style);
     group = document.createElement('div');
     group.className = 'pill';
@@ -108,6 +108,7 @@
       icon.className = 'icon';
       icon.setAttribute('aria-hidden', 'true');
       icon.innerHTML = '<svg viewBox="0 0 24 24" focusable="false">' + paths[i] + '</svg>';
+      if(i===1) icon.insertAdjacentHTML("beforeend","<svg class=\"sunset-art\" viewBox=\"0 0 24 24\" focusable=\"false\"><defs><linearGradient id=\"sams-horizon\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe3bd\"/><stop offset=\"1\" stop-color=\"#f0955e\"/></linearGradient></defs><path d=\"M5 14a7 7 0 0 1 14 0Z\" fill=\"url(#sams-horizon)\" stroke=\"none\"/><path d=\"M1.5 14h21\" stroke=\"#ffe3cf\" stroke-width=\"1.3\"/><path d=\"M5.5 17h13m-10.5 3h8\" stroke=\"#f0955e\" stroke-width=\"1.3\" stroke-opacity=\".8\"/></svg>");
       label.append(input, icon);
       group.append(label);
       input.addEventListener('change', function () {
@@ -146,61 +147,61 @@ html[data-sams-switching]::view-transition-old(sams-appearance-control){display:
 
 :where(html[data-sams-scheme=mid]){color-scheme:dark}
 
-html:where(html[data-sams-scheme=mid]) body{background:#25282e !important
+html:where(html[data-sams-scheme=mid]) body{background:#33293e !important
 }
-:where(html[data-sams-scheme=mid]) #platform-home-nav{background:rgba(37,40,46,0.94) !important
+:where(html[data-sams-scheme=mid]) #platform-home-nav{background:rgba(51,41,62,0.94) !important
 }
-:root:where(html[data-sams-scheme=mid]){--bg:#26292f;--bg2:#292b32;--panel:#2b2d34;--panel2:#2d3036;--txt:#edeef2
+:root:where(html[data-sams-scheme=mid]){--bg:#342a3f;--bg2:#352c41;--panel:#372d42;--panel2:#382f44;--txt:#edeef2
 }
-:where(html[data-sams-scheme=mid]) .panel{background:linear-gradient(180deg, rgba(48,50,57,0.82), rgba(43,46,52,0.88))
+:where(html[data-sams-scheme=mid]) .panel{background:linear-gradient(180deg, rgba(58,48,70,0.82), rgba(55,45,67,0.88))
 }
-:where(html[data-sams-scheme=mid]) .gtab{background:rgba(45,48,54,0.8)
+:where(html[data-sams-scheme=mid]) .gtab{background:rgba(56,47,68,0.8)
 }
-:where(html[data-sams-scheme=mid]) .job{background:linear-gradient(180deg, rgba(48,50,57,0.7), rgba(43,46,52,0.8))
+:where(html[data-sams-scheme=mid]) .job{background:linear-gradient(180deg, rgba(58,48,70,0.7), rgba(55,45,67,0.8))
 }
-:where(html[data-sams-scheme=mid]) .gtable tr:nth-child(even) td{background:rgba(40,43,49,0.6)
+:where(html[data-sams-scheme=mid]) .gtable tr:nth-child(even) td{background:rgba(53,43,64,0.6)
 }
-:where(html[data-sams-scheme=mid]) .qz-opt{background:rgba(45,48,54,0.8)
+:where(html[data-sams-scheme=mid]) .qz-opt{background:rgba(56,47,68,0.8)
 }
-:where(html[data-sams-scheme=mid]) .toc-b{background:rgba(45,48,54,0.8)
+:where(html[data-sams-scheme=mid]) .toc-b{background:rgba(56,47,68,0.8)
 }
-:where(html[data-sams-scheme=mid]) .toast{background:#2b2d34
+:where(html[data-sams-scheme=mid]) .toast{background:#372d42
 }
-:where(html[data-sams-scheme=mid]) .to-top{background:rgba(45,48,54,0.92)
+:where(html[data-sams-scheme=mid]) .to-top{background:rgba(56,47,68,0.92)
 }
-:where(html[data-sams-scheme=mid]) #qs{background:rgba(45,48,54,0.85)
+:where(html[data-sams-scheme=mid]) #qs{background:rgba(56,47,68,0.85)
 }
-:where(html[data-sams-scheme=mid]) #qsl{background:#2b2d34
+:where(html[data-sams-scheme=mid]) #qsl{background:#372d42
 }
-:where(html[data-sams-scheme=mid]) .qs-hints button{background:rgba(45,48,54,0.8)
+:where(html[data-sams-scheme=mid]) .qs-hints button{background:rgba(56,47,68,0.8)
 }
 @media (max-width:640px){
-:where(html[data-sams-scheme=mid]) .cmp-t tr{background:rgba(43,46,52,0.6)
+:where(html[data-sams-scheme=mid]) .cmp-t tr{background:rgba(55,45,67,0.6)
 }
 }
-:where(html[data-sams-scheme=mid]) .compass-topnav{background:rgba(38,41,47,0.82)
+:where(html[data-sams-scheme=mid]) .compass-topnav{background:rgba(52,42,63,0.82)
 }
-:where(html[data-sams-scheme=mid]) .hub-nav{background:rgba(38,41,47,0.85)
+:where(html[data-sams-scheme=mid]) .hub-nav{background:rgba(52,42,63,0.85)
 }
-:where(html[data-sams-scheme=mid]) .hub-footer{background:rgba(38,41,47,0.8)
+:where(html[data-sams-scheme=mid]) .hub-footer{background:rgba(52,42,63,0.8)
 }
-:root:where(html[data-sams-scheme=mid]){--bg:#272a30;--bg2:#2b2e34;--panel:#2d3036;--panel2:#31333a;--txt:#ebeef6;--tx:#ebeef6
+:root:where(html[data-sams-scheme=mid]){--bg:#342b40;--bg2:#372d43;--panel:#382f44;--panel2:#3b3146;--txt:#ebeef6;--tx:#ebeef6
 }
 html:where(html[data-sams-scheme=mid]){color-scheme:dark
 }
-:where(html[data-sams-scheme=mid]) .iua-top{background:rgba(39,42,48,0.86)
+:where(html[data-sams-scheme=mid]) .iua-top{background:rgba(52,43,64,0.86)
 }
-:where(html[data-sams-scheme=mid]) .iua-tabs{background:rgba(41,44,50,0.94)
+:where(html[data-sams-scheme=mid]) .iua-tabs{background:rgba(54,44,65,0.94)
 }
-:where(html[data-sams-scheme=mid]) .panel{background:linear-gradient(180deg,rgba(49,51,58,0.9),rgba(44,47,53,0.94)) !important
+:where(html[data-sams-scheme=mid]) .panel{background:linear-gradient(180deg,rgba(59,49,70,0.9),rgba(56,46,67,0.94)) !important
 }
-:where(html[data-sams-scheme=mid]) .gtab{background:rgba(45,48,54,0.9) !important
+:where(html[data-sams-scheme=mid]) .gtab{background:rgba(56,47,68,0.9) !important
 }
-:where(html[data-sams-scheme=mid]) .hub-hero{background:linear-gradient(180deg,rgba(45,48,55,0.92),rgba(40,43,49,0.92)) !important
+:where(html[data-sams-scheme=mid]) .hub-hero{background:linear-gradient(180deg,rgba(56,47,68,0.92),rgba(53,43,64,0.92)) !important
 }
 
 
-:where(html[data-sams-scheme=mid]) .hub-card.panel{background:linear-gradient(180deg,#2e3035,#282a2e)!important;border-color:#465063!important}
+:where(html[data-sams-scheme=mid]) .hub-card.panel{background:linear-gradient(180deg,#382f44,#342b40)!important;border-color:#465063!important}
 :where(html[data-sams-scheme=mid]) html{color-scheme:dark}
 
 
@@ -483,7 +484,36 @@ html:where(html[data-sams-scheme=light]){color-scheme:light
 
 }
 </style>
-</head>
+<style data-sams-sunset>/* Sunset middle only. The functional links, nav and focus blue stay blue. */
+@media screen {
+html[data-sams-scheme=mid] {
+  --bg:#2c253b; --bg2:#312940; --panel:#372e48; --panel2:#403551;
+  --line:#4a3d5e; --line2:#69577e;
+  --txt:#f6eef5; --tx:#f6eef5; --soft:#e3d8e6; --mut:#b9a8c0; --mu:#b9a8c0;
+}
+html[data-sams-scheme=mid] body { background:#2c253b!important; color:var(--txt); }
+html[data-sams-scheme=mid] body .glow { background:radial-gradient(620px 360px at 82% 0%,rgba(120,80,151,.17),transparent 74%)!important; }
+html[data-sams-scheme=mid] body .hub-hero { background:linear-gradient(180deg,#3e3250,#342b44)!important; border-color:#635176!important; box-shadow:inset 0 1px 0 rgba(221,156,176,.2),0 16px 42px -26px #140f20!important; }
+html[data-sams-scheme=mid] body .hub-hero::before,
+html[data-sams-scheme=mid] body.iua-home .hub-hero::before { background:radial-gradient(560px 240px at 50% 0,rgba(124,82,156,.25),transparent 72%)!important; }
+html[data-sams-scheme=mid] body .hub-hero .eyebrow::first-line { color:#f6eef5; }
+html[data-sams-scheme=mid] body .panel,
+html[data-sams-scheme=mid] body .hub-card.panel { background:linear-gradient(180deg,#3b304d,#372e48)!important; border-color:#4a3d5e!important; box-shadow:inset 0 1px 0 rgba(231,184,215,.12),0 15px 34px -18px rgba(14,8,25,.88)!important; }
+html[data-sams-scheme=mid] body .hub-card h3,
+html[data-sams-scheme=mid] body .section-heading h2 { color:#f6eef5; }
+html[data-sams-scheme=mid] body .hub-search input,
+html[data-sams-scheme=mid] body input[type=search] { background:#362d46!important; border-color:#77638e!important; color:#f6eef5!important; }
+html[data-sams-scheme=mid] body .hub-search input::placeholder,
+html[data-sams-scheme=mid] body input[type=search]::placeholder { color:#cdc1d2!important; opacity:1; }
+html[data-sams-scheme=mid] body .hub-jump a { background:#382e49!important; border-color:#6c597e!important; color:#e3d8e6!important; }
+html[data-sams-scheme=mid] body .hub-jump a:hover,
+html[data-sams-scheme=mid] body .hub-jump a:focus-visible { background:#463757!important; border-color:var(--a2)!important; }
+html[data-sams-scheme=mid] body .iua-top { background:#2b2338; }
+html[data-sams-scheme=mid] body .iua-tabs { background:#2b2338; border-top-color:#58466c; }
+html[data-sams-scheme=mid] body .iua-tabs a { color:#c8bad0; }
+html[data-sams-scheme=mid] body .iua-tabs a[aria-current=page] { color:#f6eef5; background:rgba(63,120,255,.14); }
+}
+</style></head>
 <body>
 <main class="sp">
 <p class="crumb"><a href="../../">SAMS Hub</a> › إدارة الأعمال – المنشآت البترولية والطاقة</p>
