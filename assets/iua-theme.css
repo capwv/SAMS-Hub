@@ -134,3 +134,32 @@ body.iua-home .hub-hero .eyebrow{font-size:clamp(32px,5vw,62px)!important;line-h
 @media(min-width:861px){body.iua-home .wrap .hub-hero{padding:14px 16px 14px!important}body.iua-home .hub-hero .hub-main-logo{width:200px!important;margin:2px auto 6px!important}}
 /* ألوان الإحصائيات في الصفحات الفرعية تتبع هوية الأسرة */
 .stat b,.st b,[class*=stat] b{color:var(--a2)}
+
+/* light-mode readability (daylight + sunset link colours) */
+/* SAMS Hub — light-mode readability fixes (daylight only; sunset/night untouched) */
+html[data-sams-scheme=light] body a.op-btn{color:#344d82!important}
+html[data-sams-scheme=light] body a.op-btn:hover{color:#1f232b!important}
+html[data-sams-scheme=light] body a.op-btn span{color:inherit!important}
+html[data-sams-scheme=light] body #opList div[role=separator]{color:#444f66!important}
+html[data-sams-scheme=light] body a.cy-btn{color:#8a2b5e!important;border-color:#c98aa9!important}
+html[data-sams-scheme=light] body a.cy-btn:hover{background:rgba(138,43,94,.08)!important}
+html[data-sams-scheme=light] body .cy-sub2,html[data-sams-scheme=light] body .cy-tag,html[data-sams-scheme=light] body .cy-org{color:#444f66!important}
+html[data-sams-scheme=light] body .cy-card small{color:#444f66!important}
+html[data-sams-scheme=light] body .rm-n,html[data-sams-scheme=light] body .rm-go{color:#2f4d89!important}
+html[data-sams-scheme=light] body .rm-meter b{color:#2f4d89!important}
+html[data-sams-scheme=light] body .rm-meter small,html[data-sams-scheme=light] body .rm-head p,html[data-sams-scheme=light] body .rm-steps small{color:#444f66!important}
+html[data-sams-scheme=light] body [style*="9aa7c2"]{color:#444f66!important}
+html[data-sams-scheme=light] body .footer-links span{color:#444f66!important}
+html[data-sams-scheme=light] body #go.btn.p{background:#8a5e12!important;color:#fffdf7!important;border-color:#8a5e12!important}
+html[data-sams-scheme=light] body footer[class*=border-t]{background:rgba(249,243,227,.94)!important}
+html[data-sams-scheme=light] body footer .text-slate-300,html[data-sams-scheme=light] body footer .text-white,html[data-sams-scheme=light] body footer .sb-t{color:#1f232b!important}
+html[data-sams-scheme=light] body footer a{color:#344d82!important}
+html[data-sams-scheme=light] body .qz-tx b{color:#1f232b!important}
+html[data-sams-scheme=light] body a.share-cta{color:#344d82!important}
+html[data-sams-scheme=light] body .sp .crumb{color:#444f66!important}
+/* sunset: the same over-broad button rule leaves these links dark on the dusk surface */
+html[data-sams-scheme=mid] body a.op-btn{color:#f5b78f!important}
+html[data-sams-scheme=mid] body a.op-btn:hover{color:#ffd9be!important}
+html[data-sams-scheme=mid] body a.op-btn span{color:inherit!important}
+html[data-sams-scheme=mid] body a.cy-btn{color:#f0a0c4!important;border-color:rgba(240,160,196,.45)!important}
+
