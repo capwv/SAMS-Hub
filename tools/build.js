@@ -8,7 +8,7 @@ const SITE = 'https://capwv.github.io/SAMS-Compass/';
 const UPDATED = '2026-11-22';
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const AR_DATE = (() => { const [y, m, d] = UPDATED.split('-').map(Number); return d + ' ' + AR_MONTHS[m - 1] + ' ' + y; })();
-const SLUGS = ['mis', 'accounting', 'hr', 'public-admin', 'banking', 'finance', 'marketing', 'economics', 'actuarial', 'energy'];
+const SLUGS = ['mis', 'accounting', 'hr', 'public-admin', 'banking', 'finance', 'marketing', 'economics', 'energy'];
 
 function stub() {
   const f = function () {};

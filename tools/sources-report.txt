@@ -1,4 +1,4 @@
-SAMS Compass - حالة توثيق المرتبات: 86 من 89
+SAMS Hub - حالة توثيق المرتبات: 81 من 84
 المفتاح (للاستخدام في data/sources.js) | الحالة | الوظيفة | المرتب
 
 # نظم المعلومات الإدارية
@@ -12,8 +12,10 @@ itauditordatagovernance | موثّق | مدقق نظم وحوكمة بيانات
 uiuxdesigner | موثّق | مصمم تجربة وواجهات المستخدم UI/UX Designer | 13–28 ألف مبتدئ · 44–59 ألف سينيور
 lowcodewebpowerplatform | موثّق | مطور تطبيقات ويب وحلول Low-Code (Web & Power Platform) | 10–23 ألف مبتدئ · 36–49 ألف سينيور
 qasoftwaretester | موثّق | مختبر جودة برمجيات QA & Software Tester | 12–22 ألف مبتدئ · 31–40 ألف سينيور
+cybersecurity | موثّق | الأمن السيبراني Cyber Security | 10–23 ألف مبتدئ · 36–48 ألف سينيور
 cybersecurityanalyst | موثّق | محلل أمن سيبراني Cybersecurity Analyst | 10–23 ألف مبتدئ · 36–48 ألف سينيور
 dbasystemsadmin | موثّق | مدير قواعد بيانات ونظم DBA & Systems Admin | 12–21 ألف مبتدئ · 30–39 ألف سينيور
+itnetworkadministrator | موثّق | مسؤول شبكات وأمن الشبكة IT Network Administrator | 11–19 ألف مبتدئ · 26–33 ألف سينيور
 
 # المحاسبة
 محاسبعاممالي | موثّق | محاسب عام / مالي | 7–12 ألف مبتدئ · 16–21 ألف سينيور
@@ -93,15 +95,6 @@ policyinvestmentanalyst | موثّق | محلل سياسات واستثمار Po
 developmentconsultant | موثّق | مستشار مشروعات تنمية Development Consultant | 12–21 ألف مبتدئ · 30–38 ألف مستشار
 macroanalyst | موثّق | محلل اقتصاد كلي Macro Analyst | 8–16 ألف مبتدئ · 23–30 ألف سينيور
 pricingcompetitionanalyst | موثّق | محلل تسعير ومنافسة Pricing & Competition Analyst | 10–17 ألف مبتدئ · 24–31 ألف سينيور
-
-# العلوم الاكتوارية
-actuarialanalyst | موثّق | أكتواري Actuarial Analyst | 13–23 ألف مبتدئ · 34–44 ألف سينيور
-insuranceriskanalyst | موثّق | محلل مخاطر تأمين Insurance Risk Analyst | 10–18 ألف مبتدئ · 26–34 ألف سينيور
-insurancedataanalyst | موثّق | أكتواري بيانات تأمين Insurance Data Analyst | 11–23 ألف مبتدئ · 35–46 ألف سينيور
-pensionanalyst | موثّق | أخصائي معاشات وتأمينات اجتماعية Pension Analyst | 10–14 ألف مبتدئ · 18–23 ألف سينيور
-ermanalyst | موثّق | مدير مخاطر مؤسسية ERM Analyst | 17–27 ألف مبتدئ · 36–46 ألف سينيور
-pricingactuary | موثّق | أكتواري تسعير Pricing Actuary | 13–23 ألف مبتدئ · 34–44 ألف سينيور
-reservinganalyst | موثّق | محلل احتياطيات تأمين Reserving Analyst | 13–23 ألف مبتدئ · 34–44 ألف سينيور
 
 # إدارة الأعمال – المنشآت البترولية والطاقة
 energyadminfinanceofficer | موثّق | إداري ومالي في شركة بترول وطاقة Energy Admin & Finance Officer | 12–16 ألف مبتدئ · 20–24 ألف سينيور
