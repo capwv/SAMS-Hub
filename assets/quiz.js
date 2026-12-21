@@ -43,7 +43,7 @@ const QB=[
 [3,'أهم حاجة تدور عليها في أول وظيفة:',[['استقرار وتأمين ومعاش','STABLE3 RULES1'],['مرتب عالي بسرعة','MARKETS1 SALES1 REMOTE1'],['تعلّم وخبرة وتطور','TECH1 DATA1 PM1'],['مرونة في المكان والوقت','REMOTE3']]],
 [3,'لو الفرص متاحة قدامك، تختار:',[['وظيفة حكومية مضمونة','STABLE3'],['شركة محلية كبيرة','PM1 RULES1'],['شركة متعددة الجنسيات','REMOTE1 PM1 RULES1'],['مشروعي الخاص ولو بدايته صعبة','SALES2 MARKETS2 PM1']]],
 [3,'الشغل عن بعد والفري لانس بالدولار:',[['هو هدفي الأول','REMOTE3'],['مهتم بيه كمصدر دخل إضافي','REMOTE2'],['ممكن بعد ما أخد خبرة','REMOTE1'],['مش مهتم، أحب أشتغل في مكان','STABLE1 PEOPLE1']]],
-[3,'الشهادات المهنية الطويلة (ACCA و CFA و IFoA) بتاخد سنين وامتحانات صعبة:',[['مستعد، وهي هدفي','EXAMS3'],['ممكن شهادة واحدة مهمة','EXAMS2'],['أفضّل كورسات قصيرة وعملية','EXAMS1'],['مش عايز امتحانات كتير','']]],
+[3,'الشهادات المهنية الطويلة (ACCA و CFA) بتاخد سنين وامتحانات صعبة:',[['مستعد، وهي هدفي','EXAMS3'],['ممكن شهادة واحدة مهمة','EXAMS2'],['أفضّل كورسات قصيرة وعملية','EXAMS1'],['مش عايز امتحانات كتير','']]],
 [3,'تحمّل مسؤولية قرارات مالية كبيرة:',[['بحب وعايز مسؤولية','MARKETS2 NUM1 PM1'],['ممكن بعد خبرة','NUM1'],['أفضّل أنفذ وبس','RULES1'],['بتوترني','']]],
 [3,'السفر والشغل الميداني (مواقع ومصانع وشركات):',[['بحبه جدًا','PM1 PEOPLE1 SALES1'],['مقبول',''],['أفضّل مكتب ثابت','RULES1 STABLE1'],['أفضّل أشتغل من البيت','REMOTE2 DATA1']]],
 [3,'تفضّل نتيجة شغلك تبقى:',[['أرقام وتقارير بتتاخد بيها قرارات','DATA2 NUM1'],['منتج أو نظام شغّال الناس بتستخدمه','TECH3'],['ناس اتحسنت حياتهم أو أداؤهم','PEOPLE2 WRITE1 STABLE1'],['مبيعات وأرباح واضحة','SALES2 MARKETS2']]],
@@ -64,12 +64,11 @@ const MV=[
 'MARKETS5 NUM4 DATA2 MATH2 EXAMS2 SALES1',
 'CREATE5 SALES5 PEOPLE3 DATA3 WRITE2 REMOTE4',
 'ECON5 WRITE4 DATA3 MATH3 MARKETS1 NUM2 STABLE1',
-'MATH5 EXAMS5 NUM3 DATA3 RULES3',
 'ENERGY5 PM3 RULES3 NUM3 STABLE3 MARKETS1'
 ].map(QW);
 
 const FR=[
-['Economic Data Analyst','DATA5 MATH3 TECH2 NUM2 ECON3'],['Government Data Analyst','DATA4 STABLE4 RULES2 TECH2'],['Insurance Data Analyst','DATA5 MATH3 TECH3'],
+['Economic Data Analyst','DATA5 MATH3 TECH2 NUM2 ECON3'],['Government Data Analyst','DATA4 STABLE4 RULES2 TECH2'],
 ['BI / Power BI','DATA5 TECH4 NUM2'],['HR Analytics','DATA5 PEOPLE2 NUM3 TECH2'],['Data Analyst','DATA5 TECH3 NUM2 MATH2 WRITE1'],
 ['Business & Systems','PM3 TECH3 DATA2 PEOPLE3 WRITE2 RULES2'],['ERP & Implementation','TECH3 PM3 PEOPLE3 RULES2 NUM2'],['Product Owner','PM5 PEOPLE3 TECH2 DATA2 SALES1'],
 ['MIS Officer','TECH3 DATA3 RULES3 STABLE3 NUM2'],['IT Auditor','RULES5 TECH3 DATA2 NUM2 STABLE2'],['UI/UX','CREATE5 TECH3 PEOPLE2 WRITE1'],
@@ -92,7 +91,6 @@ const FR=[
 ['Digital Marketer','CREATE4 DATA3 SALES3 TECH1'],['Business Development','SALES5 PEOPLE4 MARKETS2'],['Content Manager','CREATE5 WRITE4 PEOPLE1'],
 ['E-commerce','SALES3 DATA3 PM3 CREATE2 TECH2'],['Brand & Market','DATA4 WRITE3 CREATE2 MATH1'],
 ['Economic Researcher','WRITE5 DATA3 MATH2 STABLE2 ECON5'],['Feasibility','NUM4 DATA3 WRITE2 MARKETS2 ECON2'],['Development Consultant','WRITE4 PEOPLE3 DATA2 PM2 ECON3'],
-['Actuarial Analyst','MATH5 NUM3 DATA4 EXAMS5'],['Insurance Risk','MATH3 NUM3 RULES3 DATA2'],['Pension','MATH3 NUM4 RULES3 STABLE3'],['ERM','MATH2 RULES3 DATA3 MARKETS2'],
 ['Energy Admin','NUM4 RULES3 PM2 ENERGY3'],['Energy Analyst','DATA4 MARKETS3 WRITE3 ENERGY3'],['Procurement & Contracts','RULES4 NUM3 SALES1 ENERGY3'],
 ['Renewable','PM5 ENERGY3'],['HSE','RULES5 PEOPLE2 PM2 ENERGY3']
 ].map(r=>[r[0],QW(r[1])]);

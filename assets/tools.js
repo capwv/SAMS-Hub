@@ -216,8 +216,7 @@
       ['تمويل', 'finance', 'financial', 'مالي'], ['توظيف', 'recruiter', 'recruitment', 'hr'],
       ['أمن', 'security', 'cyber', 'سيبراني'], ['برمجة', 'programming', 'developer', 'مطور', 'coding'],
       ['تصميم', 'design', 'ux', 'ui'], ['بنك', 'بنوك', 'banking', 'مصرفي'], ['طاقة', 'energy', 'بترول', 'petroleum'],
-      ['اقتصاد', 'economics', 'economist'], ['اكتواري', 'actuary', 'actuarial', 'تأمين', 'insurance'],
-      ['مشروعات', 'مشاريع', 'project'], ['تحليل', 'analysis', 'analyst', 'analytics', 'محلل'],
+      ['اقتصاد', 'economics', 'economist'],      ['مشروعات', 'مشاريع', 'project'], ['تحليل', 'analysis', 'analyst', 'analytics', 'محلل'],
       ['مبيعات', 'sales'], ['اكسيل', 'excel'], ['بايثون', 'python'], ['جودة', 'quality', 'qa'], ['تدريب', 'training']
     ].map(function (g) { return g.map(function (x) { return stem(norm(x)); }); });
 
