@@ -9,7 +9,8 @@
   function badge(j) {
     var s = SRC[jk(j.t)];
     if (!s || !BAS[s.b]) return '<p class="gnote src src-ed"><b>حالة المصدر:</b> تقدير تحريري، لسه مش موثّق بمصدر محدد. قارنه بإعلانات Wuzzuf و LinkedIn قبل ما تعتمد عليه.</p>';
-    return '<p class="gnote src src-ok"><b>المصدر:</b> ' + BAS[s.b] + (s.n ? ' (' + (+s.n) + ')' : '') + '، اتحقق منه ' + ar(s.d) +
+    var near = /أقرب مسمى/.test(s.note || '');
+    return '<p class="gnote src src-ok"><b>المصدر:</b> ' + BAS[s.b] + (s.n ? ' (' + (+s.n) + ')' : '') + '، ' + (near ? 'أقرب مسمى متاح، ' : 'مسمى مطابق، ') + 'اتحقق منه ' + ar(s.d) +
       (/^https?:\/\//.test(s.u || '') ? ' · <a href="' + esc(s.u) + '" target="_blank" rel="noopener">الرابط</a>' : '') +
       (s.note ? '<br>' + esc(s.note) : '') + '</p>';
   }

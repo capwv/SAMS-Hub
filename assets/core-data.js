@@ -6,7 +6,7 @@ learn:[
 ["Google UX Design / Cybersecurity (Coursera)","نفس نظام جوجل، شهادة مقبولة في السيرة."],
 ["CS50 Harvard (مجاني)","أفضل بداية برمجة و SQL و Python، بشهادة اختيارية."],
 ["Maven Analytics (Power BI و SQL)","كورسات تفاعلية بمشاريع، فيه نسخة مجانية محدودة."],
-["Microsoft Learn (PL-300 / AZ-900)","مجاني بالكامل، وفيه Sandbox للتجربة."],
+["Microsoft Learn (PL-300 / AZ-900)","المذاكرة مجانية بالكامل وفيه Sandbox للتجربة، لكن امتحان الشهادة نفسه مدفوع وسعره بيختلف حسب البلد."],
 ["TryHackMe و Hack The Box","تدريب أمن سيبراني عملي، TryHackMe فيه خطة مجانية."],
 ["freeCodeCamp و The Odin Project","ويب و Python و Data Analysis، مجاني ومبني على مشاريع."],
 ["Kaggle Learn","Pandas و SQL و Visualization في ساعات قليلة، مجاني."],
@@ -152,5 +152,4 @@ const SI=[["محاسب","fa-calculator"],["بنك","fa-building-columns"],["مص
 const sico=t=>(SI.find(x=>t.includes(x[0]))||[0,"fa-book"])[1];
 const INT=[["التدريب الصيفي","اطلب تدريب من السنة التانية في شركة أو بنك أو مكتب في مجالك."],["مبادرات حكومية","تابع مبادرات وزارة الاتصالات: DEPI مفتوحة لكل التخصصات، أما تدريب ITIDA/NTI الصيفي فمحدد بكليات معينة (حاسبات وهندسة ونظم معلومات)، فاتأكد من الأهلية."],["Careers ولينكدإن","تابع الشركات الكبيرة في مجالك وفعّل تنبيهات Wuzzuf و LinkedIn."]];
 const LIB=["كتب المواد الأساسية من مكتبة الأكاديمية","Coursera / edX (معاينة مجانية أو منحة مالية حسب الكورس)","قنوات يوتيوب عربي للمجال","مجتمعات LinkedIn و Telegram للتخصص"];
-
 
