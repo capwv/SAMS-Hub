@@ -68,24 +68,21 @@ const SK=[
 ["shrm",/SHRM|CIPD|HRCI/,"شهادات SHRM/CIPD/HRCI","SHRM CP شرح","shrm cp exam prep",4],
 ["pmp",/PMP|CAPM/,"شهادة PMP/CAPM","PMP شرح","pmp exam prep",4],
 ["bankops",/بنك|Bank|Teller|Relationship|عمليات بنكية|Corporate Banker/,"أساسيات العمل المصرفي","اساسيات العمل المصرفي","banking fundamentals",1,[4]],
-["econ",/اقتصاد|Econom|Policy/,"مبادئ الاقتصاد الجزئي والكلي","الاقتصاد الجزئي والكلي","microeconomics macroeconomics",1,[7,9]],
+["econ",/اقتصاد|Econom|Policy/,"مبادئ الاقتصاد الجزئي والكلي","الاقتصاد الجزئي والكلي","microeconomics macroeconomics",1,[7,8]],
 ["digimkt",/تسويق|Marketer|Marketing|E-commerce|Brand|Content|Business Development/,"أساسيات التسويق الرقمي","التسويق الرقمي من الصفر","digital marketing fundamentals",1,[6]],
-["prob",/احتمال|Actuar|أكتوار|Insurance|تأمين|ERM|معاشات/,"الاحتمالات والإحصاء","نظرية الاحتمالات","probability and statistics",1,[8]],
-["creditrisk",/ائتمان|مخاطر|Credit|Risk|ERM/,"تحليل الائتمان وإدارة المخاطر","تحليل الائتمان","credit risk analysis",2,[4,8]],
+["creditrisk",/ائتمان|مخاطر|Credit|Risk/,"تحليل الائتمان وإدارة المخاطر","تحليل الائتمان","credit risk analysis",2,[4]],
 ["invest",/Invest|استثمار|Wealth|سمسار|Portfolio|Financial Analyst|VC|Relations/,"أساسيات الاستثمار وأسواق المال","اساسيات الاستثمار والبورصة","investing fundamentals",2,[5]],
 ["ads",/Digital Marketer|إعلان|تسويق رقمي|E-commerce|متجر/,"الإعلانات المدفوعة (Meta و Google)","اعلانات فيسبوك وجوجل","meta ads google ads",2,[6]],
 ["seo",/SEO|Content|محتوى/,"SEO وتسويق المحتوى","SEO شرح","seo basics",2,[6]],
 ["sales",/مبيعات|Sales|Business Development|بيع/,"فنون البيع والتفاوض","فن البيع والتفاوض","sales techniques negotiation",2,[6]],
 ["ecom",/E-commerce|متجر|إلكتروني/,"التجارة الإلكترونية وإدارة المتاجر","ادارة المتاجر الالكترونية","ecommerce store management",2,[6]],
 ["research",/بحث|Research|باحث|Brand|سوق/,"بحوث السوق والبحث العلمي","بحوث التسويق","market research methods",2,[6,7]],
-["feas",/جدوى|Feasibility/,"دراسات الجدوى","دراسات الجدوى","feasibility study",2,[7,9]],
-["actuarial",/أكتوار|Actuar|Pension|معاشات|Underwrit|اكتتاب/,"مدخل للعلوم الاكتوارية","علوم اكتوارية","actuarial science introduction",2,[8]],
+["feas",/جدوى|Feasibility/,"دراسات الجدوى","دراسات الجدوى","feasibility study",2,[7,8]],
 ["aml",/AML|Compliance|امتثال|غسل/,"الامتثال ومكافحة غسل الأموال","مكافحة غسل الاموال AML","aml compliance basics",3,[4]],
 ["econometrics",/Economic|Econom|اقتصادي|سياسات/,"الاقتصاد القياسي (Stata/EViews)","الاقتصاد القياسي","econometrics stata",3,[7]],
 ["cfa",/CFA|Investment|Wealth|Portfolio|استثمار/,"التحضير لـ CFA Level 1","CFA Level 1 شرح","cfa level 1",4,[5]],
-["ifoa",/IFoA|SOA|Actuarial Analyst|أكتوار/,"امتحانات IFoA (CS1 و CM1)","امتحانات IFoA","ifoa cs1 cm1 exam prep",4,[8]],
-["energy",/طاقة|Energy|Renewable|بترول/,"أساسيات اقتصاد الطاقة والبترول","اقتصاد الطاقة والبترول","energy economics basics",1,[9]],
-["hse",/HSE|سلامة|NEBOSH|IOSH/,"السلامة والصحة المهنية HSE","السلامة والصحة المهنية","nebosh igc osh basics",3,[9]]];
+["energy",/طاقة|Energy|Renewable|بترول/,"أساسيات اقتصاد الطاقة والبترول","اقتصاد الطاقة والبترول","energy economics basics",1,[8]],
+["hse",/HSE|سلامة|NEBOSH|IOSH/,"السلامة والصحة المهنية HSE","السلامة والصحة المهنية","nebosh igc osh basics",3,[8]]];
 const SKI=Object.fromEntries(SK.map(x=>[x[0],x]));
 const BASE=[[["english","excel","prog"],["sql","powerbi","ba"],["agile","git"],["cloud"]],[["english","excel","accounting"],["excelAdv","costacc","stat"],["ifrs","erp"],["acca"]],[["english","excel","hrbasics","softskills"],["laborlaw","stat"],["hranalytics"],["shrm"]],[["english","excel","pubadmin"],["stat","writing"],["pm","budget"],["me"]]];
 const TOOLS=['excel','excelAdv','sql','powerbi','python','git','web','network','security','uiux','erp','agile','cloud','ml','rpa','lowcode','stat'];
