@@ -1,5 +1,5 @@
 const BA=[4,5,6,8];
-const TABS=[[0,'fa-laptop-code'],[1,'fa-calculator'],['ba','fa-briefcase'],[2,'fa-users'],[7,'fa-chart-line'],[3,'fa-landmark']];
+const TABS=[[0,'fa-laptop-code'],[1,'fa-calculator'],[2,'fa-users'],[3,'fa-landmark']];
 const BAT=[[4,'fa-building-columns','Banking','إدارة البنوك'],[5,'fa-coins','Finance & Investment','التمويل والاستثمار'],[6,'fa-bullhorn','Marketing & E-commerce','التسويق والتجارة الإلكترونية'],[8,'fa-oil-well','Petroleum & Energy','المنشآت البترولية والطاقة']];
 function setTab(i){[...tabs.children].forEach((b,x)=>b.setAttribute('aria-pressed',TABS[x][0]==(BA.includes(i)?'ba':i)))}
 function showBA(){setTab('ba');
