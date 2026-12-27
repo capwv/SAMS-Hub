@@ -46,8 +46,9 @@
     var last=null;
     document.addEventListener('scroll',function(e){
       var t=e.target;
-      var se=document.scrollingElement;
-      var y=(t===document||t===document.documentElement||t===document.body)?(se?se.scrollTop:window.scrollY):t.scrollTop;
+      var y=(t===document||t===document.documentElement||t===document.body)
+        ?Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0)
+        :t.scrollTop;
       if(last===null){last=y;return;}
       var d=y-last;
       if(d>6&&y>80)hide(true); else if(d<-6)hide(false);
