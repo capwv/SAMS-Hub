@@ -53,7 +53,7 @@ function stepPct(p,sp,i){return sp.k?pct(sp.k):(g(stepKey(p,i))==='1'?100:0)}
 function stats(p){var S=stepsOf(p),sum=0,done=0;S.forEach(function(sp,i){var v=stepPct(p,sp,i);sum+=v;if(v>=100)done++});var cap=g(capKey(p))==='1';var total=Math.round((sum+(cap?100:0))/(S.length+1));return{done:done,cap:cap,total:total,n:S.length,courses:done===S.length}}
 function tabs(){var h='';P.forEach(function(p){h+='<button class="rm-tab" role="tab" data-id="'+p.id+'" aria-selected="'+(p.id===cur)+'" style="--pc:'+p.c+'">'+esc(p.n)+'</button>'});document.getElementById('rmTabs').innerHTML=h}
 function view(){var p=P.filter(function(x){return x.id===cur})[0],st=stats(p),h='';
-h+='<div class="rm-head panel" style="--pc:'+p.c+'"><div><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p></div><div class="rm-meter"><b>'+ar(st.total)+'٪ من المسار</b><div class="rm-bar"><i style="width:'+st.total+'%"></i></div><small style="color:#9aa7c2">'+ar(st.done)+' من '+ar(st.n)+' '+pl(st.n)+' خلصت'+(st.cap?' + المشروع':'')+'</small></div></div><ol class="rm-steps" style="--pc:'+p.c+'">';
+h+='<div class="rm-head panel" style="--pc:'+p.c+'"><div><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p></div><div class="rm-meter">'+(st.total>0?'<b>'+ar(st.total)+'٪ من المسار</b>':'<b>لسه ما بدأتش</b>')+'<div class="rm-bar"><i style="width:'+st.total+'%"></i></div><small style="color:#9aa7c2">'+(st.total>0?ar(st.done)+' من '+ar(st.n)+' '+pl(st.n)+' خلصت'+(st.cap?' + المشروع':''):ar(st.n)+' '+pl(st.n)+' في المسار')+'</small></div></div><ol class="rm-steps" style="--pc:'+p.c+'">';
 stepsOf(p).forEach(function(sp,i){
 var v=stepPct(p,sp,i),done=v>=100,a=sp.k?A[sp.k]:null;
 var title=sp.t||(a?a[0]:''),sub=sp.sub||(a?a[1]:'');
