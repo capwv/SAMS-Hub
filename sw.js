@@ -1,4 +1,4 @@
-var CACHE = 'sams-hub-v130';
+var CACHE = 'sams-hub-v131';
 var CACHE_PREFIX = 'sams-hub-';
 
 // The two listing scripts change with every content update. GitHub Pages sends
