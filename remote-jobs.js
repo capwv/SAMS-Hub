@@ -48,6 +48,7 @@ var JOBS=[
 var st={f:"all",o:"all"};
 function $(i){return document.getElementById(i)}
 function chips(id,arr,key){var h="";arr.forEach(function(a){h+='<button type="button" class="op-chip" data-k="'+key+'" data-v="'+a[0]+'" aria-pressed="'+(st[key]===a[0])+'">'+a[1]+'</button>'});$(id).innerHTML=h}
+function ageDays(iso){if(!iso)return null;var p=iso.split('-');var then=new Date(+p[0],+p[1]-1,+p[2]);var n=new Date();var t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((t-then)/86400000)}
 function render(){
  chips("opF",FIELDS,"f");chips("opO",ORIGIN,"o");
  var L=JOBS.filter(function(o){
@@ -58,8 +59,9 @@ function render(){
  L.sort(function(a,b){return a.pd<b.pd?1:a.pd>b.pd?-1:0});
  var h="";
  L.forEach(function(o){
-  var tags='<span class="op-tag good">Remote</span><span class="op-tag">'+(o.org==="f"?"شركة أجنبية":"شركة مصرية")+'</span>';
-  h+='<article class="op-card"><div class="op-tags">'+tags+'</div><h3 dir="auto">'+o.n+'</h3><div class="op-org">'+o.o+'</div><p>'+o.req+'</p><div class="op-meta"><span><b>الخبرة المطلوبة:</b> '+o.exp+'</span><span><b>المكان:</b> '+o.loc+'</span><span><b>المرتب:</b> '+o.pay+'</span><span><b>اتنشرت:</b> '+o.posted+'</span><span><b>الشهادة:</b> '+o.deg+'</span><span><b>اتأكدنا منها:</b> '+VERIFIED+'</span></div><a class="op-btn" href="'+o.u+'" target="_blank" rel="noopener">صفحة التقديم الرسمية<span aria-hidden="true">↗</span></a></article>';
+  var old365=ageDays(o.pd)>365;
+  var tags='<span class="op-tag good">Remote</span><span class="op-tag">'+(o.org==="f"?"شركة أجنبية":"شركة مصرية")+'</span>'+(old365?'<span class="op-tag warn">منشورة من أكتر من سنة</span>':'');
+  h+='<article class="op-card"><div class="op-tags">'+tags+'</div><h3 dir="auto">'+o.n+'</h3><div class="op-org">'+o.o+'</div><p>'+o.req+'</p><div class="op-meta"><span><b>الخبرة المطلوبة:</b> '+o.exp+'</span><span><b>المكان:</b> '+o.loc+'</span><span><b>المرتب:</b> '+o.pay+'</span><span><b>اتنشرت:</b> '+o.posted+'</span><span><b>الشهادة:</b> '+o.deg+'</span><span><b>اتأكدنا منها:</b> '+VERIFIED+'</span>'+(old365?'<span><b>ملاحظة:</b> الإعلان ده منشور من أكتر من سنة، فاتأكد إنه لسه مفتوح قبل ما تقدم</span>':'')+'</div><a class="op-btn" href="'+o.u+'" target="_blank" rel="noopener">صفحة التقديم الرسمية<span aria-hidden="true">↗</span></a></article>';
  });
  $("opList").innerHTML=h||'<div class="op-empty">مفيش وظيفة متأكد منها بالفلاتر دي دلوقتي. جرّب "الكل".</div>';
  $("opCount").textContent=L.length+" وظيفة";
