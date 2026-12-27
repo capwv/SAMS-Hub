@@ -116,9 +116,9 @@
     h += '<div class="dp-panel"><div class="dp-bar"><div><h2>' + esc(S.p.ar) + '<span class="dp-sub">' + esc(S.t.ar) + ' · نموذج تدريبي</span></h2></div><div class="dp-clock' + (S.left <= 300 ? ' low' : '') + '" id="dpClock" aria-label="الوقت المتبقي">' + clockText() + '</div></div>';
     h += '<div class="dp-prog"><i style="width:' + Math.round(((S.i + 1) / n) * 100) + '%"></i></div>';
     h += '<p class="dp-qn">السؤال ' + ar(S.i + 1) + ' من ' + ar(n) + ' · ' + secName + '</p>';
-    h += '<p class="dp-q">' + esc(q.q) + '</p><div class="dp-opts" role="radiogroup" aria-label="الاختيارات">';
+    h += '<p class="dp-q" dir="ltr">' + esc(q.q) + '</p><div class="dp-opts" role="radiogroup" aria-label="الاختيارات">';
     q.o.forEach(function (o, k) {
-      h += '<label class="dp-opt' + (q.got === k ? ' sel' : '') + '"><input type="radio" name="dpOpt" value="' + k + '"' + (q.got === k ? ' checked' : '') + '><span>' + esc(o.text) + '</span></label>';
+      h += '<label class="dp-opt' + (q.got === k ? ' sel' : '') + '"><input type="radio" name="dpOpt" value="' + k + '"' + (q.got === k ? ' checked' : '') + '><span dir="ltr">' + esc(o.text) + '</span></label>';
     });
     h += '</div><div class="dp-nav"><button type="button" class="dp-btn" id="dpPrev"' + (S.i === 0 ? ' disabled' : '') + '>السابق</button>';
     h += '<button type="button" class="dp-btn primary" id="dpNext">' + (S.i === n - 1 ? 'سلّم واعرف درجتك' : 'التالي') + '</button></div>';
@@ -147,11 +147,11 @@
     h += '<div class="dp-review">';
     S.paper.forEach(function (q, k) {
       var ok = q.got === q.ans;
-      h += '<div class="dp-rv ' + (ok ? 'ok' : 'no') + '"><h4>' + ar(k + 1) + '. ' + esc(q.q) + '</h4>';
-      if (q.got === null) h += '<p class="dp-ans">سبتها فاضية. <b>الإجابة الصح:</b> ' + esc(q.o[q.ans].text) + '</p>';
-      else if (ok) h += '<p class="dp-ans">إجابتك صح: <b>' + esc(q.o[q.ans].text) + '</b></p>';
-      else h += '<p class="dp-ans">إجابتك: ' + esc(q.o[q.got].text) + ' · <b>الصح:</b> ' + esc(q.o[q.ans].text) + '</p>';
-      h += '<p class="dp-why">' + esc(q.w) + '</p><div class="dp-src">من الكتالوج: ' + esc(q.m) + '</div></div>';
+      h += '<div class="dp-rv ' + (ok ? 'ok' : 'no') + '"><h4 dir="ltr" style="text-align:start">' + ar(k + 1) + '. ' + esc(q.q) + '</h4>';
+      if (q.got === null) h += '<p class="dp-ans">سبتها فاضية. <b>الإجابة الصح:</b> ' + '<span dir="ltr">' + esc(q.o[q.ans].text) + '</span>' + '</p>';
+      else if (ok) h += '<p class="dp-ans">إجابتك صح: <b>' + '<span dir="ltr">' + esc(q.o[q.ans].text) + '</span>' + '</b></p>';
+      else h += '<p class="dp-ans">إجابتك: ' + '<span dir="ltr">' + esc(q.o[q.got].text) + '</span>' + ' · <b>الصح:</b> ' + '<span dir="ltr">' + esc(q.o[q.ans].text) + '</span>' + '</p>';
+      h += '<p class="dp-why" dir="ltr" style="text-align:start">' + esc(q.w) + '</p><div class="dp-src">من الكتالوج: ' + esc(q.m) + '</div></div>';
     });
     h += '</div><div class="dp-nav"><button type="button" class="dp-btn" id="dpBack">كل النماذج</button><button type="button" class="dp-btn primary" id="dpAgain">نموذج جديد بنفس الوظيفة</button></div></div>';
     examEl.innerHTML = h;
