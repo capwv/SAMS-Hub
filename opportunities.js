@@ -72,7 +72,10 @@ function arDate(iso){if(!iso)return "";var p=iso.split("-");return arNum(+p[2])+
 function dayDiff(iso){if(!iso)return null;var p=iso.split("-");var then=new Date(+p[0],+p[1]-1,+p[2]);var n=new Date();var today=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((today-then)/86400000)}
 function relLabel(d){if(d===null)return "تاريخ مش معروف";if(d<=0)return "النهاردة";if(d===1)return "امبارح";if(d===2)return "من يومين";if(d<=6)return "من "+arNum(d)+" أيام";if(d<=13)return "من أسبوع";return "أقدم من كده"}
 function relChip(d,pe){if(d===null)return "";var p=pe?"نزل ":"اتضاف ";if(d<=0)return p+"النهاردة";if(d===1)return p+"امبارح";if(d===2)return p+"من يومين";if(d<=6)return p+"من "+arNum(d)+" أيام";if(d<=13)return p+"من أسبوع";return p+"من فترة"}
+function closedDivider(){return '<div role="separator" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:26px 2px 16px;color:#8f9bb3;font-size:13px;font-weight:600"><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span><b style="white-space:nowrap">فرص قفلت موعدها</b><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span></div>'}
 function olderDivider(){return '<div role="separator" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:26px 2px 16px;color:#8f9bb3;font-size:13px;font-weight:600"><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span><b style="white-space:nowrap">فرص نزلت قبل كده ولسه مفتوحة</b><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span></div>'}
+function todayISO(){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}
+function isClosed(o){return o.st==='dated'&&!!o.dl&&o.dl<todayISO()}
 function render(){
  chips("opF",FIELDS,"f");chips("opC",COH,"c");chips("opS",STS,"s");
  var L=OPPS.filter(function(o){
@@ -82,15 +85,17 @@ function render(){
   return true;
  });
  L.sort(function(a,b){var x=a.pd||"",y=b.pd||"";if(x===y)return (a.st==="dated"?0:1)-(b.st==="dated"?0:1);if(!x)return 1;if(!y)return -1;return x<y?1:-1});
- var h="",cut=false;
+ L.sort(function(a,b){return (isClosed(a)?1:0)-(isClosed(b)?1:0)});
+ var h="",cut=false,closedDiv=false;
  L.forEach(function(o){
-  var fit=st.c!=="all"&&o.yrs.indexOf(+st.c)>=0,tags='<span class="op-tag">'+o.kind+'</span>';
+  var fit=st.c!=="all"&&o.yrs.indexOf(+st.c)>=0,tags=(isClosed(o)?'<span class="op-tag bad">انتهى الموعد</span>':'')+'<span class="op-tag">'+o.kind+'</span>';
   if(o.nt)tags+='<span class="op-tag warn">الأهلية مش معلنة</span>';else if(o.ny)tags+='<span class="op-tag warn">السنة الدراسية مش محددة</span>';else if(!o.yrs.length)tags+='<span class="op-tag warn">بعد التخرج</span>';
   else tags+='<span class="op-tag good">'+(o.chip||(o.yrs.length===4?'مناسب لكل السنين':'مناسب للسنة '+o.yrs.map(function(y){return YN[y]}).join(' و')))+'</span>';
   var dd=dayDiff(o.pd);
   var rc=relChip(dd,o.pe);if(rc)tags+='<span class="op-tag">'+rc+'</span>';
-  if(!cut&&dd!==null&&dd>1){h+=olderDivider();cut=true}
-  h+='<article class="op-card'+(fit?' fit':'')+'"><div class="op-tags">'+tags+'</div>'+(o.gr?'<p class="op-gr"><b>شرط التخرج:</b> '+o.gr+'</p>':'')+'<h3 dir="auto">'+o.n+'</h3><div class="op-org">'+o.o+'</div><p>'+o.d+'</p><div class="op-meta"><span><b>الموعد:</b> '+o.dlt+'</span><span><b>نزلت على الصفحة:</b> '+arDate(o.ad||o.pd)+' · '+relLabel(dayDiff(o.ad||o.pd))+(o.pe?' · <b>الجهة نشرت الإعلان:</b> '+arDate(o.pd):'')+'</span><span><b>مين يقدم:</b> '+o.fit+'</span><span><b>اتأكدنا منه:</b> '+VERIFIED+'</span></div><a class="op-btn" href="'+o.u+'" target="_blank" rel="noopener">الصفحة الرسمية<span aria-hidden="true">↗</span></a></article>';
+  if(!cut&&dd!==null&&dd>1&&!isClosed(o)){h+=olderDivider();cut=true}
+  if(isClosed(o)&&!closedDiv){h+=closedDivider();closedDiv=true}
+  h+='<article class="op-card'+(fit?' fit':'')+(isClosed(o)?' closed':'')+'"><div class="op-tags">'+tags+'</div>'+(o.gr?'<p class="op-gr"><b>شرط التخرج:</b> '+o.gr+'</p>':'')+'<h3 dir="auto">'+o.n+'</h3><div class="op-org">'+o.o+'</div><p>'+o.d+'</p><div class="op-meta"><span><b>الموعد:</b> '+o.dlt+'</span><span><b>نزلت على الصفحة:</b> '+arDate(o.ad||o.pd)+' · '+relLabel(dayDiff(o.ad||o.pd))+(o.pe?' · <b>الجهة نشرت الإعلان:</b> '+arDate(o.pd):'')+'</span><span><b>مين يقدم:</b> '+o.fit+'</span><span><b>اتأكدنا منه:</b> '+VERIFIED+'</span></div><a class="op-btn" href="'+o.u+'" target="_blank" rel="noopener">الصفحة الرسمية<span aria-hidden="true">↗</span></a></article>';
  });
  $("opList").innerHTML=h||'<div class="op-empty">مفيش فرصة متأكد منها بالفلاتر دي دلوقتي. جرّب "كل السنين" أو "الكل".</div>';
  $("opCount").textContent=L.length+" فرصة";
