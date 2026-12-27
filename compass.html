@@ -776,6 +776,10 @@ html[data-sams-scheme="mid"] a{color:#F5B78F!important}
 html[data-sams-scheme="mid"] a[class*=btn],html[data-sams-scheme="mid"] a[class*=cta],html[data-sams-scheme="mid"] a[class*=button],html[data-sams-scheme="mid"] .btn{color:#2A1418!important}
 html[data-sams-scheme="light"] a{color:#8A5E12!important}
 html[data-sams-scheme="light"] a[class*=btn],html[data-sams-scheme="light"] a[class*=cta],html[data-sams-scheme="light"] a[class*=button],html[data-sams-scheme="light"] .btn{color:#FFFDF7!important}
+/* The rule above paints every a[class*=cta] cream, which is right for filled buttons and wrong for the
+   qz-cta content cards: their arrow inherited it and vanished on the cream light background. Keep the card
+   on the theme ink so a new card added later does not disappear the same way. */
+html[data-sams-scheme="light"] a.qz-cta{color:#1F232B!important}
 </style>
 </head>
 <body>

@@ -439,4 +439,34 @@ html[data-sams-scheme="light"] a{color:#8A5E12!important}
 html[data-sams-scheme="light"] a[class*=btn],html[data-sams-scheme="light"] a[class*=cta],html[data-sams-scheme="light"] a[class*=button],html[data-sams-scheme="light"] .btn{color:#FFFDF7!important}
 </style>
 </head>
-<body><main><h1>404</h1><p>الصفحة اللي بتدور عليها مش موجودة أو اتنقلت.</p><a href="/SAMS-Hub/compass.html">ارجع لدليل التخصصات</a></main><footer style="margin-top:2rem;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;color:#c9d3e2"><a href="https://www.linkedin.com/in/ahmed-wael-othman/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" style="display:inline;margin:0;padding:0;background:none;border-radius:0;color:inherit;font-weight:600;text-decoration:none">in <span>LinkedIn</span></a><a href="mailto:ahmedwaelothman612@gmail.com" aria-label="Email Ahmed Wael Othman" style="display:inline;margin:0;padding:0;background:none;border-radius:0;color:inherit;font-weight:600;text-decoration:none">✉ <span>Gmail</span></a><a href="https://capwv.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" style="display:inline;margin:0;padding:0;background:none;border-radius:0;color:inherit;font-weight:600;text-decoration:none">⌘ <span>Portfolio</span></a></footer></body></html>
+<body><main><h1>404</h1><p>الصفحة اللي بتدور عليها مش موجودة أو اتنقلت.</p><a href="/SAMS-Hub/compass.html">ارجع لدليل التخصصات</a></main><footer style="margin-top:2rem;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;color:#c9d3e2"><a href="https://www.linkedin.com/in/ahmed-wael-othman/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" style="display:inline;margin:0;padding:0;background:none;border-radius:0;color:inherit;font-weight:600;text-decoration:none">in <span>LinkedIn</span></a><a href="mailto:ahmedwaelothman612@gmail.com" aria-label="Email Ahmed Wael Othman" style="display:inline;margin:0;padding:0;background:none;border-radius:0;color:inherit;font-weight:600;text-decoration:none">✉ <span>Gmail</span></a><a href="https://capwv.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" style="display:inline;margin:0;padding:0;background:none;border-radius:0;color:inherit;font-weight:600;text-decoration:none">⌘ <span>Portfolio</span></a></footer><script>
+/* Keep the appearance pill out of the way while reading: it slides away on scroll down and comes back on scroll up. */
+(function(){
+  var tries=0;
+  function boot(){
+    var host=document.getElementById('sams-appearance-control');
+    if(!host){ if(tries++<50) setTimeout(boot,100); return; }
+    if(host.dataset.scrollHide) return;
+    host.dataset.scrollHide='1';
+    var pill=host.shadowRoot&&host.shadowRoot.querySelector('.pill');
+    host.style.transition='opacity .22s ease,transform .22s ease';
+    function hide(on){
+      host.style.opacity=on?'0':'1';
+      host.style.transform=on?'translateY(16px)':'none';
+      host.style.pointerEvents=on?'none':'';
+      if(pill) pill.style.pointerEvents=on?'none':'';
+    }
+    var last=null;
+    document.addEventListener('scroll',function(e){
+      var t=e.target;
+      var y=(t===document||t===document.documentElement||t===document.body)?window.scrollY:t.scrollTop;
+      if(last===null){last=y;return;}
+      var d=y-last;
+      if(d>6&&y>80)hide(true); else if(d<-6)hide(false);
+      last=y;
+    },true);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+</body></html>
