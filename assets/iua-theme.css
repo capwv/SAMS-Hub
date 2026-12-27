@@ -51,7 +51,7 @@ body.iua-shell:not(.iua-home) .hub-main-logo{display:none!important}
 .iua-tabs{position:fixed;inset-inline:0;bottom:0;z-index:85;display:flex;height:calc(var(--iua-tabs-h) + env(safe-area-inset-bottom,0px));
   padding:0 6px env(safe-area-inset-bottom,0px);background:rgba(8,12,24,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   border-top:1px solid var(--line2)}
-.iua-tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11.5px;font-weight:800;text-decoration:none;position:relative}
+.iua-tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:12px;font-weight:800;text-decoration:none;position:relative}
 .iua-tabs a[aria-current=page]{color:#fff}
 .iua-tabs a[aria-current=page]::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--a)}
 .iua-tabs a[aria-current=page] svg{stroke:var(--a2)}
@@ -186,3 +186,8 @@ html[data-sams-scheme=mid] body a.cy-btn{color:#f0a0c4!important;border-color:rg
   html[data-sams-scheme] main>.hub-tools{margin-top:14px!important}
   html[data-sams-scheme] .hub-hero .eyebrow{font-size:clamp(34px,3.6vw,52px)!important;line-height:1.35!important}
 }
+
+/* Phone pass: the bottom tabs and the top nav labels were 11.5px, and the cyber page's
+   "official page" buttons sat at 42px, two under the 44px target. */
+.iua-tabs a,.iua-links a,.iua-fam{font-size:12px}
+a[class*="op-btn"],.sp .open,.cy-btn{min-height:44px;display:inline-flex;align-items:center}
