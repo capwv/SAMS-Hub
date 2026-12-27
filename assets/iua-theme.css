@@ -163,3 +163,10 @@ html[data-sams-scheme=mid] body a.op-btn:hover{color:#ffd9be!important}
 html[data-sams-scheme=mid] body a.op-btn span{color:inherit!important}
 html[data-sams-scheme=mid] body a.cy-btn{color:#f0a0c4!important;border-color:rgba(240,160,196,.45)!important}
 
+
+/* Readability floor and touch targets that the earlier stylesheets miss:
+   the brand link was 30px tall and three small labels still sat at 11-11.5px. */
+.iua-brand{min-height:44px;display:inline-flex;align-items:center}
+.iua-brand small{font-size:12px}
+.qz-cta.ins-cta .qz-tx small{font-size:12px}
+.section-number{font-size:12px}
