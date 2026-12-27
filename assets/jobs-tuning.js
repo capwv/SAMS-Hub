@@ -1,3 +1,8 @@
+/* Display order of the departments, by name (the file order in data/majors.js
+   is not the order the site shows). Four live departments first, then the
+   tracks that stayed as career tracks. */
+const __ORD=['نظم المعلومات الإدارية','المحاسبة','إدارة الموارد البشرية','الإدارة العامة والمحلية','إدارة الأعمال – إدارة البنوك','إدارة الأعمال – التمويل والاستثمار','إدارة الأعمال – التسويق والتجارة الإلكترونية','الاقتصاد','إدارة الأعمال – المنشآت البترولية والطاقة'];
+M.sort((a,b)=>{const x=__ORD.indexOf(a.n),y=__ORD.indexOf(b.n);return (x<0?99:x)-(y<0?99:y)});
 M.forEach(m=>{if(typeof m.x=='string')m.x=[m.x];if(!m.x)m.x=[m.d]});
 const AJ=(i,a)=>{const have=M[i].j.map(j=>sp(j.t)[0].toLowerCase());P(a).forEach(j=>{if(!have.includes(sp(j.t)[0].toLowerCase()))M[i].j.push(j)})};
 AJ(0,["مطور Odoo / ERP Functional Consultant||Junior Consultant>Functional Consultant>Senior>ERP Manager|تحليل احتياج الشركة وضبط موديولات المحاسبة والمخازن والمبيعات في نظام ERP.|فهم عمليات الأعمال، Odoo/SAP، SQL، تواصل مع العملاء.",
