@@ -4,7 +4,7 @@
   var cs=document.currentScript,root=cs&&cs.src?new URL('../',cs.src).href:'./';
   var d=document,p=location.pathname.replace(/index\.html$/,'');
   function seg(x){return p.indexOf(x)>-1}
-  var cur=seg('/majors/')||seg('compass')?'compass':seg('roadmaps')||seg('cyber')?'roadmaps':seg('opportunities')?'opp':seg('remote-jobs')?'remote':(/\/(SAMS-Hub\/)?$/.test(p)||p==='/'||seg('/platforms'))?'home':'';
+  var cur=seg('/majors/')||seg('compass')?'compass':seg('roadmaps')||seg('cyber')?'roadmaps':(seg('opportunities')||seg('depi'))?'opp':seg('remote-jobs')?'remote':(/\/(SAMS-Hub\/)?$/.test(p)||p==='/'||seg('/platforms'))?'home':'';
   var I={
     home:'<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>',
     compass:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m15.8 8.2-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg>',
