@@ -73,7 +73,7 @@
   addEventListener('pagehide',function(){if(acct)push(true)});
   function pull(cb){if(!acct)return cb&&cb(false);
     rpc('app_get_progress',{p_token:acct.token}).then(function(r){
-      if(r&&r.error==='auth'){saveAcct(null);ui();if(!HUBMODE)lock();return cb&&cb(false)}
+      if(r&&r.error==='auth'){saveAcct(null);ui();return cb&&cb(false)}
       if(!r||r.error)return cb&&cb(false);
       var it=null;(r.items||[]).forEach(function(x){if(x.slug===slug)it=x});
       var rem=it&&J(it.data),loc=snap(),m=merge(loc,rem),changed=false,k;if(it)known=Math.max(known,it.lessons||0);
@@ -200,17 +200,17 @@
     document.getElementById('iua-r1').onclick=function(){tst.style.display='none';var n=document.querySelector('.nav-item[data-id="'+lid.replace(/"/g,'')+'"]');if(n)n.click()};
     document.getElementById('iua-r2').onclick=function(){tst.style.display='none'}}
   function nudge(){if(acct||HUBMODE||gated||sessionStorage.getItem('iua-nudge'))return;var st=stats(snap());if(st.lessons<1)return;sessionStorage.setItem('iua-nudge','1');
-    tst.innerHTML='أحسنت! خلصت أول درس 🎉 سجّل حساب عشان تقدمك ما يضيعش وتدخل لوحة المتصدرين.<br><button class="p" id="iua-n1">سجّل دلوقتي</button><button id="iua-n2">بعدين</button>';tst.style.display='block';
+    tst.innerHTML='أحسنت! خلصت أول درس 🎉<br><b>سجّل اسمك علشان تظهر في اللوحة</b>، وتقدمك يتحفظ على حسابك وتكمل من أي جهاز.<br><button class="p" id="iua-n1">سجّل اسمي</button><button id="iua-n2">بعدين</button>';tst.style.display='block';
     document.getElementById('iua-n1').onclick=function(){tst.style.display='none';open('up')};document.getElementById('iua-n2').onclick=function(){tst.style.display='none'}}
   function mount(){try{if(!HUBMODE)put('iua-visit',JSON.stringify({s:slug,t:Date.now()}))}catch(e){}document.head.appendChild(css);document.body.appendChild(btn);document.body.appendChild(am);document.body.appendChild(tst);ui();
     btn.onclick=function(){open()};am.addEventListener('click',function(e){if(e.target===am)shut()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&am.style.display==='flex')shut()});
     track('view',{ref:(document.referrer||'').slice(0,60)});
     if(acct&&acct.user){var ow=owner(),cu=acct.user.username;if(!ow)put(KO,cu);else if(ow!==cu){wipeLocal();put(KO,cu);if(!HUBMODE){location.reload();return}}}
-    if(acct){rpc('app_me',{p_token:acct.token}).then(function(r){if(r&&r.error==='auth'){saveAcct(null);ui();if(!HUBMODE)lock()}else if(r&&r.user){acct.user=r.user;saveAcct(acct);ui();if(!HUBMODE)pull();loadStatus()}else if(r&&r.error==='auth'&&false){}})}
+    if(acct){rpc('app_me',{p_token:acct.token}).then(function(r){if(r&&r.error==='auth'){saveAcct(null);ui()}else if(r&&r.user){acct.user=r.user;saveAcct(acct);ui();if(!HUBMODE)pull();loadStatus()}else if(r&&r.error==='auth'&&false){}})}
     setInterval(nudge,5000);fixCopy();setTimeout(resumeInit,1800);
-    if(HUBMODE){document.addEventListener('click',function(e){if(acct||isG())return;var a=e.target&&e.target.closest&&e.target.closest('a[href*="-from-zero"]');if(!a)return;e.preventDefault();e.stopPropagation();after=a.href;am.className='hub';am.style.display='flex';draw('up')},true)}else if(!acct)lock()}
+    if(HUBMODE){document.addEventListener('click',function(e){if(acct||isG())return;var a=e.target&&e.target.closest&&e.target.closest('a[href*="-from-zero"]');if(!a)return;e.preventDefault();e.stopPropagation();after=a.href;am.className='hub';am.style.display='flex';draw('up')},true)}}
   function fixCopy(){var o='تقدمك بيتحفظ لوحده في المتصفح، فممكن تقفل وترجع تكمل من مكانك.',n='سجّل حساب ببلاش وتقدمك يتحفظ على حسابك، فتكمل من مكانك على أي جهاز حتى لو مسحت المتصفح.';var w=document.createTreeWalker(document.body,4),t;while(t=w.nextNode())if(t.nodeValue.indexOf(o)>-1)t.nodeValue=t.nodeValue.replace(o,n)}
-  window.__iuaAccount={open:open,track:track};
+  window.__iuaAccount={open:open,track:track,has:function(){return !!acct}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
 ;

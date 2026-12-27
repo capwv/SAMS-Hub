@@ -144,6 +144,12 @@
     var h = '<div class="dp-panel"><div class="dp-bar"><div><h2>' + esc(S.p.ar) + '<span class="dp-sub">' + esc(S.t.ar) + ' · نموذج تدريبي</span></h2></div><span class="dp-pill">خلصت في ' + spentText + '</span></div>';
     if (auto) h += '<p class="dp-tnote" style="color:#e05252;font-weight:800">الوقت خلص، واتسلمت الورقة باللي اتجاوب.</p>';
     h += '<div class="dp-score"><b>' + ar(pct) + '٪</b><span>جبت <b>' + ar(right) + '</b> من <b>' + ar(n) + '</b>. تقني: <b>' + ar(tRight) + '</b> من <b>' + ar(tTot) + '</b> · إنجليزي: <b>' + ar(eRight) + '</b> من <b>' + ar(eTot) + '</b>.<br>دي نسبة على الورقة دي، ومش تقييم رسمي. اقرا الشرح تحت كل سؤال، وافتح نموذج جديد لو عايز ورقة تانية.</span></div>';
+    try {
+      var signed = window.__iuaAccount && window.__iuaAccount.has && window.__iuaAccount.has();
+      var later = false;
+      try { later = sessionStorage.getItem('dp-signup-later') === '1'; } catch (e) {}
+      if (!signed && !later) h += '<div class="dp-signup"><div>🎉 خلصت الامتحان! <b>سجّل اسمك علشان تظهر في لوحة المتصدرين</b>، وتقدمك يتحفظ على حسابك.</div><div class="dp-signup-row"><button type="button" class="dp-btn primary" id="dpSignup">سجّل اسمي</button><button type="button" class="dp-btn" id="dpSignupLater">بعدين</button></div></div>';
+    } catch (e) {}
     h += '<div class="dp-review">';
     S.paper.forEach(function (q, k) {
       var ok = q.got === q.ans;
@@ -155,6 +161,9 @@
     });
     h += '</div><div class="dp-nav"><button type="button" class="dp-btn" id="dpBack">كل النماذج</button><button type="button" class="dp-btn primary" id="dpAgain">نموذج جديد بنفس الوظيفة</button></div></div>';
     examEl.innerHTML = h;
+    var sg = examEl.querySelector('#dpSignup'), sl = examEl.querySelector('#dpSignupLater');
+    if (sg) sg.onclick = function () { try { window.__iuaAccount.open('up'); } catch (e) {} };
+    if (sl) sl.onclick = function () { try { sessionStorage.setItem('dp-signup-later', '1'); } catch (e) {} var bx = sl.closest('.dp-signup'); if (bx) bx.remove(); };
   }
 
   function finish(auto) {
