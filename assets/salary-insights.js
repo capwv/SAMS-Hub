@@ -5,7 +5,8 @@ const AV=[[/e-Government|Policy Analyst|Government Data/,'gm'],[/حكومي|Loca
 const avail=t=>(AV.find(a=>a[0].test(t))||[0,'gpm'])[1];
 const SAL3=[["حكومي","fa-landmark"],["قطاع خاص محلي","fa-building"],["شركة متعددة الجنسيات / منظمة دولية","fa-globe"]];
 const SLB=j=>{const m=j.s.match(/^\d+–\d+ ألف (.+?) · \d+–\d+ ألف (.+)$/);return m?[m[1],m[2]]:['مبتدئ','سينيور']};
-const STAG=j=>{try{const k=(m=>m?m[0].toLowerCase().replace(/[^a-z0-9]/g,''):String(j.t).replace(/[^\u0600-\u06FF0-9]/g,''))(String(j.t).match(/[A-Za-z].*$/)),s=typeof SRC!=='undefined'&&SRC[k];if(!s||!s.b)return'<span class="calc est" title="تقدير تحريري لسه مش موثّق بمصدر محدد">تقديري</span>';const near=/أقرب مسمى/.test(s.note||'');return near?'<span class="calc ok" title="مرتب من أقرب مسمى متاح في المصدر، مش مسمى الوظيفة نفسه">موثّق - أقرب مسمى</span>':'<span class="calc ok" title="مرتب من مسمى مطابق للوظيفة في المصدر">موثّق - مسمى مطابق</span>'}catch(x){return''}}; const SNO=j=>j.sn?`<p class="gnote" style="margin-top:.5rem">${j.sn}</p>`:'';
+const nk=x=>String(x==null?'':x).replace(/&amp;/g,'&').toLowerCase().replace(/[^a-z0-9]/g,'');
+const STAG=j=>{try{const c=(typeof SAL!=='undefined')&&SAL[nk(j.t)];if(!c)return '<span class="calc est" title="تقدير تحريري من غير مصدر منشور">تقديري</span>';const near=/أقرب مسمى/.test(c.lab);return '<span class="calc '+(near?'est':'ok')+'" title="'+c.lab.replace(/"/g,'')+'">'+c.lab+'</span>'}catch(x){return '<span class="calc est">تقديري</span>'}};
 function SALX(i,j){const P=nums(j.s),av=avail(j.t),LB=SLB(j);let F=FAC[i].map(r=>r.slice());
  if(i==3){if(!av.includes('g')){F[1]=[1,1];F[2]=[1.6,1.8]}}else if(av=='g')F[0]=[1,1];
  const rg=(p,k,fl)=>p?`${fk(Math.max(p[0]*k,fl||0))}–${fk(Math.max(p[1]*k,fl?fl+2:0))}`:'';
