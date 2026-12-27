@@ -195,24 +195,24 @@ const SAL={
 "lab": "تقديري"
 },
 "recruiter": {
-"j": "9–15",
-"s": "20–26",
-"lab": "Glassdoor مصر · نوفمبر 2026 · مسمى مطابق"
+"j": "10–17",
+"s": "17–25",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "hrgeneralist": {
 "j": "10–12",
 "s": "14–17",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Senior HR Specialist"
+"lab": "تقديري"
 },
 "payrollbenefits": {
 "j": "9–18",
 "s": "26–34",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Payroll Specialist"
+"lab": "تقديري"
 },
 "ldspecialist": {
 "j": "10–17",
 "s": "23–30",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Training Specialist"
+"lab": "تقديري"
 },
 "hranalytics": {
 "j": "12–18",
@@ -220,14 +220,14 @@ const SAL={
 "lab": "تقديري"
 },
 "techrecruiter": {
-"j": "9–15",
-"s": "20–26",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Recruiter"
+"j": "10–17",
+"s": "17–25",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "employeerelations": {
 "j": "10–20",
 "s": "29–38",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Senior HR Specialist"
+"lab": "تقديري"
 },
 "odconsultant": {
 "j": "12–22",
@@ -280,24 +280,24 @@ const SAL={
 "lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Marketing Specialist"
 },
 "dataanalyst": {
-"j": "11–23",
-"s": "35–46",
-"lab": "Glassdoor مصر · نوفمبر 2026 · مسمى مطابق"
+"j": "9–14",
+"s": "14–21",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "bipowerbideveloper": {
-"j": "12–25",
-"s": "39–53",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: BI Analyst"
+"j": "9–12",
+"s": "12–24",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "businesssystemsanalyst": {
-"j": "12–24",
-"s": "35–47",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Business Analyst"
+"j": "8.5–10",
+"s": "10–16",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "erpimplementationconsultant": {
-"j": "14–28",
-"s": "41–55",
-"lab": "Glassdoor مصر · نوفمبر 2026 · مسمى مطابق"
+"j": "8.5–10",
+"s": "10–15",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "productowneritprojectmanager": {
 "j": "15–34",
@@ -305,19 +305,19 @@ const SAL={
 "lab": "تقديري"
 },
 "misofficer": {
-"j": "12–17",
-"s": "22–27",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Business Analyst"
+"j": "8.5–10",
+"s": "10–16",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "itauditordatagovernance": {
-"j": "13–21",
-"s": "29–36",
-"lab": "Glassdoor مصر · نوفمبر 2026 · مسمى مطابق"
+"j": "8.5–10",
+"s": "10–15",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "uiuxdesigner": {
-"j": "13–28",
-"s": "44–59",
-"lab": "Glassdoor مصر · نوفمبر 2026 · مسمى مطابق"
+"j": "8.5–9",
+"s": "9–12",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "lowcodewebpowerplatform": {
 "j": "10–23",
@@ -325,14 +325,14 @@ const SAL={
 "lab": "تقديري"
 },
 "qasoftwaretester": {
-"j": "12–22",
-"s": "31–40",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: QA Engineer"
+"j": "8.5–12",
+"s": "12–17",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "cybersecurityanalyst": {
-"j": "10–23",
-"s": "36–48",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Information Security Analyst"
+"j": "9–14",
+"s": "14–19",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "dbasystemsadmin": {
 "j": "12–21",
@@ -340,9 +340,9 @@ const SAL={
 "lab": "تقديري"
 },
 "itnetworkadministrator": {
-"j": "11–19",
-"s": "26–33",
-"lab": "Glassdoor مصر · نوفمبر 2026 · مسمى مطابق"
+"j": "8.5–10",
+"s": "10–18",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "policyanalyst": {
 "j": "12–16",
@@ -360,9 +360,9 @@ const SAL={
 "lab": "تقديري"
 },
 "publicprocurement": {
-"j": "11–20",
-"s": "30–39",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Procurement Specialist"
+"j": "8.5–10",
+"s": "10–13",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "publicbudgetanalyst": {
 "j": "10–14",
@@ -385,9 +385,9 @@ const SAL={
 "lab": "تقديري"
 },
 "profficer": {
-"j": "11–18",
-"s": "26–34",
-"lab": "Glassdoor مصر · نوفمبر 2026 · مسمى مطابق"
+"j": "8.5–9",
+"s": "9–25",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 },
 "mespecialist": {
 "j": "11–15",
@@ -395,8 +395,8 @@ const SAL={
 "lab": "تقديري"
 },
 "governmentdataanalyst": {
-"j": "11–23",
-"s": "35–46",
-"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى: Data Analyst"
+"j": "9–14",
+"s": "14–21",
+"lab": "Glassdoor مصر · نوفمبر 2026 · أقرب مسمى"
 }
 };
