@@ -1,4 +1,4 @@
-var CACHE = 'sams-hub-v134';
+var CACHE = 'sams-hub-v135';
 var CACHE_PREFIX = 'sams-hub-';
 
 // The two listing scripts change with every content update. GitHub Pages sends
@@ -7,7 +7,7 @@ var CACHE_PREFIX = 'sams-hub-';
 // worker therefore fetches them with a cache-busting query, stamps the HTML
 // with a content hash of each script (?v=...), and serves the last good copy
 // from the cache when offline.
-var LISTING = ['opportunities.js', 'remote-jobs.js'];
+var LISTING = ['opportunities.js', 'remote-jobs.js', 'depi.js', 'depi-exams.js'];
 
 var CORE = [
  './',
