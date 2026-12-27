@@ -191,3 +191,8 @@ html[data-sams-scheme=mid] body a.cy-btn{color:#f0a0c4!important;border-color:rg
    "official page" buttons sat at 42px, two under the 44px target. */
 .iua-tabs a,.iua-links a,.iua-fam{font-size:12px}
 a[class*="op-btn"],.sp .open,.cy-btn{min-height:44px;display:inline-flex;align-items:center}
+
+/* Majors pages and admin, found in the 390 pass: the salary-table notes were 11.52px, the major
+   chips 32px and the crumb link 30px, and admin's tag chips were .72rem. */
+.sp td small,.sp table small,.tg{font-size:12px}
+.crumb a,.others a,.iua-brand{min-height:44px;display:inline-flex;align-items:center}
