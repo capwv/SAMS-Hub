@@ -202,7 +202,7 @@
   function nudge(){if(acct||HUBMODE||gated||sessionStorage.getItem('iua-nudge'))return;var st=stats(snap());if(st.lessons<1)return;sessionStorage.setItem('iua-nudge','1');
     tst.innerHTML='أحسنت! خلصت أول درس 🎉 سجّل حساب عشان تقدمك ما يضيعش وتدخل لوحة المتصدرين.<br><button class="p" id="iua-n1">سجّل دلوقتي</button><button id="iua-n2">بعدين</button>';tst.style.display='block';
     document.getElementById('iua-n1').onclick=function(){tst.style.display='none';open('up')};document.getElementById('iua-n2').onclick=function(){tst.style.display='none'}}
-  function mount(){document.head.appendChild(css);document.body.appendChild(btn);document.body.appendChild(am);document.body.appendChild(tst);ui();
+  function mount(){try{if(!HUBMODE)put('iua-visit',JSON.stringify({s:slug,t:Date.now()}))}catch(e){}document.head.appendChild(css);document.body.appendChild(btn);document.body.appendChild(am);document.body.appendChild(tst);ui();
     btn.onclick=function(){open()};am.addEventListener('click',function(e){if(e.target===am)shut()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&am.style.display==='flex')shut()});
     track('view',{ref:(document.referrer||'').slice(0,60)});
     if(acct&&acct.user){var ow=owner(),cu=acct.user.username;if(!ow)put(KO,cu);else if(ow!==cu){wipeLocal();put(KO,cu);if(!HUBMODE){location.reload();return}}}
