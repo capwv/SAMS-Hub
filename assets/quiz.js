@@ -110,7 +110,7 @@ function qzZ(){const raw={},mu={},va={},z={};QK.forEach(k=>{raw[k]=0;mu[k]=0;va[
  QK.forEach(k=>{z[k]=va[k]>.0001?Math.max(-2.5,Math.min(2.5,(raw[k]-mu[k])/Math.sqrt(va[k]))):0});return z}
 const qzSc=(v,z)=>{let s=0,w=0;for(const k in v){s+=v[k]*z[k];w+=v[k]}return w?s/w:0};
 const qzPct=s=>Math.max(10,Math.min(97,Math.round((55+s*28)/5)*5));
-function qzCalc(){const z=qzZ();const ms=M.map((m,i)=>({i,s:qzSc(MV[i],z)})).sort((a,b)=>b.s-a.s);
+function qzCalc(){const z=qzZ();const OK=[0,1,2,3];const ms=M.map((m,i)=>({i,s:qzSc(MV[i],z)})).filter(x=>OK.indexOf(x.i)>=0).sort((a,b)=>b.s-a.s);
  ms.forEach(m=>{m.f=M[m.i].j.map((j,x)=>({x,s:qzSc(fvec(m.i,j),z)+.25*m.s})).sort((a,b)=>b.s-a.s)});return{z,ms}}
 
 function qzUpdateBanner(){const btn=document.querySelector('.qz-cta');if(!btn)return;
