@@ -197,3 +197,7 @@ a[class*="op-btn"],.sp .open,.cy-btn{min-height:44px;display:inline-flex;align-i
 /* !important because the majors pages carry inline style blocks that load after this sheet and set the same selectors */
 .sp td small,.sp table small,.tg{font-size:12px!important}
 .crumb a,.others a,.iua-brand{min-height:44px!important;display:inline-flex;align-items:center}
+
+/* The account pill is the one control a returning student is meant to press, so it should not be
+   the one that misses the 44px target. It measured 168x40. */
+#iua-ab{min-height:44px}
