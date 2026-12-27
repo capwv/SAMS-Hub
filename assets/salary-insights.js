@@ -6,7 +6,7 @@ const avail=t=>(AV.find(a=>a[0].test(t))||[0,'gpm'])[1];
 const SAL3=[["حكومي","fa-landmark"],["قطاع خاص محلي","fa-building"],["شركة متعددة الجنسيات / منظمة دولية","fa-globe"]];
 const SLB=j=>{const m=j.s.match(/^\d+–\d+ ألف (.+?) · \d+–\d+ ألف (.+)$/);return m?[m[1],m[2]]:['مبتدئ','سينيور']};
 const nk=x=>String(x==null?'':x).replace(/&amp;/g,'&').toLowerCase().replace(/[^a-z0-9]/g,'');
-const STAG=j=>{try{const c=(typeof SAL!=='undefined')&&SAL[nk(j.t)];if(!c)return '<span class="calc est" title="تقدير تحريري من غير مصدر منشور">تقديري</span>';const near=/أقرب مسمى/.test(c.lab);return '<span class="calc '+(near?'est':'ok')+'" title="'+c.lab.replace(/"/g,'')+'">'+c.lab+'</span>'}catch(x){return '<span class="calc est">تقديري</span>'}};
+const STAG=j=>{try{if(/^تقديري/.test(j.s||''))return '';const c=(typeof SAL!=='undefined')&&SAL[j.sk||nk(j.t)];if(!c)return '<span class="calc est" title="تقدير تحريري من غير مصدر منشور">تقديري</span>';const near=/أقرب مسمى/.test(c.lab);return '<span class="calc '+(near?'est':'ok')+'" title="'+c.lab.replace(/"/g,'')+'">'+c.lab+'</span>'}catch(x){return '<span class="calc est">تقديري</span>'}};
 const SNO=j=>j.sn?`<p class="gnote" style="margin-top:.5rem">${j.sn}</p>`:'';
 function SALX(i,j){const P=nums(j.s),av=avail(j.t),LB=SLB(j);let F=FAC[i].map(r=>r.slice());
  if(i==3){if(!av.includes('g')){F[1]=[1,1];F[2]=[1.6,1.8]}}else if(av=='g')F[0]=[1,1];
@@ -14,7 +14,7 @@ function SALX(i,j){const P=nums(j.s),av=avail(j.t),LB=SLB(j);let F=FAC[i].map(r=
  const head=H('Salary by sector','المرتب حسب نوع الشركة');
  const WARN='<p class="gnote calc-note"><b>تنبيه:</b> تقسيم المرتب حسب نوع الشركة <b>مش بيانات فعلية</b>. هو الرقم الأساسي للوظيفة مضروب في نسبة ثابتة للمجال (مكتوبة على كل كارت)، والحكومي بحد أدنى 8 آلاف. اعتبره مؤشر للاتجاه بس.</p>';
  const note='<p class="gnote"><b>آخر تحديث للموقع: 22 نوفمبر 2026.</b> الأرقام تقديرات شهرية بالجنيه المصري قبل الضرايب، واللي جنبه اسم المصدر مبني على صفحات مرتبات Glassdoor مصر (تقديرات مبنية على بيانات مبلّغ عنها)، والباقي مكتوب عليه «تقديري». والأرضية من القانون: 7,000 للقطاع الخاص لحد 31 ديسمبر 2026 و8,500 من 1 يناير 2027. ومن أول يناير 2027 الحد الأدنى القانوني لأجور القطاع الخاص 8,500 جنيه شهريًا (قرار المجلس القومي للأجور، نوفمبر 2026)، فأي رقم تحت كده في الجدول مش قانوني بعد التاريخ ده. أغلبها للقاهرة والمدن الكبيرة، والشغل الحضوري في أسيوط والصعيد غالبًا أقل، والريموت هو اللي بيقرّب الفرق. أسماء الشركات أمثلة مش ضمان إنها بتوظف دلوقتي، وللتأكد قارن الرقم بصفحات المرتبات في Wuzzuf و LinkedIn و Glassdoor واعتبره مؤشر مش وعد.</p>';
- if(P.length<2)return head+`<div class="job"><div class="sal">${j.s}${STAG(j)}</div><p>الدخل هنا بيتحدد حسب العميل أو الشركة.</p></div>`+SNO(j)+note;
+ if(P.length<2)return head+`<div class="job"><div class="sal">${j.s}${STAG(j)}</div><p>${/^تقديري/.test(j.s||'')?'الوظيفة دي مالهاش رقم منشور نلاقيه لحد دلوقتي، فمش بنحط رقم من عندنا.':'الدخل هنا بيتحدد حسب العميل أو الشركة.'}</p></div>`+SNO(j)+note;
  return head+WARN+SAL3.map((s,k)=>{if(!av.includes('gpm'[k]))return `<div class="job"><h4>${s[0]}</h4><p>نادر أو مش موجود في المجال ده.</p></div>`;
   const a=rg(P[0],F[k][0],k==0?8:0),b=rg(P[1],F[k][1]);const f=F[k],tg=(f[0]==1&&f[1]==1)?'<span class="calc base">الرقم الأساسي</span>':`<span class="calc">محسوب ×${[f[0],f[1]].sort((x,y)=>x-y).filter((v,ix,ar)=>ix==0||v!=ar[ix-1]).join('–')}</span>`;
   return `<div class="job"><h4><i aria-hidden="true" class="fa-solid ${s[1]}"></i> ${s[0]}${tg}</h4><div class="sal">${a} ألف ${LB[0]} · ${b} ألف ${LB[1]}</div></div>`}).join('')+SNO(j)+note}

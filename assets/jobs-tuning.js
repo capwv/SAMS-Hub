@@ -108,9 +108,14 @@ M[8].x.push("مواد التخصص في الأكاديمية (48 ساعة معت
 const __salFill=()=>{try{
  if(typeof SAL==='undefined')return;
  const nkk=x=>String(x==null?'':x).replace(/&amp;/g,'&').toLowerCase().replace(/[^a-z0-9]/g,'');
- M.forEach(m=>m.j.forEach(j=>{const c=SAL[nkk(j.t)];
-  if(c&&c.j&&c.s)j.s=c.j+' ألف مبتدئ · '+c.s+' ألف سينيور';
-  else if(!j.s)j.s='تقديري'}));
+ /* Arabic-led titles never normalise to a SAL key on their own (the Arabic
+    letters are stripped, leaving "uiux" or nothing). These map the four live
+    departments' rows onto the published row that covers the same job. */
+ const al4={'uiux':'uiuxdesigner','qatester':'qasoftwaretester','erp':'erpimplementationconsultant','dba':'dbasystemsadmin','itprojectmanager':'productowneritprojectmanager'};
+ M.forEach((m,mi)=>m.j.forEach(j=>{const k=nkk(j.t);let key=k,c=SAL[k];
+  if(!c){const tail=Object.keys(al4).find(a=>k.endsWith(a));if(tail){key=al4[tail];c=SAL[key]}}
+  if(c&&c.j&&c.s){j.s=c.j+' ألف مبتدئ · '+c.s+' ألف سينيور';j.sk=key}
+  else if(mi<4)j.s='تقديري'}));
  M.forEach(m=>m.j.forEach(j=>{const P=(j.s.match(/\d+–\d+(?![\d$])/g)||[]).map(x=>x.split('–').map(Number));
   if(!j.sn&&P.length>=2&&P[1][1]>=100)j.sn='الرقم الأعلى بيمثّل سينيور بخبرة كبيرة غالبًا في شركة كبيرة أو شغل ريموت، مش متوسط السوق المحلي.'}));
 }catch(e){}};
