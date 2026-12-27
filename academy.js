@@ -189,7 +189,7 @@
 
   var resumed=0;
   function titleOf(id){var n=document.querySelector('.nav-item[data-id="'+id+'"]');if(!n)return '';var sp=n.querySelectorAll('span');return sp.length?sp[sp.length-1].textContent.trim():''}
-  function lastId(){var sn=snap(),id=null;for(var k in sn.p){var o=J(sn.p[k]);if(o&&o.lastLesson)id=o.lastLesson}return id}
+  function lastId(){var sn=snap(),id=null,own=ownKey?baseOf(ownKey):'';if(own){for(var k in sn.p){if(baseOf(k)!==own)continue;var o=J(sn.p[k]);if(o&&o.lastLesson)id=o.lastLesson}if(id)return id;id=null}for(var k2 in sn.p){var o2=J(sn.p[k2]);if(o2&&o2.lastLesson)id=o2.lastLesson}return id}
   function recLast(){if(HUBMODE)return;var id=lastId();if(!id)return;var m=J(get('iua-last'))||{},o=m[slug],t=titleOf(id)||(o&&o.id===id?o.title:'');m[slug]={id:id,title:t||'',ts:Date.now()};put('iua-last',JSON.stringify(m))}
   function resumeInit(){if(HUBMODE||gated||resumed)return;resumed=1;
     var h=(location.hash||'').match(/resume=([^&]+)/);
