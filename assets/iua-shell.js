@@ -26,3 +26,32 @@
   }
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+/* Keep the appearance pill out of the way while reading: it slides away on scroll down and comes back on scroll up. */
+(function(){
+  var tries=0;
+  function boot(){
+    var host=document.getElementById('sams-appearance-control');
+    if(!host){ if(tries++<50) setTimeout(boot,100); return; }
+    if(host.dataset.scrollHide) return;
+    host.dataset.scrollHide='1';
+    var pill=host.shadowRoot&&host.shadowRoot.querySelector('.pill');
+    host.style.transition='opacity .22s ease,transform .22s ease';
+    function hide(on){
+      host.style.opacity=on?'0':'1';
+      host.style.transform=on?'translateY(16px)':'none';
+      host.style.pointerEvents=on?'none':'';
+      if(pill) pill.style.pointerEvents=on?'none':'';
+    }
+    var last=null;
+    document.addEventListener('scroll',function(e){
+      var t=e.target;
+      var y=(t===document||t===document.documentElement||t===document.body)?window.scrollY:t.scrollTop;
+      if(last===null){last=y;return;}
+      var d=y-last;
+      if(d>6&&y>80)hide(true); else if(d<-6)hide(false);
+      last=y;
+    },true);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
