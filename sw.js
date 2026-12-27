@@ -1,4 +1,4 @@
-var CACHE = 'sams-hub-v120';
+var CACHE = 'sams-hub-v121';
 var CACHE_PREFIX = 'sams-hub-';
 
 // The two listing scripts change with every content update. GitHub Pages sends
@@ -19,6 +19,7 @@ var CORE = [
  'cyber.html',
  'leaderboard.html',
  'profile.html',
+ '404.html',
  'site.webmanifest',
  'platforms.webmanifest',
  'assets/style.css',
@@ -65,6 +66,23 @@ function fetchText(u) {
  }).catch(function () { return null; });
 }
 
+// A navigation needs the status code: a 404 from the server means "no such
+// page", not "we are offline", and must never be answered with the cached
+// home page.
+function fetchNav(u) {
+ return fetch(bust(u), { cache: 'no-store' }).then(function (res) {
+ return { ok: !!(res && res.ok), status: res ? res.status : 0, html: res && res.ok ? res.text() : null };
+ }).catch(function () { return { ok: false, status: 0, html: null }; });
+}
+
+function notFound() {
+ var u = new URL('404.html', self.location.href).href;
+ return caches.match(u).then(function (nf) {
+ if (nf) return new Response(nf.body, { status: 404, statusText: 'Not Found', headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+ return fetch(u).catch(function () { return caches.match('./'); });
+ });
+}
+
 self.addEventListener('install', function (e) {
  self.skipWaiting();
  e.waitUntil(
@@ -95,8 +113,10 @@ self.addEventListener('fetch', function (e) {
 
  if (req.mode === 'navigate') {
  e.respondWith(
- fetchText(req.url).then(function (html) {
- if (html === null) return caches.match(req).then(function (hit) { return hit || caches.match('./'); });
+ fetchNav(req.url).then(function (nav) {
+ if (nav.status === 404 || nav.status === 410) return notFound();
+ if (!nav.html) return caches.match(req).then(function (hit) { return hit || caches.match('./'); });
+ return nav.html.then(function (html) {
  var needed = LISTING.filter(function (f) { return html.indexOf(f) > -1; });
  return Promise.all(needed.map(function (f) {
  var abs = new URL(f, url.href).href;
@@ -123,6 +143,7 @@ self.addEventListener('fetch', function (e) {
  return c.put(req, res.clone()).catch(function () {});
  }).then(function () { return res; });
  });
+ });
  }).catch(function () {
  return caches.match(req).then(function (hit) { return hit || caches.match('./'); });
  })
@@ -130,7 +151,7 @@ self.addEventListener('fetch', function (e) {
  return;
  }
 
- if (listingName(url.pathname)) {
+if (listingName(url.pathname)) {
  e.respondWith(
  fetchText(req.url).then(function (body) {
  if (body === null) throw new Error('listing refresh failed');
