@@ -170,3 +170,19 @@ html[data-sams-scheme=mid] body a.cy-btn{color:#f0a0c4!important;border-color:rg
 .iua-brand small{font-size:12px}
 .qz-cta.ins-cta .qz-tx small{font-size:12px}
 .section-number{font-size:12px}
+
+
+/* Resume card: the bold label must break between words, never inside the phrase, and the
+   small line wraps to two lines instead of being clipped. Lives here because this sheet loads last. */
+.iua-card b{overflow-wrap:normal;word-break:normal;white-space:normal}
+.iua-card small{overflow-wrap:normal;word-break:normal;white-space:normal;overflow:visible;text-overflow:clip;display:block;max-height:none}
+.iua-card .tx{min-width:0}
+
+/* Home hero on desktop: the page ran on a uniform 34px rhythm that left a lot of air under the
+   hero, and the 62px title wrapped to two lines. Tighter rhythm and a title that holds one line. */
+@media(min-width:851px){
+  html[data-sams-scheme] .hub-hero{padding:18px 0 10px!important}
+  html[data-sams-scheme] main>.hub-section:first-of-type{margin-top:14px!important}
+  html[data-sams-scheme] main>.hub-tools{margin-top:14px!important}
+  html[data-sams-scheme] .hub-hero .eyebrow{font-size:clamp(34px,3.6vw,52px)!important;line-height:1.35!important}
+}
