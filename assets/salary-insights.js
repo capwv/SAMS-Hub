@@ -7,6 +7,7 @@ const SAL3=[["حكومي","fa-landmark"],["قطاع خاص محلي","fa-buildin
 const SLB=j=>{const m=j.s.match(/^\d+–\d+ ألف (.+?) · \d+–\d+ ألف (.+)$/);return m?[m[1],m[2]]:['مبتدئ','سينيور']};
 const nk=x=>String(x==null?'':x).replace(/&amp;/g,'&').toLowerCase().replace(/[^a-z0-9]/g,'');
 const STAG=j=>{try{const c=(typeof SAL!=='undefined')&&SAL[nk(j.t)];if(!c)return '<span class="calc est" title="تقدير تحريري من غير مصدر منشور">تقديري</span>';const near=/أقرب مسمى/.test(c.lab);return '<span class="calc '+(near?'est':'ok')+'" title="'+c.lab.replace(/"/g,'')+'">'+c.lab+'</span>'}catch(x){return '<span class="calc est">تقديري</span>'}};
+const SNO=j=>j.sn?`<p class="gnote" style="margin-top:.5rem">${j.sn}</p>`:'';
 function SALX(i,j){const P=nums(j.s),av=avail(j.t),LB=SLB(j);let F=FAC[i].map(r=>r.slice());
  if(i==3){if(!av.includes('g')){F[1]=[1,1];F[2]=[1.6,1.8]}}else if(av=='g')F[0]=[1,1];
  const rg=(p,k,fl)=>p?`${fk(Math.max(p[0]*k,fl||0))}–${fk(Math.max(p[1]*k,fl?fl+2:0))}`:'';
