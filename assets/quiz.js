@@ -3,7 +3,7 @@ const _go=h=>{if(_nav||!_ready)return;try{if(location.hash!==h)history.pushState
 const _ttl=t=>{const s=document.getElementById('sr');if(s)s.textContent=t||'';document.title=t?t+' | SAMS Hub':'SAMS Hub | دليل التخصصات'};
 const _foc=()=>{if(!_ready||!_ui)return;const h=out.querySelector&&out.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.style.outline='none';h.focus({preventScroll:true})}};
 const NEEDX=/UI\/UX|Cybersecurity|QA|DBA|Web|Low-Code/;
-show=function(i,k){_s(i,k);_go(k?'#m'+i+'-'+k:'#m'+i);_ttl(M[i].n);_foc()};
+show=function(i,k){var wh=!!location.hash;_s(i,k);_go(k?'#m'+i+'-'+k:'#m'+i);_ttl(wh?M[i].n:'');_foc()};
 showBA=function(){_b();_go('#ba');_ttl('إدارة الأعمال');_foc()};
 job=function(i,x){_j(i,x);let h=out.innerHTML;if(i==0&&NEEDX.test(M[i].j[x].t))h=h.replace('</h2>','</h2><span class="hrs" style="margin:.4rem 0">محتاج تعلم ذاتي إضافي برا مواد المنهج</span>');out.innerHTML=h;_go('#m'+i+'-j'+x);_ttl(sp(M[i].j[x].t)[0]);_foc()};
 
