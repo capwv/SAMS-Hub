@@ -194,5 +194,6 @@ a[class*="op-btn"],.sp .open,.cy-btn{min-height:44px;display:inline-flex;align-i
 
 /* Majors pages and admin, found in the 390 pass: the salary-table notes were 11.52px, the major
    chips 32px and the crumb link 30px, and admin's tag chips were .72rem. */
-.sp td small,.sp table small,.tg{font-size:12px}
-.crumb a,.others a,.iua-brand{min-height:44px;display:inline-flex;align-items:center}
+/* !important because the majors pages carry inline style blocks that load after this sheet and set the same selectors */
+.sp td small,.sp table small,.tg{font-size:12px!important}
+.crumb a,.others a,.iua-brand{min-height:44px!important;display:inline-flex;align-items:center}
