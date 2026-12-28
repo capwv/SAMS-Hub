@@ -4,10 +4,22 @@
   var slug=S.getAttribute('data-slug'), course=S.getAttribute('data-course');
   var site='https://capwv.github.io/'+slug+'/';
   var LOGO='https://capwv.github.io/SAMS-Hub/assets/logo.webp';
+  var RP='https://ttbhkelmmnhoohucewda.supabase.co/rest/v1/rpc/';
+  var KEY='sb_publishable_dtIO-b76YDbgp6RNCr_mjA_LZLdc1Z8';
+  var VERIFY='https://capwv.github.io/SAMS-Hub/verify.html';
   var KD='iua-cert-done-'+slug, KN='iua-cert-name';
+  /* Every course keeps its own code prefix. JavaScript and Java both started with "java"
+     before, so the two certificates could not be told apart. JSCR is the only prefix that
+     changed; all the others are the ones already printed. */
+  var CODES={'english-from-zero':'ENGL','french-from-zero':'FREN','german-from-zero':'GERM','spanish-from-zero':'SPAN','sql-from-zero':'SQL','excel-da-from-zero':'EXCE','powerbi-from-zero':'POWE','python-da-from-zero':'PYTH','tableau-from-zero':'TABL','git-from-zero':'GIT','html-css-from-zero':'HTML','javascript-from-zero':'JSCR','java-from-zero':'JAVA','cpp-from-zero':'CPP','flutter-from-zero':'FLUT','ml-from-zero':'ML','cyber-from-zero':'CYBE','digital-marketing-from-zero':'DIGI','ai-tools-from-zero':'AITO','accounting-from-zero':'ACCO','stats-from-zero':'STAT'};
+  var CRS=CODES[slug]||slug.replace('-from-zero','').replace(/[^a-z0-9]/g,'').slice(0,4).toUpperCase();
+  /* 4-character check so a mistyped code is caught before anyone looks it up. Same
+     function in cert-levels.js, roadmaps.js and verify.html; keep the three identical. */
+  function iuaChk(s){var h=2166136261,i,o='',A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(i=0;i<4;i++){h=Math.imul(h^(h>>>15),2246822519)>>>0;o+=A.charAt(h>>>27)}return o}
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}} function del(k){try{localStorage.removeItem(k)}catch(e){}}
   function el(t,a,h){var e=document.createElement(t);for(var k in a||{})e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
+  function acct(){try{var a=JSON.parse(get('iua-acct')||'null');return a&&a.user?a.user:null}catch(e){return null}}
   var css=el('style',{},
   '#iua-fab{position:fixed;inset-inline-start:18px;bottom:18px;z-index:9998;display:none;align-items:center;gap:8px;padding:12px 18px;border:1px solid #60a5fa;border-radius:14px;background:linear-gradient(135deg,#2563eb,#7c5cff);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer;box-shadow:0 8px 30px rgba(59,130,246,.45)}'+
   '#iua-ov{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(2,4,10,.82);padding:14px;overflow:auto}'+
@@ -15,16 +27,21 @@
   '#iua-box h3{font-size:1.2rem;margin-bottom:10px}#iua-box input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #2a3552;background:#0a0e18;color:#fff;font:600 16px Cairo,sans-serif;margin:6px 0 12px}'+
   '#iua-cv{width:100%;height:auto;border-radius:12px;border:1px solid #2a3552;display:block;margin-bottom:12px}'+
   '.iua-row{display:flex;flex-wrap:wrap;gap:10px}.iua-b{padding:10px 16px;border-radius:10px;border:1px solid #334968;background:#17253d;color:#cbd5e1;font:700 14px Cairo,sans-serif;cursor:pointer;text-decoration:none}'+
-  '.iua-b.p{background:linear-gradient(135deg,#2563eb,#7c5cff);border-color:#60a5fa;color:#fff}.iua-hint{color:#9aa7c2;font-size:.85rem;margin:8px 0}');
+  '.iua-b.p{background:linear-gradient(135deg,#2563eb,#7c5cff);border-color:#60a5fa;color:#fff}.iua-hint{color:#9aa7c2;font-size:.85rem;margin:8px 0}'+
+  '#iua-code{direction:ltr;text-align:center;font:800 17px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px;background:#0a0e18;border:1px dashed #3b82f6;border-radius:12px;padding:12px 10px;color:#93c5fd;margin:4px 0 10px;word-break:break-all;cursor:pointer}'+
+  '#iua-need{display:none}#iua-need p{color:#cbd5e1;line-height:1.9;margin:8px 0 14px}'+
+  '#iua-ver{display:inline-flex;align-items:center;gap:6px;color:#93c5fd;font-size:.86rem;text-decoration:none;margin-top:6px}');
   document.head.appendChild(css);
   var fab=el('button',{id:'iua-fab',type:'button'},'🎓 شهادة الإتمام بتاعتك');
   var ov=el('div',{id:'iua-ov',role:'dialog','aria-modal':'true','aria-label':'Certificate'});
-  ov.innerHTML='<div id="iua-box"><h3>🎓 مبروك! خلصت ١٠٠٪ من الكورس</h3>'+
+  ov.innerHTML='<div id="iua-box"><div id="iua-need"><h3>🎓 شهادة الإتمام</h3><p>الشهادة بقت مربوطة بحسابك علشان أي حد يقدر يتأكد إنها حقيقية من الكود اللي عليها. سجّل دخول أو اعمل حساب (ببلاش، وثانية واحدة) وبعدها اضغط الزرار تاني.</p><div class="iua-row"><button class="iua-b p" id="iua-needgo" type="button">سجّل / ادخل</button><button class="iua-b" id="iua-needx" type="button">إغلاق</button></div></div><div id="iua-main"><h3>🎓 مبروك! خلصت ١٠٠٪ من الكورس</h3>'+
    '<label for="iua-name">اكتب اسمك زي ما تحب يظهر على الشهادة</label><input id="iua-name" maxlength="40" autocomplete="name" placeholder="Your name / اسمك">'+
    '<canvas id="iua-cv" width="1600" height="1131"></canvas>'+
+   '<div class="iua-hint">كود الشهادة (دوس عليه يتنسخ):</div><div id="iua-code" role="textbox" tabindex="0" aria-label="Certificate code"></div>'+
    '<div class="iua-row"><button class="iua-b p" id="iua-pdf" type="button">تنزيل PDF</button><button class="iua-b" id="iua-png" type="button">تنزيل صورة PNG</button>'+
    '<a class="iua-b" id="iua-li" target="_blank" rel="noopener">أضفها على LinkedIn</a><a class="iua-b" id="iua-sh" target="_blank" rel="noopener">شارك بوست على LinkedIn</a><button class="iua-b" id="iua-x" type="button">إغلاق</button></div>'+
-   '<p class="iua-hint">الشهادة بتتعمل جوه المتصفح بتاعك واسمك مش بيتبعت لأي سيرفر.</p></div>';
+   '<a id="iua-ver" target="_blank" rel="noopener">اتأكد من الشهادة بالكود ↗</a>'+
+   '<p class="iua-hint">الشهادة بتترسم جوه المتصفح بتاعك، والكود بيرجع لاسم حسابك علشان يتحقق منه.</p></div></div>';
   function mount(){document.body.appendChild(fab);document.body.appendChild(ov);bind();watch();dockFab();addEventListener('resize',dockFab)}
   function dockFab(){
     if(!fab)return;
@@ -44,9 +61,9 @@
   }
   var logo=new Image();logo.crossOrigin='anonymous';logo.onload=function(){if(ov.style.display==='flex')render()};logo.src=LOGO;
   function rnd(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
-  function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)}
-  function certId(name,date){var a=hash(slug+'|'+name+'|'+date).toString(36).toUpperCase().padStart(7,'0').slice(-7);var b=hash(date+name+slug).toString(36).toUpperCase().padStart(4,'0').slice(-4);var p=slug.replace('-from-zero','').replace(/[^a-z0-9]/g,'').slice(0,8).toUpperCase();return 'IUA-'+p+'-'+a+b}
-  function dateStr(){var d=get(KD);if(!d){var n=new Date(),z=function(x){return (x<10?'0':'')+x};d=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate());set(KD,d)}return d}
+  function code(){var u=acct(),n=u&&u.username?u.username:'';return 'IUA-'+CRS+'-'+n+'-'+iuaChk(CRS+'|'+n)}
+  function dateStr(){var d=srvDate||get(KD);if(!d){var n=new Date(),z=function(x){return (x<10?'0':'')+x};d=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate());set(KD,d)}return d}
+  var srvDate='';
   function pretty(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p=d.split('-');return +p[2]+' '+m[+p[1]-1]+' '+p[0]}
   function glow(c,x,y,r,col){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1600,1131)}
   function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
@@ -81,11 +98,18 @@
     c.fillStyle='#34d399';c.font='700 46px Cairo,sans-serif';c.fillText('100%',235,862);c.fillStyle='#93c5fd';c.font='400 13px Cairo,sans-serif';if('letterSpacing' in c)c.letterSpacing='3px';c.fillText('COMPLETE',237,888);
     c.fillStyle='#93c5fd';c.font='400 16px Cairo,sans-serif';if('letterSpacing' in c)c.letterSpacing='2px';c.fillText(site.replace('https://',''),W/2,985);if('letterSpacing' in c)c.letterSpacing='0px';
     var d=dateStr();c.textAlign='right';c.fillStyle='#94a3b8';c.font='400 17px Cairo,sans-serif';c.fillText('Date of completion',W-150,933);c.fillStyle='#e8ecf5';c.font='700 20px Cairo,sans-serif';c.fillText(pretty(d),W-150,964);
-    c.fillStyle='#94a3b8';c.font='400 17px Cairo,sans-serif';c.fillText('Certificate ID',W-150,998);c.fillStyle='#e8ecf5';c.font='700 20px Cairo,sans-serif';c.fillText(certId(name,d),W-150,1029);c.textAlign='center';
+    c.fillStyle='#94a3b8';c.font='400 17px Cairo,sans-serif';c.fillText('Certificate ID',W-150,998);
+    var id=code(),isz=20;c.font='700 '+isz+'px Cairo,sans-serif';while(c.measureText(id).width>430&&isz>12){isz-=1;c.font='700 '+isz+'px Cairo,sans-serif'}
+    c.fillStyle='#e8ecf5';c.fillText(id,W-150,1029);
+    c.fillStyle='#7dd3fc';c.font='400 15px Cairo,sans-serif';c.fillText('verify: capwv.github.io/SAMS-Hub/verify',W-150,1058);c.textAlign='center';
   }
-  function links(name){var d=dateStr().split('-'),id=certId(name,dateStr());
-    document.getElementById('iua-li').href='https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name='+encodeURIComponent(course+' - Certificate of Completion')+'&organizationName='+encodeURIComponent('Infinity University Activity')+'&issueYear='+d[0]+'&issueMonth='+(+d[1])+'&certUrl='+encodeURIComponent(site)+'&certId='+encodeURIComponent(id);
-    document.getElementById('iua-sh').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(site)}
+  function links(name){var d=dateStr().split('-'),id=code();
+    document.getElementById('iua-li').href='https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name='+encodeURIComponent(course+' - Certificate of Completion')+'&organizationName='+encodeURIComponent('Infinity University Activity')+'&issueYear='+d[0]+'&issueMonth='+(+d[1])+'&certUrl='+encodeURIComponent(VERIFY+'?c='+encodeURIComponent(id))+'&certId='+encodeURIComponent(id);
+    document.getElementById('iua-sh').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(VERIFY+'?c='+encodeURIComponent(id));
+    document.getElementById('iua-ver').href=VERIFY+'?c='+encodeURIComponent(id);
+    var cb=document.getElementById('iua-code');cb.textContent=id;cb.setAttribute('title','دوس عشان تنسخ الكود');
+    cb.onclick=function(){var t=id;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){cb.textContent='اتنسخ ✓';setTimeout(function(){cb.textContent=t},1400)}).catch(function(){})}
+  }
   function fname(ext){var n=(document.getElementById('iua-name').value||'certificate').trim().replace(/[^\w\u0600-\u06FF]+/g,'-');return 'IUA-'+slug+'-'+n+'.'+ext}
   function dl(blob,name){var a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
   function pdf(){var cv=document.getElementById('iua-cv'),b64=cv.toDataURL('image/jpeg',.92).split(',')[1],bin=atob(b64),jpg=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
@@ -102,11 +126,29 @@
     var out=new Uint8Array(len),p=0;parts.forEach(function(u){out.set(u,p);p+=u.length});dl(new Blob([out],{type:'application/pdf'}),fname('pdf'))}
   function render(){var n=document.getElementById('iua-name').value;document.getElementById('iua-name').style.borderColor='';set(KN,n);draw(n);links(n.trim()||'Your Name')}
   function shut(){ov.style.display='none';document.documentElement.style.overflow=''}
-  function accountName(){try{var a=JSON.parse(get('iua-acct')||'null'),u=a&&a.user;return u?String(u.name||u.username||'').trim():''}catch(e){return''}}
-  function open(){ov.style.display='flex';document.documentElement.style.overflow='hidden';var i=document.getElementById('iua-name');i.value=accountName();var go=function(){render()};
-    (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 80px Cairo'),document.fonts.load('400 24px Cairo'),document.fonts.load('800 84px Cairo')]).then(go,go):go());if(!i.value)i.focus()}
+  function accountName(){var u=acct();return u?String(u.name||u.username||'').trim():''}
+  function srvDateFor(cb){var u=acct();if(!u||!u.username)return cb&&cb();
+    fetch(RP+'app_profile',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_username:u.username})}).then(function(r){return r.json()}).then(function(p){
+      var it=null;((p&&p.courses)||[]).forEach(function(c){if(c.slug===slug)it=c});
+      if(it&&it.pct>=100&&it.completed_at){var d=new Date(it.completed_at),z=function(x){return (x<10?'0':'')+x};srvDate=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());set(KD,srvDate)}
+      cb&&cb()}).catch(function(){cb&&cb()})}
+  function open(){
+    var u=acct();
+    ov.style.display='flex';document.documentElement.style.overflow='hidden';
+    document.getElementById('iua-need').style.display=u?'none':'block';
+    document.getElementById('iua-main').style.display=u?'block':'none';
+    if(!u)return;
+    var i=document.getElementById('iua-name');i.value=accountName();
+    var go=function(){render()};
+    srvDateFor(function(){
+      (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 80px Cairo'),document.fonts.load('400 24px Cairo'),document.fonts.load('800 84px Cairo')]).then(go,go):go());
+      if(!i.value)i.focus();
+    });
+  }
   function need(){var i=document.getElementById('iua-name');if(i.value.trim())return true;i.style.borderColor='#f87171';i.focus();return false}
-  function bind(){fab.onclick=open;document.getElementById('iua-x').onclick=shut;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.style.display==='flex')shut()});
+  function bind(){fab.onclick=open;document.getElementById('iua-x').onclick=shut;document.getElementById('iua-needx').onclick=shut;
+    document.getElementById('iua-needgo').onclick=function(){shut();if(window.__iuaAccount&&window.__iuaAccount.open)window.__iuaAccount.open('up')};
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.style.display==='flex')shut()});
     ov.addEventListener('click',function(e){if(e.target===ov)shut()});
     document.getElementById('iua-name').addEventListener('input',render);
     document.getElementById('iua-png').onclick=function(){if(!need())return;document.getElementById('iua-cv').toBlob(function(b){dl(b,fname('png'))},'image/png')};
