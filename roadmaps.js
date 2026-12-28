@@ -98,7 +98,7 @@ for(;;){x.font='600 '+cs+'px Cairo,Tahoma,sans-serif';tw=0;ms=cn.map(function(t)
 var lx=W/2-tw/2;cn.forEach(function(t,i){x.textAlign='left';x.fillStyle='#e8eefc';x.fillText(t,lx,880);lx+=ms[i];if(i<cn.length-1){x.fillStyle=p.c;x.textAlign='center';x.fillText('\u2022',lx+sep/2,880);lx+=sep}});
 x.textAlign='center';x.fillStyle='#9aa7c2';x.font='600 36px Cairo,Tahoma,sans-serif';x.fillText('and completed the path capstone project',W/2,950);
 x.font='600 30px Cairo,Tahoma,sans-serif';x.fillText(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),W/2,1010);
-var _pc=pathCode(p.id),ps=24;x.fillStyle='#e8eefc';x.font='700 '+ps+'px ui-monospace,Menlo,Consolas,monospace';while(ps>13&&x.measureText(_pc).width>W-300){ps-=1;x.font='700 '+ps+'px ui-monospace,Menlo,Consolas,monospace'}x.fillText(_pc,W/2,1046);x.fillStyle='#9aa7c2';x.font='600 19px Cairo,Tahoma,sans-serif';x.fillText('verify: capwv.github.io/SAMS-Hub/verify',W/2,1076);
+var _pc=pathCode(p.id),ps=24;x.fillStyle='#e8eefc';x.font='700 '+ps+'px ui-monospace,Menlo,Consolas,monospace';while(ps>13&&x.measureText(_pc).width>W-300){ps-=1;x.font='700 '+ps+'px ui-monospace,Menlo,Consolas,monospace'}x.fillText(_pc,W/2,1030);x.fillStyle='#9aa7c2';x.font='600 16px Cairo,Tahoma,sans-serif';x.fillText('verify: capwv.github.io/SAMS-Hub/verify',W/2,1052);
 var a=document.createElement('a');a.download='roadmap-'+p.id+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
 document.getElementById('rmTabs').addEventListener('click',function(e){var b=e.target.closest('.rm-tab');if(!b)return;cur=b.getAttribute('data-id');history.replaceState(null,'','#'+cur);tabs();view()});
 tabs();view();
