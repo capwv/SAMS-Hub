@@ -116,9 +116,9 @@ const __salFill=()=>{try{
  /* Arabic-led titles never normalise to a SAL key on their own (the Arabic
     letters are stripped, leaving "uiux" or nothing). These map the four live
     departments' rows onto the published row that covers the same job. */
- const al4={'uiux':'uiuxdesigner','qatester':'qasoftwaretester','erp':'erpimplementationconsultant','dba':'dbasystemsadmin','itprojectmanager':'productowneritprojectmanager'};
+ const al4={'seomarketinganalytics':'seomarketinganalytics','uiux':'uiuxdesigner','qatester':'qasoftwaretester','erp':'erpimplementationconsultant','dba':'dbasystemsadmin','itprojectmanager':'productowneritprojectmanager'};
  /* Titles that are Arabic only normalise to an empty key, so they are matched on the exact title. */
- const alT={'محاسب عام / مالي':'generalaccountant','أخصائي SEO وتحليلات تسويق SEO & Marketing Analytics':'seomarketinganalytics'};
+ const alT={'محاسب عام / مالي':'generalaccountant'};
  M.forEach((m,mi)=>m.j.forEach(j=>{const k=nkk(j.t);let key=alT[j.t]||k,c=SAL[key];
   if(!c){const tail=Object.keys(al4).find(a=>k.endsWith(a));if(tail){key=al4[tail];c=SAL[key]}}
   if(c&&c.j&&c.s){j.s=c.j+' ألف مبتدئ · '+c.s+' ألف سينيور';j.sk=key}
