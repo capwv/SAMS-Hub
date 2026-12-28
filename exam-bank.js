@@ -772,7 +772,7 @@ window.COURSE_EXAMS = {
     ]
   },
 
-  excel: {
+  'excel-da': {
     name: 'Excel لتحليل البيانات',
     pass: 70,
     q: [
