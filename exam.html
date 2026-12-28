@@ -64,6 +64,12 @@ a{color:#93c5fd}
   ttl.textContent = 'الامتحان النهائي: ' + bank.name;
   sub.textContent = bank.q.length + ' أسئلة من مادة الكورس، درجة النجاح ' + bank.pass + '%.';
   var done = false;
+  bank.q.forEach(function(it){
+    var idx = it.o.map(function(_, k){ return k; });
+    for (var i2 = idx.length - 1; i2 > 0; i2--) { var j2 = Math.floor(Math.random() * (i2 + 1)); var tmp = idx[i2]; idx[i2] = idx[j2]; idx[j2] = tmp; }
+    it._ord = idx;
+    it._a = idx.indexOf(it.a);
+  });
 
   function render(){
     var h = '';
@@ -75,8 +81,8 @@ a{color:#93c5fd}
     }
     bank.q.forEach(function(it, i){
       h += '<div class="card" id="qc' + i + '"><div class="q">' + (i + 1) + '. ' + esc(it.q) + '</div>';
-      it.o.forEach(function(op, j){
-        h += '<label class="opt" data-q="' + i + '" data-o="' + j + '"><input type="radio" name="q' + i + '" value="' + j + '"><span>' + esc(op) + '</span></label>';
+      it._ord.forEach(function(j, k){
+        h += '<label class="opt" data-q="' + i + '" data-o="' + k + '"><input type="radio" name="q' + i + '" value="' + k + '"><span>' + esc(it.o[j]) + '</span></label>';
       });
       h += '</div>';
     });
@@ -101,12 +107,12 @@ a{color:#93c5fd}
     var right = 0;
     bank.q.forEach(function(it, i){
       var card = document.getElementById('qc' + i);
-      var ok = answers[i] === it.a;
+      var ok = answers[i] === it._a;
       if (ok) right++;
       card.querySelectorAll('.opt').forEach(function(lb){
         var j = parseInt(lb.getAttribute('data-o'), 10);
         lb.querySelector('input').disabled = true;
-        if (j === it.a) lb.classList.add('ok');
+        if (j === it._a) lb.classList.add('ok');
         else if (j === answers[i]) lb.classList.add('no');
       });
       if (it.w) {
