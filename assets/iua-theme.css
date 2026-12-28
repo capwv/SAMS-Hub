@@ -206,5 +206,6 @@ a[class*="op-btn"],.sp .open,.cy-btn{min-height:44px;display:inline-flex;align-i
    Vertical padding on an inline link grows its tap area without moving a line. */
 @media (max-width:700px){
   main a:not(.hub-card):not(.qz-cta):not(.wa):not(.card-cta),
+  .w a:not(.hub-card):not(.qz-cta):not(.wa):not(.card-cta),
   footer a:not(.social){padding-block:8px}
 }
