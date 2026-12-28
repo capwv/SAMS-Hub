@@ -201,3 +201,10 @@ a[class*="op-btn"],.sp .open,.cy-btn{min-height:44px;display:inline-flex;align-i
 /* The account pill is the one control a returning student is meant to press, so it should not be
    the one that misses the 44px target. It measured 168x40. */
 #iua-ab{min-height:44px}
+
+/* Phones: inline links in the page body and the footer measured 23-30px tall.
+   Vertical padding on an inline link grows its tap area without moving a line. */
+@media (max-width:700px){
+  main a:not(.hub-card):not(.qz-cta):not(.wa):not(.card-cta),
+  footer a:not(.social){padding-block:8px}
+}
