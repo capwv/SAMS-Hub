@@ -1,4 +1,9 @@
 const SAL={
+"governmentemployee": {
+"j": "10–13",
+"s": "17–21",
+"lab": "تقديري"
+},
 "generalaccountant": {
 "j": "8.5–10",
 "s": "10–12",
