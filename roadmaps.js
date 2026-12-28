@@ -69,7 +69,7 @@ h+='</div></div></li>';
 });
 h+='<li style="list-style:none"><label class="rm-step rm-cap'+(st.cap?' done':'')+'"><span class="rm-n"><input type="checkbox" id="rmCap"'+(st.cap?' checked':'')+' aria-label="أكدت مشروع التخرج"></span><span><b>مشروع التخرج</b><small>الخطوة الأخيرة: اتأكد إنك عملته بنفسك وعلّم عليه</small></span><span class="rm-cap-body"><ul>'+p.cap.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></span></label></li></ol>';
 var ok=st.courses&&st.cap;
-h+='<div class="rm-cert panel" style="--pc:'+p.c+'"><div><b>شهادة مسار '+esc(p.n)+'</b><div style="color:#9aa7c2;font-size:13px;line-height:1.9">'+(ok?'جاهزة. حمّلها كصورة.':'بتتفتح لما تخلّص كل الخطوات '+(hasData?'':'(سجّل دخول علشان تقدمك يتحسب) ')+'وتأكد مشروع التخرج.')+'</div></div><button class="rm-btn" id="rmCert" style="--pc:'+p.c+'"'+(ok?'':' disabled')+'>حمّل الشهادة</button></div>';
+h+='<div class="rm-cert panel" style="--pc:'+p.c+'"><div><b>شهادة مسار '+esc(p.n)+'</b><div style="color:#9aa7c2;font-size:13px;line-height:1.9">'+(ok?'جاهزة. حمّلها كصورة.':'بتتفتح لما تخلّص كل الخطوات '+(hasData?'':'(سجّل دخول علشان تقدمك يتحسب) ')+'وتأكد مشروع التخرج.')+'</div></div><button class="rm-btn" id="rmCert" style="--pc:'+p.c+'"'+(ok?'':' disabled')+'>حمّل الشهادة</button>'+(ok?'<div class="rm-code"><span dir="ltr">'+esc(pathCode(p.id))+'</span><a href="https://capwv.github.io/SAMS-Hub/verify.html?c='+encodeURIComponent(pathCode(p.id))+'" target="_blank" rel="noopener">اتأكد من الشهادة بالكود ↗</a></div>':'')+'</div>';
 document.getElementById('rmView').innerHTML=h;
 document.getElementById('rmCap').onchange=function(){s(capKey(p),this.checked?'1':'0');view()};
 Array.prototype.forEach.call(document.querySelectorAll('.rm-stepchk'),function(cb){cb.onchange=function(){s(stepKey(p,+this.getAttribute('data-i')),this.checked?'1':'0');view()}});
@@ -78,7 +78,12 @@ try{['600 36px Cairo','700 36px Cairo','800 36px Cairo','900 40px Cairo'].forEac
 function fx(t){t=t.replace(/ و /g,' + ');return (/[\u0600-\u06FF]/.test(t)?'\u2067':'\u2066')+t+'\u2069'}
 var EN_P={da:'Data Analyst',ds:'Data Science & ML',web:'Web Developer',soft:'Software Developer',app:'Mobile App Developer',sec:'Cybersecurity',acc:'Data-Driven Accountant',mkt:'Data-Driven Digital Marketing',job:'Job-Market Ready'};
 var EN_C={'excel-da-from-zero':'Excel for Analysis','sql-from-zero':'SQL','powerbi-from-zero':'Power BI','tableau-from-zero':'Tableau','python-da-from-zero':'Python for Analysis','stats-from-zero':'Statistics','ml-from-zero':'Machine Learning','html-css-from-zero':'HTML & CSS','javascript-from-zero':'JavaScript','git-from-zero':'Git & GitHub','cpp-from-zero':'C++','java-from-zero':'Java','flutter-from-zero':'Flutter','cyber-from-zero':'Cybersecurity','accounting-from-zero':'Accounting','digital-marketing-from-zero':'Digital Marketing','ai-tools-from-zero':'AI Tools for Work','english-from-zero':'English'};
-function cert(p){var nm=(acct&&acct.user&&(acct.user.display_name||acct.user.name||acct.user.username))||'';nm=prompt('Name to show on the certificate',nm||'')||nm;if(!nm)return;
+/* Certificate code for a path: IUA-PATH-<username>-<path id>-<4 char check>.
+   The same iuaChk() lives in cert.js, cert-levels.js and verify.html; keep them identical. */
+function iuaChk(s){var h=2166136261,i,o='',A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(i=0;i<4;i++){h=Math.imul(h^(h>>>15),2246822519)>>>0;o+=A.charAt(h>>>27)}return o}
+function pathCode(id){var u=(acct&&acct.user&&acct.user.username)||'';return 'IUA-PATH-'+u+'-'+id+'-'+iuaChk('PATH|'+id+'|'+u)}
+function cert(p){if(!acct||!acct.user||!acct.user.username){alert('سجّل دخول الأول علشان شهادة المسار تبقى قابلة للتحقق بكود.');if(document.getElementById('rmLogin'))document.getElementById('rmLogin').hidden=false;return}
+var nm=(acct.user.display_name||acct.user.name||acct.user.username)||'';nm=prompt('Name to show on the certificate',nm||'')||nm;if(!nm)return;
 var c=document.getElementById('rm-canvas'),x=c.getContext('2d'),W=c.width,H=c.height;x.direction='ltr';x.textAlign='center';
 function fit(t,wt,sz,mx){var f=sz;x.font=wt+' '+f+'px Cairo,Tahoma,sans-serif';while(f>30&&x.measureText(t).width>mx){f-=4;x.font=wt+' '+f+'px Cairo,Tahoma,sans-serif'}return f}
 x.fillStyle='#06070a';x.fillRect(0,0,W,H);x.strokeStyle=p.c;x.lineWidth=6;x.strokeRect(50,50,W-100,H-100);x.lineWidth=2;x.strokeRect(70,70,W-140,H-140);
@@ -93,6 +98,7 @@ for(;;){x.font='600 '+cs+'px Cairo,Tahoma,sans-serif';tw=0;ms=cn.map(function(t)
 var lx=W/2-tw/2;cn.forEach(function(t,i){x.textAlign='left';x.fillStyle='#e8eefc';x.fillText(t,lx,880);lx+=ms[i];if(i<cn.length-1){x.fillStyle=p.c;x.textAlign='center';x.fillText('\u2022',lx+sep/2,880);lx+=sep}});
 x.textAlign='center';x.fillStyle='#9aa7c2';x.font='600 36px Cairo,Tahoma,sans-serif';x.fillText('and completed the path capstone project',W/2,950);
 x.font='600 30px Cairo,Tahoma,sans-serif';x.fillText(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),W/2,1010);
+var _pc=pathCode(p.id),ps=24;x.fillStyle='#e8eefc';x.font='700 '+ps+'px ui-monospace,Menlo,Consolas,monospace';while(ps>13&&x.measureText(_pc).width>W-300){ps-=1;x.font='700 '+ps+'px ui-monospace,Menlo,Consolas,monospace'}x.fillText(_pc,W/2,1046);x.fillStyle='#9aa7c2';x.font='600 19px Cairo,Tahoma,sans-serif';x.fillText('verify: capwv.github.io/SAMS-Hub/verify',W/2,1076);
 var a=document.createElement('a');a.download='roadmap-'+p.id+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
 document.getElementById('rmTabs').addEventListener('click',function(e){var b=e.target.closest('.rm-tab');if(!b)return;cur=b.getAttribute('data-id');history.replaceState(null,'','#'+cur);tabs();view()});
 tabs();view();
