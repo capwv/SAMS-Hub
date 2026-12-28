@@ -25,7 +25,23 @@
    '<div class="iua-row"><button class="iua-b p" id="iua-pdf" type="button">تنزيل PDF</button><button class="iua-b" id="iua-png" type="button">تنزيل صورة PNG</button>'+
    '<a class="iua-b" id="iua-li" target="_blank" rel="noopener">أضفها على LinkedIn</a><a class="iua-b" id="iua-sh" target="_blank" rel="noopener">شارك بوست على LinkedIn</a><button class="iua-b" id="iua-x" type="button">إغلاق</button></div>'+
    '<p class="iua-hint">الشهادة بتتعمل جوه المتصفح بتاعك واسمك مش بيتبعت لأي سيرفر.</p></div>';
-  function mount(){document.body.appendChild(fab);document.body.appendChild(ov);bind();watch()}
+  function mount(){document.body.appendChild(fab);document.body.appendChild(ov);bind();watch();dockFab();addEventListener('resize',dockFab)}
+  function dockFab(){
+    if(!fab)return;
+    if(window.innerWidth<=760){
+      fab.style.setProperty('position','static','important');
+      fab.style.setProperty('inset','auto','important');
+      fab.style.setProperty('margin','18px auto','important');
+      fab.style.setProperty('max-width','calc(100% - 36px)','important');
+      if(fab.parentElement===document.body){
+        var ft=document.querySelector('footer');
+        if(ft&&ft.parentNode)ft.parentNode.insertBefore(fab,ft);else document.body.appendChild(fab);
+      }
+    }else{
+      fab.style.removeProperty('position');fab.style.removeProperty('inset');fab.style.removeProperty('margin');fab.style.removeProperty('max-width');
+      if(fab.parentElement!==document.body)document.body.appendChild(fab);
+    }
+  }
   var logo=new Image();logo.crossOrigin='anonymous';logo.onload=function(){if(ov.style.display==='flex')render()};logo.src=LOGO;
   function rnd(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
   function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)}
@@ -59,7 +75,7 @@
     c.fillStyle='#94a3b8';c.font='400 24px Cairo,sans-serif';c.fillText('has successfully completed 100% of the course',W/2,660);
     var cf=50;c.font='700 '+cf+'px Cairo,sans-serif';while(c.measureText(course).width>1100&&cf>30){cf-=3;c.font='700 '+cf+'px Cairo,sans-serif'}
     c.fillStyle='#7dd3fc';c.fillText(course,W/2,725);
-    c.fillStyle='#e2e8f0';c.font='400 28px Cairo,sans-serif';c.fillText('Every lesson and exercise completed in full',W/2,785);
+    /* The old line here claimed every exercise was completed in full. The exercises are free text with a reveal-the-answer button and are never checked, so the certificate no longer says it. */
     c.save();c.shadowColor='rgba(96,165,250,.55)';c.shadowBlur=50;c.beginPath();c.arc(235,856,85,0,7);c.fillStyle='#10172a';c.fill();c.restore();
     c.strokeStyle='#60a5fa';c.lineWidth=3;c.beginPath();c.arc(235,856,85,0,7);c.stroke();c.strokeStyle='rgba(125,211,252,.5)';c.lineWidth=1;c.beginPath();c.arc(235,856,74,0,7);c.stroke();
     c.fillStyle='#34d399';c.font='700 46px Cairo,sans-serif';c.fillText('100%',235,862);c.fillStyle='#93c5fd';c.font='400 13px Cairo,sans-serif';if('letterSpacing' in c)c.letterSpacing='3px';c.fillText('COMPLETE',237,888);
