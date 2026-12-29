@@ -1,4 +1,4 @@
-var CACHE = 'sams-hub-v164';
+var CACHE = 'sams-hub-v165';
 var CACHE_PREFIX = 'sams-hub-';
 
 // The two listing scripts change with every content update. GitHub Pages sends
@@ -37,12 +37,7 @@ var CORE = [
  'assets/icon-512.png',
  'assets/sams-bg.js',
  'majors/accounting/',
- 'majors/banking/',
- 'majors/economics/',
- 'majors/energy/',
- 'majors/finance/',
  'majors/hr/',
- 'majors/marketing/',
  'majors/mis/',
  'majors/public-admin/'
 ];
