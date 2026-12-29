@@ -72,7 +72,7 @@
     if (isInstalled()) {
       markInstalled();
       btn.addEventListener('click', function () {
-        say('التطبيق متثبت عندك بالفعل وبتستخدمه دلوقتي من غير متصفح. لو مش لاقيه، دوّر على أيقونة SAMS Hub على شاشة موبايلك.');
+        say('التطبيق متثبت عندك بالفعل وبتستخدمه دلوقتي من غير متصفح. لو مش لاقيه، دوّر على أيقونة SAMS Hub على شاشة جهازك أو في قايمة البرامج.');
       });
     } else {
       window.addEventListener('beforeinstallprompt', function (e) {
@@ -83,23 +83,20 @@
         if (deferredPrompt) {
           var p = deferredPrompt;
           deferredPrompt = null;
-          var settled = false;
-          var fallback = setTimeout(function () {
-            if (!settled) { settled = true; showHelp(); }
-          }, 2500);
+          // A real install prompt exists: let the browser install. Instructions
+          // are only for browsers that cannot install at all.
+          say('لو ظهرتلك رسالة التثبيت فوق، دوس «تثبيت» وهتلاقي SAMS Hub على جهازك.');
           try {
             p.prompt();
             p.userChoice.then(function (choice) {
-              settled = true;
-              clearTimeout(fallback);
               if (choice.outcome === 'accepted') {
                 say('اتثبت! هتلاقي أيقونة SAMS Hub على شاشتك، وهتفتح من غير متصفح.');
                 markInstalled();
               } else {
-                showHelp();
+                say('لو حبيت تثبته بعدين، دوس الزرار تاني واختار «تثبيت».');
               }
-            }, function () { settled = true; clearTimeout(fallback); showHelp(); });
-          } catch (err) { settled = true; clearTimeout(fallback); showHelp(); }
+            }, function () { showHelp(); });
+          } catch (err) { showHelp(); }
         } else {
           showHelp();
         }
