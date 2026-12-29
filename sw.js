@@ -1,4 +1,4 @@
-var CACHE = 'sams-hub-v168';
+var CACHE = 'sams-hub-v169';
 var CACHE_PREFIX = 'sams-hub-';
 
 // The two listing scripts change with every content update. GitHub Pages sends
@@ -83,12 +83,19 @@ function notFound() {
  });
 }
 
+// Precache through a cache-busting query so GitHub Pages' max-age=600 can
+// never hand us a stale copy, then store it under the clean URL the page asks
+// for. c.add() alone re-used the browser's HTTP cache and precached old files.
 self.addEventListener('install', function (e) {
  self.skipWaiting();
  e.waitUntil(
  caches.open(CACHE).then(function (c) {
  return Promise.all(CORE.map(function (u) {
- return c.add(u).catch(function () {});
+ var abs = new URL(u, self.location.href).href;
+ return fetch(bust(abs), { cache: 'no-store' }).then(function (res) {
+ if (!res || !res.ok) throw new Error('precache failed');
+ return c.put(new Request(abs), res);
+ }).catch(function () {});
  }));
  })
  );
