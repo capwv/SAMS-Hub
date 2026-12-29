@@ -156,10 +156,11 @@ function qzResult(){const{z,ms}=qzCalc(),n=qzN(),t=ms[0],m=M[t.i],tr=qzTraits(t.
  if(tr.warn.length)tips.push('التخصص ده بيعتمد جامد على '+tr.warn.map(x=>QL[x.k]).join(' و')+'، وإجاباتك بتقول إنها مش أقوى نقطة عندك دلوقتي. ده مش مانع (بتتعلم) بس جرب كورس مجاني فيها الأول وشوف هتستحملها ولا لأ.');
  tips.push('جرّب قبل ما تقرر: خد كورس مجاني من تاب "كورسات ولينكات" في التخصص، ولو حسيت بحماس كمّل.');
  const other=ms.slice(1,3).map((o,k)=>{const j=M[o.i].j[o.f[0].x];return `<div class="job"><h4>${M[o.i].n} <span class="qz-pct" style="font-size:.85rem">· الترتيب ${k+2}</span></h4><p>أنسب مجال ليك هناك: <b>${sp(j.t)[0]}</b>${sp(j.t)[1]?' ('+sp(j.t)[1]+')':''}</p><button class="gtab" onclick="show(${o.i})">شوف التخصص</button></div>`}).join('');
- if(t.s<0.35){qzMount(`<h2 class="text-2xl md:text-3xl font-black text-white mb-1">نتيجتك المحفوظة</h2><span class="hrs">على أساس ${n} إجابة · متسجلة تلقائيًا على جهازك</span>
+ if(t.s<0.35){const closest=ms.slice(0,2).map((o,k)=>{const j=M[o.i].j[o.f[0].x];return `<div class="job"><h4>${M[o.i].n} <span class="qz-pct" style="font-size:.85rem">· الترتيب ${k+1}</span></h4><p>أنسب مجال ليك هناك: <b>${sp(j.t)[0]}</b>${sp(j.t)[1]?' ('+sp(j.t)[1]+')':''}</p><button class="gtab" onclick="show(${o.i})">شوف التخصص</button></div>`}).join('');
+ qzMount(`<h2 class="text-2xl md:text-3xl font-black text-white mb-1">نتيجتك المحفوظة</h2><span class="hrs">على أساس ${n} إجابة · متسجلة تلقائيًا على جهازك</span>
  <div class="job" style="margin-top:1rem"><p style="margin:0;color:var(--a2);font-weight:800">إجاباتك مش بتمايل بوضوح</p><h3 class="text-xl md:text-2xl font-black text-white" style="margin:.3rem 0">مفيش تخصص من الأربعة طالع من إجاباتك بفرق واضح</h3>
  <p>ده مش معناه إنك مش مناسب لحاجة، معناه إن إجاباتك متوزعة على أكتر من اتجاه. اقرا التخصصين الأول والتاني تحت وقارن بنفسك، أو ارجع عدّل إجاباتك لو حسيت إن في سؤال جاوبته على السريع.</p></div>
- <h3 class="gh3">أقرب تخصصين ليك</h3>${other}
+ <h3 class="gh3">أقرب تخصصين ليك</h3>${closest}
  <h3 class="gh3">نصايح قبل ما تقرر</h3><ul class="c" style="display:block">${tips.map(x=>`<li style="display:block;margin:.4rem 0;border-radius:14px;line-height:1.8">${x}</li>`).join('')}</ul>
  <div class="mt-4 flex flex-wrap gap-2"><button class="team-btn" onclick="qzAsk(0)"><i aria-hidden="true" class="fa-solid fa-rotate"></i> راجع إجاباتك</button><button class="gtab" onclick="qzReset()">اعمل الاختبار من الأول</button><button class="gtab" onclick="qzCopy()"><i aria-hidden="true" class="fa-solid fa-copy"></i> انسخ النتيجة</button></div>`);return}
  qzMount(`<h2 class="text-2xl md:text-3xl font-black text-white mb-1">نتيجتك المحفوظة</h2><span class="hrs">على أساس ${n} إجابة · متسجلة تلقائيًا على جهازك</span>
