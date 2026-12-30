@@ -57,3 +57,18 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+/* التثبيت: المتصفح بيقبل تثبيت الموقع من أي صفحة بس لو الصفحة معلنة المانيفست.
+   الملف ده محمّل في كل صفحات الموقع، والمانيفست في جذر الموقع جنب assets،
+   فبنحسب مساره من مسار السكربت نفسه. */
+(function(){
+  if(document.querySelector('link[rel="manifest"]'))return;
+  var cs=document.currentScript;
+  if(!cs||!cs.src)return;
+  var href=cs.src.replace(/\/assets\/iua-shell\.js(\?.*)?$/,'/platforms.webmanifest');
+  if(!/platforms\.webmanifest$/.test(href))return;
+  var l=document.createElement('link');
+  l.rel='manifest';
+  l.href=href;
+  document.head.appendChild(l);
+})();
