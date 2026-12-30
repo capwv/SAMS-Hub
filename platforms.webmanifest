@@ -4,7 +4,7 @@
   "description": "SQL From Zero وPython From Zero وExcel From Zero وPower BI From Zero، وأداة SIRA للسيرة الذاتية وMIS Summaries، في مكان واحد.",
   "id": "./",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "dir": "rtl",
   "lang": "ar",
